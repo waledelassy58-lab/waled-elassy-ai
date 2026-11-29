@@ -7,7 +7,6 @@
   const TITLE = s.dataset.title || "المساعد الذكي";
   const HINTS = (s.dataset.hints || "ماذا تقدمون؟|كيف أتواصل معكم؟|ساعدني في سؤال").split("|");
   const history = [];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const css = `
   .gw,.gw *{box-sizing:border-box;font-family:"Cairo",system-ui,sans-serif}
@@ -55,7 +54,7 @@
   .gw-form input:focus{border-color:#7B4DFF;box-shadow:0 0 0 3px rgba(123,77,255,.15)}
   .gw-send{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,#3D7BFF,#7B4DFF);color:#fff;cursor:pointer;display:grid;place-items:center}
   .gw-send svg{width:20px;height:20px;transform:scaleX(-1)}
-  @media(prefers-reduced-motion:reduce){.gw-btn,.gw-orb .r,.gw-box.open,.gw-dots span{animation:none}.gw-eyes{transition:none}}
+  @media(prefers-reduced-motion:reduce){.gw-box.open{animation:none}}
   @media(max-width:480px){.gw-box{left:12px;bottom:98px;height:calc(100vh - 118px)}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   if (!document.querySelector('link[href*="family=Cairo"]')) {
@@ -81,7 +80,7 @@
   let mode = "idle", lastMove = 0;
   const look = (x, y) => eyes.forEach(e => { e.style.setProperty("--x", x); e.style.setProperty("--y", y); });
   const blink = () => { root.classList.add("blink"); setTimeout(() => root.classList.remove("blink"), 150); };
-  if (!reduce) {
+  {
     document.addEventListener("pointermove", e => {
       if (mode === "think") return;
       lastMove = Date.now();
@@ -91,11 +90,11 @@
     }, { passive: true });
     const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1], [-.9, -.7], [.9, -.7], [-.9, .7], [.9, .7]];
     (function wander() {
-      if (!document.hidden && mode === "idle" && Date.now() - lastMove > 2500) {
+      if (!document.hidden && mode === "idle" && Date.now() - lastMove > 1200) {
         if (Math.random() < .8) { const d = dirs[Math.random() * dirs.length | 0]; look(d[0], d[1]); setTimeout(() => mode === "idle" && look(0, 0), 800 + Math.random() * 900); }
         else look(0, 0);
       }
-      setTimeout(wander, 1400 + Math.random() * 2200);
+      setTimeout(wander, 900 + Math.random() * 1300);
     })();
     (function blinker() {
       if (!document.hidden) { blink(); if (Math.random() < .25) setTimeout(blink, 280); }
