@@ -1,8 +1,8 @@
 (function () {
   const s = document.currentScript;
   const KEY = "__GEMINI_API_KEY__";                // يستبدلها GitHub Actions أثناء النشر
-  const MODEL = s.dataset.model || "gemini-3.8-flash";
-  const FALLBACKS = (s.dataset.fallback || "gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.1-flash-lite").split(",");
+  const MODEL = s.dataset.model || "gemini-3.5-flash-lite";
+  const FALLBACKS = (s.dataset.fallback || "gemini-3.8-flash,gemini-3.5-flash,gemini-3.1-flash-lite").split(",");
   const PROMPT = s.dataset.prompt || "أنت مساعد ودود يجيب بإيجاز وبنفس لغة المستخدم.";
   const TITLE = s.dataset.title || "المساعد الذكي";
   const COLOR = s.dataset.color || "#00857C";
@@ -64,9 +64,10 @@
   async function ask() {
     const models = [MODEL, ...FALLBACKS]; let lastErr = "";
     for (let i = 0; i < models.length; i++) {
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
-          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
+          method: "POST", signal: ctrl.signal, headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
           body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT }] }, contents: history.slice(-20) }),
         });
         const data = await r.json();
@@ -74,13 +75,16 @@
         if (reply) return reply;
         lastErr = data?.error?.message || JSON.stringify(data);
         if (!([429, 500, 503].includes(r.status) || /demand|overloaded|unavailable/i.test(lastErr))) break;
-      } catch (err) { lastErr = err.message; }
+      } catch (err) { lastErr = err.name === "AbortError" ? "انتهت المهلة" : err.message; }
+      finally { clearTimeout(timer); }
       await sleep(700);
     }
     throw new Error(lastErr);
   }
 
+  let busy = false;
   async function send(text) {
+    if (busy) return; busy = true; input.disabled = true;
     root.querySelectorAll(".gw-chips").forEach(c => c.remove());
     add(text, "gw-u"); history.push({ role: "user", parts: [{ text }] });
     const wait = add("", "gw-b"); wait.innerHTML = '<span class="gw-dots"><span></span><span></span><span></span></span>';
@@ -88,6 +92,7 @@
       const reply = await ask(); wait.textContent = reply;
       history.push({ role: "model", parts: [{ text: reply }] });
     } catch (err) { history.pop(); wait.textContent = "الخدمة مشغولة حالياً. أعد المحاولة بعد قليل.\n(" + err.message + ")"; }
+    busy = false; input.disabled = false; input.focus();
     msgs.scrollTop = msgs.scrollHeight;
   }
 
