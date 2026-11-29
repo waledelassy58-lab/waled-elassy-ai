@@ -42,6 +42,13 @@ h1{font-family:"Reem Kufi",sans-serif;font-size:clamp(40px,6vw,68px);line-height
 .rows{display:grid;gap:0}
 .row{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:24px 0;border-bottom:1px solid var(--line)}
 .row b{font-size:20px}.row p{color:var(--mute);max-width:42em}
+/* تواصل */
+.contact{padding:64px 0;border-top:2px solid var(--ink)}
+.contact h2{font-family:"Reem Kufi",sans-serif;font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+.contact ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.contact a{display:flex;flex-direction:column;min-width:220px;padding:16px 22px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;transition:transform .15s}
+.contact a:hover{transform:translateY(-2px)}
+.contact small{color:var(--mute);font-size:14px}.contact b{direction:ltr;text-align:right;font-size:17px}
 /* التركيب */
 .install{background:var(--ink);color:#fff;padding:80px 0;margin-top:24px}
 .install p{color:#B8C6DC;max-width:36em;margin:-12px 0 32px}
@@ -58,7 +65,7 @@ footer{padding:36px 0;color:var(--mute);font-size:15px}
 <div class="wrap">
   <header>
     <a class="logo" href="#">وليد<i>.</i>ai</a>
-    <nav><a href="#features">المميزات</a><a href="#install">التركيب</a></nav>
+    <nav><a href="#features">المميزات</a><a href="#install">التركيب</a><a href="#contact">تواصل معنا</a></nav>
   </header>
 
   <section class="hero">
@@ -71,7 +78,7 @@ footer{padding:36px 0;color:var(--mute);font-size:15px}
       </div>
     </div>
     <div class="demo" aria-hidden="true">
-      <div class="demo-h"><span>✦</span>مساعد المتجر</div>
+      <div class="demo-h"><span>✦</span>wai</div>
       <div class="demo-b">
         <div class="dm b">مرحباً بك 👋 كيف أستطيع مساعدتك اليوم؟</div>
         <div class="dm u">هل تشحنون إلى السعودية؟</div>
@@ -82,12 +89,18 @@ footer{padding:36px 0;color:var(--mute);font-size:15px}
   </section>
 
   <section class="feat" id="features">
-    <h2>ثلاثة أشياء تجعله مختلفاً</h2>
+    <h2>أربعة أشياء تجعله مختلفاً</h2>
     <div class="rows">
       <div class="row"><b>سطر واحد فقط</b><p>انسخ الكود والصقه في موقعك على ووردبريس أو وكس أو شوبيفاي أو HTML عادي. لا حاجة لخادم أو قاعدة بيانات.</p></div>
       <div class="row"><b>يتكلم بأسلوبك</b><p>اكتب له تعليماتك: منتجاتك وأسعارك ونبرة ردّك، فيجيب الزوار كأنه أحد فريقك.</p></div>
+      <div class="row"><b>يستلم الطلبات</b><p>بعد أن يؤكد العميل طلبه يولّد رقماً له ويجهّز رسالة مخصّصة تُرسل بضغطة واحدة عبر واتساب أو ماسنجر أو جيميل.</p></div>
       <div class="row"><b>يعمل دائماً</b><p>إذا انشغل الموديل الأساسي، ينتقل تلقائياً إلى موديل بديل ليبقى الرد متاحاً.</p></div>
     </div>
+  </section>
+
+  <section class="contact" id="contact" hidden>
+    <h2>تواصل معنا مباشرة</h2>
+    <ul id="contact-list"></ul>
   </section>
 </div>
 
@@ -100,6 +113,9 @@ footer{padding:36px 0;color:var(--mute);font-size:15px}
 <pre id="snippet">&lt;script src="<span class="v">https://waledelassy58-lab.github.io/waled-elassy-ai/widget/gemini-widget.js</span>"
   <span class="k">data-title</span>="مساعدي الذكي"
   <span class="k">data-color</span>="#00857C"
+  <span class="k">data-whatsapp</span>="201000000000"
+  <span class="k">data-facebook</span>="your.page"
+  <span class="k">data-email</span>="you@gmail.com"
   <span class="k">data-prompt</span>="أنت مساعد متجر، أجب بإيجاز"&gt;&lt;/script&gt;</pre>
     </div>
   </div>
@@ -112,8 +128,37 @@ document.getElementById("copy").onclick=function(){
   navigator.clipboard.writeText(document.getElementById("snippet").innerText).then(()=>{this.textContent="تم النسخ";setTimeout(()=>this.textContent="نسخ",1800)});
 };
 </script>
-<script src="widget/gemini-widget.js" data-title="مساعد وليد"
-  data-hints="كيف أركّبك في موقعي؟|ما الذي يمكنك فعله؟|هل أنت مجاني؟"
-  data-prompt="أنت مساعد على صفحة تعرّف بويدجت دردشة يعمل بـ Gemini ويُركّب في أي موقع بسطر واحد عبر GitHub Pages. أجب بالعربية بإيجاز."></script>
+<!-- ===== إعدادات التواصل: ضع بياناتك هنا فقط. تظهر في قائمة "تواصل معنا" وتُستخدم لإرسال الطلبات من المحادثة ===== -->
+<script>
+window.WAI_CONFIG = {
+  whatsapp: "",   // رقم واتساب بكود الدولة بلا + مثل 201012345678
+  facebook: "",   // اسم صفحة فيسبوك أو رابطها مثل my.page
+  email: "",      // بريد جيميل مثل you@gmail.com
+  orderEndpoint: "" // (اختياري) رابط Apps Script للإرسال التلقائي للبريد
+};
+(function(){
+  var c=window.WAI_CONFIG, items=[];
+  var wa=(c.whatsapp||"").replace(/\D/g,""), fb=(c.facebook||"").trim().replace(/^https?:\/\/(www\.|m\.)?(m\.me|facebook\.com)\//i,"").replace(/\/+$/,""), ml=(c.email||"").trim();
+  if(wa) items.push(["واتساب","+"+wa,"https://wa.me/"+wa]);
+  if(fb) items.push(["فيسبوك",fb,"https://facebook.com/"+encodeURIComponent(fb)]);
+  if(ml) items.push(["جيميل",ml,"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(ml)]);
+  if(!items.length) return;
+  var ul=document.getElementById("contact-list");
+  items.forEach(function(i){var li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("small"),b=document.createElement("b");
+    s.textContent=i[0];b.textContent=i[1];a.href=i[2];a.target="_blank";a.rel="noopener noreferrer";a.append(s,b);li.appendChild(a);ul.appendChild(li);});
+  document.getElementById("contact").hidden=false;
+})();
+</script>
+<script src="widget/gemini-widget.js" data-title="wai"
+  data-hints="ما الذي يمكنك فعله؟|كيف أركّبك في موقعي؟|أريد أن أطلب الخدمة"
+  data-prompt="اسمك wai، المساعد الذكي لموقع وليد العصي.
+
+مهمتك: التعريف بويدجت الدردشة الذي يعمل بـ Gemini ويُركَّب في أي موقع بسطر واحد، والإجابة عن أسئلة الزوار، واستلام طلب كل من يريد الخدمة.
+
+الأسلوب: عربية بسيطة ودودة ومختصرة (جملتان إلى ثلاث غالباً)، وإن كتب العميل بلغة أخرى فأجبه بلغته. اسأل سؤالاً واحداً في كل رد.
+
+المعلومات المتاحة: الويدجت يُركَّب بنسخ سطر واحد قبل وسم إغلاق الـ body، ويعمل على ووردبريس ووكس وشوبيفاي وصفحات HTML العادية بلا خادم ولا قاعدة بيانات. يجيب بالعربية وبأسلوب صاحب الموقع حسب التعليمات التي تكتبها له. ينتقل تلقائياً إلى موديل بديل إذا انشغل الأساسي. يستلم الطلبات ويرسلها برقم طلب عبر واتساب أو ماسنجر أو جيميل.
+
+الحدود: لا تخترع أسعاراً أو مدداً أو ميزات غير مذكورة هنا؛ إن سُئلت عنها فقل إن وليد سيؤكدها عند التواصل. لا تطلب كلمات مرور أو بيانات بطاقات أو مفاتيح API من أي عميل. إن سُئلت عن شيء خارج نطاق الموقع فاعتذر بلطف وأعد الحديث لما تقدمه."></script>
 </body>
 </html>
