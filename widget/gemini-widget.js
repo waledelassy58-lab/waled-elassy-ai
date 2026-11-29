@@ -1,7 +1,7 @@
 (function () {
   const s = document.currentScript;
   const KEY = "__GEMINI_API_KEY__";                // يستبدلها GitHub Actions أثناء النشر
-  const MODEL = s.dataset.model || "gemini-2.5-flash";
+  const MODEL = s.dataset.model || "gemini-3.8-flash";
   const PROMPT = s.dataset.prompt || "أنت مساعد ودود يجيب بإيجاز.";
   const TITLE = s.dataset.title || "المساعد الذكي";
   const COLOR = s.dataset.color || "#4285f4";
