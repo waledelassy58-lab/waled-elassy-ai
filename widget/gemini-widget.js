@@ -43,8 +43,14 @@
         body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT }] }, contents: history.slice(-20) }),
       });
       const data = await r.json();
-      const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "حدث خطأ، حاول مرة أخرى.";
-      wait.textContent = reply; history.push({ role: "model", parts: [{ text: reply }] });
-    } catch { wait.textContent = "تعذّر الاتصال."; }
+      const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("");
+      if (reply) {
+        wait.textContent = reply;
+        history.push({ role: "model", parts: [{ text: reply }] });
+      } else {
+        history.pop(); // لا نحتفظ بالرسالة الفاشلة في السجل
+        wait.textContent = "خطأ: " + (data?.error?.message || JSON.stringify(data));
+      }
+    } catch (err) { wait.textContent = "تعذّر الاتصال: " + err.message; }
   };
 })();
