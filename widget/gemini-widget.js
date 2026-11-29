@@ -2,6 +2,7 @@
   const s = document.currentScript;
   const KEY = "__GEMINI_API_KEY__";                // يستبدلها GitHub Actions أثناء النشر
   const MODEL = s.dataset.model || "gemini-3.8-flash";
+  const FALLBACK = s.dataset.fallback || "gemini-flash-latest"; // موديل بديل عند الضغط
   const PROMPT = s.dataset.prompt || "أنت مساعد ودود يجيب بإيجاز.";
   const TITLE = s.dataset.title || "المساعد الذكي";
   const COLOR = s.dataset.color || "#4285f4";
@@ -29,6 +30,30 @@
 
   const msgs = box.querySelector(".gw-msgs"), form = box.querySelector("form"), input = box.querySelector("input");
   const add = (t, c) => { const d = document.createElement("div"); d.className = "gw-m " + c; d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; };
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  // يطلب من Gemini، ويعيد المحاولة عند الضغط أو الأخطاء المؤقتة
+  async function ask() {
+    const models = [MODEL, MODEL, FALLBACK, FALLBACK];
+    let lastErr = "";
+    for (let i = 0; i < models.length; i++) {
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT }] }, contents: history.slice(-20) }),
+        });
+        const data = await r.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("");
+        if (reply) return reply;
+        lastErr = data?.error?.message || JSON.stringify(data);
+        const temporary = [429, 500, 503].includes(r.status) || /demand|overloaded|unavailable/i.test(lastErr);
+        if (!temporary) break;           // خطأ دائم: لا فائدة من الإعادة
+      } catch (err) { lastErr = err.message; }
+      await sleep(1500 * (i + 1));
+    }
+    throw new Error(lastErr);
+  }
 
   btn.onclick = () => { box.classList.toggle("open"); if (!msgs.children.length) add("مرحباً! كيف أقدر أساعدك؟", "gw-b"); };
   form.onsubmit = async (e) => {
@@ -37,20 +62,12 @@
     input.value = ""; add(text, "gw-u"); history.push({ role: "user", parts: [{ text }] });
     const wait = add("...", "gw-b");
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT }] }, contents: history.slice(-20) }),
-      });
-      const data = await r.json();
-      const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("");
-      if (reply) {
-        wait.textContent = reply;
-        history.push({ role: "model", parts: [{ text: reply }] });
-      } else {
-        history.pop(); // لا نحتفظ بالرسالة الفاشلة في السجل
-        wait.textContent = "خطأ: " + (data?.error?.message || JSON.stringify(data));
-      }
-    } catch (err) { wait.textContent = "تعذّر الاتصال: " + err.message; }
+      const reply = await ask();
+      wait.textContent = reply;
+      history.push({ role: "model", parts: [{ text: reply }] });
+    } catch (err) {
+      history.pop(); // لا نحتفظ بالرسالة الفاشلة في السجل
+      wait.textContent = "الخدمة مشغولة حالياً، حاولي بعد قليل.\n(" + err.message + ")";
+    }
   };
 })();
