@@ -24,7 +24,7 @@
 - املأ الحقول من كلام العميل، واترك الحقل "" إن لم يُذكر. لا تذكر رقماً للطلب من عندك.
 - لا تكتب هذا السطر قبل التأكيد الصريح، ولا تكرره إلا لطلب جديد منفصل.`;
   const BASE_PROMPT = s.dataset.prompt || "أنت مساعد ودود يجيب بإيجاز وبنفس لغة المستخدم.";   // احتياطي إذا تعذّر تحميل wai/instructions.md
-  let PROMPT = BASE_PROMPT + (ORDER_ON ? ORDER_RULES : "") + (HOOK ? TRACK_RULES : "");
+  let PROMPT = BASE_PROMPT + (ORDER_ON ? ORDER_RULES : "");
   const TITLE = s.dataset.title || "المساعد الذكي";
   const HINTS = (s.dataset.hints || "ماذا تقدمون؟|كيف أتواصل معكم؟|ساعدني في سؤال").split("|");
   const history = [];

@@ -24,7 +24,7 @@ Order-taking rules:
 - Fill the fields from the customer's words and leave "" if not mentioned. Never state an order number yourself.
 - Do not write that line before explicit confirmation, and do not repeat it except for a separate new order.`;
   const BASE_PROMPT = s.dataset.prompt || "You are a friendly assistant. Answer briefly in the user's language.";   // احتياطي إذا تعذّر تحميل wai/instructions.md
-  let PROMPT = BASE_PROMPT + (ORDER_ON ? ORDER_RULES : "") + (HOOK ? TRACK_RULES : "");
+  let PROMPT = BASE_PROMPT + (ORDER_ON ? ORDER_RULES : "");
   const TITLE = s.dataset.title || "wimo ai";
   const HINTS = (s.dataset.hints || "What do you offer?|I want to place an order|Track my order").split("|");
   const history = [];
