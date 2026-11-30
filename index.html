@@ -1,220 +1,170 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>وليد العصي | wai مساعد ذكي لموقعك</title>
-<meta name="description" content="أضف مساعداً ذكياً يعمل بـ Gemini إلى أي موقع بسطر واحد، يجيب زوّارك ويستلم طلباتهم.">
-<meta name="theme-color" content="#04030D">
+<title>wimo ai | AI assistant that replies, takes orders and tracks them</title>
+<meta name="description" content="wimo ai answers your customers, takes their orders and lets them track order status. Add it to any website with one line of code.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04030D;--ink:#EDEBFF;--mute:#9C99C4;--line:rgba(150,140,255,.18);--v:#8F83FF;--glass:rgba(120,100,255,.07)}
+:root{--ink:#141012;--mute:#5d5a5c;--line:#e9e7e8;--bg:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#f4f2f3;--mute:#a9a5a7;--line:#2a2628;--bg:#0f0d0e}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:17px;overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--v);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.grad{background:linear-gradient(180deg,#fff 15%,#B9B1FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* ===== الرأس ===== */
-header{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto;padding:22px 24px}
-.logo{font-family:"Reem Kufi",sans-serif;font-size:26px;font-weight:700;text-decoration:none}
-.logo i{font-style:normal;color:var(--v)}
-nav a{margin-inline-start:26px;text-decoration:none;color:var(--mute);font-weight:500;transition:color .2s}
-nav a:hover{color:#fff}
-/* ===== البطل ===== */
-.hero{position:relative;overflow:hidden;padding:96px 0 96px;text-align:center;
-  background:radial-gradient(ellipse 60% 45% at 50% 28%,rgba(80,60,230,.22),transparent 70%),
-             radial-gradient(1.5px 1.5px at 12% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 84% 14%,#fff7,transparent),
-             radial-gradient(1px 1px at 70% 40%,#fff6,transparent),radial-gradient(1px 1px at 25% 48%,#fff5,transparent),
-             radial-gradient(1.5px 1.5px at 92% 58%,#9dff9d99,transparent)}
-.plus{position:absolute;top:150px;width:14px;height:14px;opacity:.55}
-.plus::before,.plus::after{content:"";position:absolute;background:#cfcbff}
-.plus::before{left:6.5px;top:0;width:1px;height:14px}.plus::after{top:6.5px;left:0;height:1px;width:14px}
-.plus.l{left:max(24px,8%)}.plus.r{right:max(24px,8%)}
-.arch{position:relative;width:min(940px,94vw);height:440px;margin:0 auto;
-  -webkit-mask-image:linear-gradient(#000 58%,transparent 100%);mask-image:linear-gradient(#000 58%,transparent 100%)}
-.arch-line,.arch-glow{position:absolute;inset:0;border-radius:470px 470px 0 0/240px 240px 0 0;padding:1.5px;
-  background:linear-gradient(180deg,rgba(185,175,255,.95),rgba(110,90,255,.5) 55%,rgba(90,70,255,.1));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.arch-glow{filter:blur(16px);opacity:.75;padding:6px;animation:glow 6s ease-in-out infinite}
-@keyframes glow{50%{opacity:.4}}
-.arch-fill{position:absolute;inset:0;border-radius:470px 470px 0 0/240px 240px 0 0;background:radial-gradient(ellipse 55% 50% at 50% 14%,rgba(110,90,255,.3),transparent 70%)}
-.arch canvas{position:absolute;inset:0;width:100%;height:100%}
-.ai-box{position:absolute;left:50%;top:17%;transform:translateX(-50%);width:84px;height:54px;display:grid;place-items:center;
-  font:600 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#d9d5ff;text-shadow:0 0 12px #8F83FF}
-.ai-box::before,.ai-box::after{content:"";position:absolute;width:12px;height:12px;border:1.5px solid #cfcbff;opacity:.8}
-.ai-box::before{left:0;top:0;border-right:0;border-bottom:0}.ai-box::after{right:0;bottom:0;border-left:0;border-top:0}
-.hero-txt{position:relative;z-index:2;margin-top:-178px;padding:0 20px}
-.tag{display:inline-flex;align-items:center;gap:12px;padding:5px 16px;border:1px solid rgba(190,185,255,.28);border-radius:3px;
-  font:500 11.5px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#cfcbff;direction:ltr;background:rgba(10,8,30,.6)}
-.tag i{width:2px;height:13px;background:#cfcbff;opacity:.85}
-h1{margin:34px auto 0;max-width:17em;text-wrap:balance;font-size:clamp(36px,6.2vw,66px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
-.lead{margin:22px auto 34px;color:var(--mute);max-width:36em;font-size:18.5px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-block;padding:13px 28px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid rgba(190,185,255,.35);background:rgba(255,255,255,.04);color:var(--ink);transition:transform .15s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(110,90,255,.3)}
-.btn.p{background:linear-gradient(135deg,#F1EFFF,#B7AEFF);color:#0B0820;border-color:transparent}
-/* ===== الأقسام ===== */
-.sec{padding:88px 0;border-top:1px solid var(--line)}
-.sec h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.35;margin-bottom:12px;max-width:16em}
-.sec .sub{color:var(--mute);max-width:36em;margin-bottom:40px}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid #7b6cff;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:22px 24px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:22px;text-decoration:none}
+.logo svg{width:26px;height:26px;fill:var(--ink)}
+nav{display:flex;gap:30px;font-size:14px;font-weight:500}nav a{text-decoration:none}
+.pill{display:inline-block;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.pill.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.hero{text-align:center;padding:64px 0 40px}
+h1{font-size:clamp(38px,6.4vw,68px);line-height:1.1;font-weight:600;letter-spacing:-.03em;max-width:12em;margin:0 auto}
+.lead{margin:22px auto 30px;color:var(--mute);max-width:32em;font-size:17px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stage{position:relative;margin:56px auto 0;max-width:940px;height:420px;border-radius:28px;overflow:hidden;
+ background:radial-gradient(60% 80% at 8% 20%,#efff4a,transparent 60%),radial-gradient(50% 70% at 92% 80%,#6fd49a,transparent 60%),radial-gradient(60% 60% at 60% 10%,#bfe3f2,transparent 70%),#dbeeea}
+.orb{position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,#b9b1ff 45%,#6f63ff);box-shadow:0 30px 80px rgba(90,70,255,.35);animation:fl 6s ease-in-out infinite}
+.orb::after{content:"wimo";position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:34px;color:#fff;letter-spacing:-.02em}
+@keyframes fl{50%{transform:translate(-50%,-54%)}}
+.fc{position:absolute;background:#fff;color:#141012;border-radius:16px;padding:12px 16px;font-size:13px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.12);animation:fl2 7s ease-in-out infinite}
+.fc b{display:block;font-size:13px}.fc small{color:#5d5a5c;font-size:12px}
+.fc.a{left:6%;top:52%}.fc.b{right:6%;top:18%;animation-delay:-2s}.fc.c{right:10%;bottom:10%;animation-delay:-4s}
+.tag{display:inline-block;font-size:11px;font-weight:600;background:#e6f7ec;color:#157a3c;border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.tag.y{background:#fff3c4;color:#8a6200}
+@keyframes fl2{50%{transform:translateY(-8px)}}
+.works{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;padding:44px 0 8px;color:var(--mute);font-weight:600;font-size:18px}
+.sec{padding:88px 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;font-weight:600;max-width:15em}
+.sub{color:var(--mute);margin:12px 0 36px;max-width:36em}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(120,100,255,.1),rgba(255,255,255,.015));transition:border-color .2s,transform .2s}
-.card:hover{border-color:rgba(160,150,255,.45);transform:translateY(-3px)}
-.card b{display:block;font-size:19px;margin-bottom:6px}
-.card p{color:var(--mute);font-size:15.5px;line-height:1.85}
-.card .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:14px;background:rgba(143,131,255,.16);color:#cfcbff;font:600 14px ui-monospace,monospace}
-/* محادثة تجريبية */
-.demo{max-width:520px;margin:0 auto;background:rgba(14,11,40,.8);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(60,40,200,.25)}
-.demo-h{background:linear-gradient(135deg,#1B1450,#3A2A9A);padding:14px 20px;display:flex;gap:12px;align-items:center;font-weight:700}
-.demo-h span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
-.demo-b{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:260px}
-.dm{padding:11px 16px;border-radius:16px;max-width:84%;font-size:15.5px;line-height:1.7}
-.dm.u{background:linear-gradient(135deg,#3D7BFF,#7B4DFF);color:#fff;align-self:flex-start;border-end-start-radius:4px}
-.dm.b{background:rgba(255,255,255,.08);align-self:flex-end;border-end-end-radius:4px}
-.demo-f{padding:14px 20px;border-top:1px solid var(--line);color:#7F7CA6;font-size:15px}
-/* تواصل */
-.contact ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:14px}
-.contact a{display:flex;flex-direction:column;min-width:230px;padding:16px 22px;border-radius:14px;background:var(--glass);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .2s}
-.contact a:hover{transform:translateY(-2px);border-color:rgba(160,150,255,.5)}
-.contact small{color:var(--mute);font-size:14px}.contact b{direction:ltr;text-align:right;font-size:17px}
-/* التركيب */
-.code{position:relative;background:#080620;border-radius:16px;padding:24px;direction:ltr;text-align:left;overflow-x:auto;border:1px solid var(--line)}
-.code pre{font:14.5px/1.9 ui-monospace,Menlo,Consolas,monospace;color:#CFE3FF;white-space:pre}
-.code .k{color:#FFC470}.code .v{color:#8DEBDD}
-.copy{position:absolute;top:12px;right:12px;font:inherit;font-size:14px;font-weight:700;background:linear-gradient(135deg,#F1EFFF,#B7AEFF);color:#0B0820;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
-footer{padding:36px 0;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
-@media(max-width:820px){nav{display:none}.arch{height:360px}.hero-txt{margin-top:-130px}.ai-box{top:14%}.hero{padding-top:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.contact a{transition:none}.arch-glow{animation:none}}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px}
+.card i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#efff4a;color:#141012;font-weight:600;margin-bottom:16px}
+.card b{display:block;font-size:18px;margin-bottom:6px}.card p{color:var(--mute);font-size:15px}
+.track{border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:center}
+.track form{display:flex;gap:10px;flex-wrap:wrap}
+.track input{flex:1;min-width:200px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px}
+.track button{cursor:pointer;font:inherit;font-size:14px}
+#res{margin-top:18px;font-size:15px;min-height:24px}
+.steps{display:flex;gap:6px;margin-top:12px}.steps span{flex:1;height:6px;border-radius:9px;background:var(--line)}.steps span.on{background:#2fb46a}
+.code{background:#0f0d14;color:#d9e8ff;border-radius:20px;padding:26px;overflow-x:auto;position:relative}
+.code pre{font:13.5px/1.9 ui-monospace,Menlo,Consolas,monospace}.code .k{color:#ffc470}.code .v{color:#8debdd}
+.copy{position:absolute;top:12px;right:12px;border:0;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:500;background:#fff;cursor:pointer}
+.contact{list-style:none;display:flex;flex-wrap:wrap;gap:14px;padding:0}
+.contact a{display:flex;flex-direction:column;min-width:230px;padding:16px 22px;border-radius:16px;border:1px solid var(--line);text-decoration:none}
+.contact small{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:14px}
+@media(max-width:820px){nav{display:none}.track{grid-template-columns:1fr;padding:26px}.stage{height:340px}.orb{width:170px;height:170px}.fc.a{top:60%;left:3%}.fc.b{right:3%}.fc.c{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-  <a class="logo" href="#">وليد<i>.</i>ai</a>
-  <nav><a href="#features">المميزات</a><a href="#demo">جرّبه</a><a href="#install">التركيب</a><a href="#contact">تواصل معنا</a></nav>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z"/></svg>wimo ai</a>
+  <nav><a href="#features">Product</a><a href="#track">Track order</a><a href="#install">Install</a><a href="#contact">Support</a></nav>
+  <a class="pill" href="#install">Get Started</a>
 </header>
 
-<section class="hero">
-  <span class="plus l" aria-hidden="true"></span><span class="plus r" aria-hidden="true"></span>
-  <div class="arch" aria-hidden="true">
-    <div class="arch-fill"></div><div class="arch-glow"></div><div class="arch-line"></div>
-    <canvas id="dots"></canvas>
-    <div class="ai-box">AI</div>
+<main>
+<section class="hero wrap" id="top">
+  <h1>The AI assistant that sells while you sleep</h1>
+  <p class="lead">Reply to customers, take orders and track every order status, all from one smart chat you add to your website in minutes.</p>
+  <div class="btns"><a class="pill" href="#install">Get Started, It's Free</a><a class="pill o" href="#track">Track an Order</a></div>
+  <div class="stage" aria-hidden="true">
+    <div class="orb"></div>
+    <div class="fc a"><span class="tag">New</span><b>Sara M.</b><small>Hi! Do you have this in black?</small></div>
+    <div class="fc b"><span class="tag">Order confirmed</span><b>WIMO-261130-K7QX</b><small>2 items · Cash on delivery</small></div>
+    <div class="fc c"><span class="tag y">Shipped</span><b>Status updated</b><small>Customer notified instantly</small></div>
   </div>
-  <div class="hero-txt wrap">
-    <span class="tag"><i></i>NEXT-GEN AI ASSISTANT<i></i></span>
-    <h1 class="grad">مساعد يجيب زوّار موقعك، حتى وأنت نائم</h1>
-    <p class="lead">أضف محادثة ذكية بالعربية إلى أي موقع بسطر واحد. تعمل بـ Gemini من Google، وتجيب بأسلوبك أنت، وتستلم طلبات عملائك برقم لكل طلب.</p>
-    <div class="btns">
-      <a class="btn p" href="#install">ركّبه في موقعك</a>
-      <a class="btn" href="#features">كيف يعمل؟</a>
-    </div>
+  <div class="works"><span>WhatsApp</span><span>Messenger</span><span>Gmail</span><span>Google Sheets</span><span>Gemini</span></div>
+</section>
+
+<section class="sec wrap" id="features">
+  <h2>Everything your store needs from one chat</h2>
+  <p class="sub">No server, no database. Customize it with simple text files and keep full control of what it says.</p>
+  <div class="cards">
+    <div class="card"><i>01</i><b>Answers customers</b><p>Trained on your own instructions: products, prices, policies and tone. Replies in the customer's language.</p></div>
+    <div class="card"><i>02</i><b>Takes orders</b><p>Collects name, phone, address and items step by step, confirms, then issues a unique order number.</p></div>
+    <div class="card"><i>03</i><b>Tracks order status</b><p>Customers ask the chat or use the tracker to see New, Preparing, Shipped or Delivered anytime.</p></div>
+    <div class="card"><i>04</i><b>You stay in control</b><p>Every order lands in your Google Sheet and inbox. Change a status there and customers see it right away.</p></div>
   </div>
 </section>
 
-<div class="wrap">
-  <section class="sec" id="features">
-    <h2 class="grad">أربعة أشياء تجعله مختلفاً</h2>
-    <p class="sub">كل ما تحتاجه ليخدم زوّارك دون خادم ولا قاعدة بيانات.</p>
-    <div class="cards">
-      <div class="card"><span class="n">01</span><b>سطر واحد فقط</b><p>انسخ الكود والصقه في موقعك على ووردبريس أو وكس أو شوبيفاي أو HTML عادي.</p></div>
-      <div class="card"><span class="n">02</span><b>يتكلم بأسلوبك</b><p>اكتب له تعليماتك: منتجاتك وأسعارك ونبرة ردّك، فيجيب الزوار كأنه أحد فريقك.</p></div>
-      <div class="card"><span class="n">03</span><b>يستلم الطلبات</b><p>بعد أن يؤكد العميل طلبه يولّد رقماً له ويجهّز رسالة مخصّصة تُرسل بضغطة عبر واتساب أو ماسنجر أو جيميل.</p></div>
-      <div class="card"><span class="n">04</span><b>يعمل دائماً</b><p>إذا انشغل الموديل الأساسي، ينتقل تلقائياً إلى موديل بديل ليبقى الرد متاحاً.</p></div>
+<section class="sec wrap" id="track">
+  <div class="track">
+    <div>
+      <h2>Where is my order?</h2>
+      <p class="sub" style="margin-bottom:22px">Enter your order number to see its latest status.</p>
+      <form id="tf"><input id="tid" placeholder="e.g. WIMO-261130-K7QX" aria-label="Order number" required><button class="pill" type="submit">Track</button></form>
+      <div id="res" role="status" aria-live="polite"></div>
     </div>
-  </section>
+    <div class="card"><i>✦</i><b>How it works</b><p>When the AI confirms an order, it is saved to your Google Sheet with the status "New". You update the Status column, and customers see the change here or by asking the chat.</p></div>
+  </div>
+</section>
 
-  <section class="sec" id="demo">
-    <h2 class="grad">هكذا يجيب زوّارك</h2>
-    <p class="sub">مثال على محادثة حقيقية، وجرّب wai بنفسك من الزر أسفل الصفحة.</p>
-    <div class="demo" aria-hidden="true">
-      <div class="demo-h"><span>✦</span>wai</div>
-      <div class="demo-b">
-        <div class="dm b">مرحباً بك 👋 كيف أستطيع مساعدتك اليوم؟</div>
-        <div class="dm u">هل تشحنون إلى السعودية؟</div>
-        <div class="dm b">نعم، نشحن إلى جميع مدن المملكة خلال 3 إلى 5 أيام عمل. هل تريد تفاصيل الأسعار؟</div>
-      </div>
-      <div class="demo-f">اكتب رسالتك...</div>
-    </div>
-  </section>
-
-  <section class="sec contact" id="contact" hidden>
-    <h2 class="grad">تواصل معنا مباشرة</h2>
-    <ul id="contact-list"></ul>
-  </section>
-</div>
-
-<section class="sec" id="install">
-  <div class="wrap">
-    <h2 class="grad">الصق هذا قبل &lt;/body&gt;</h2>
-    <p class="sub">غيّر العنوان واللون والتعليمات كما تريد.</p>
-    <div class="code">
-      <button class="copy" id="copy">نسخ</button>
+<section class="sec wrap" id="install">
+  <h2>Paste this before &lt;/body&gt;</h2>
+  <p class="sub">Change the title, color and instructions as you like.</p>
+  <div class="code"><button class="copy" id="copy">Copy</button>
 <pre id="snippet">&lt;script src="<span class="v">https://waledelassy58-lab.github.io/waled-elassy-ai/widget/gemini-widget.js</span>"
-  <span class="k">data-title</span>="مساعدي الذكي"
-  <span class="k">data-color</span>="#00857C"
+  <span class="k">data-title</span>="wimo ai"
   <span class="k">data-whatsapp</span>="201000000000"
-  <span class="k">data-facebook</span>="your.page"
   <span class="k">data-email</span>="you@gmail.com"
-  <span class="k">data-prompt</span>="أنت مساعد متجر، أجب بإيجاز"&gt;&lt;/script&gt;</pre>
-    </div>
-  </div>
+  <span class="k">data-order-endpoint</span>="YOUR_APPS_SCRIPT_URL"
+  <span class="k">data-prompt</span>="You are the assistant of my store..."&gt;&lt;/script&gt;</pre></div>
 </section>
 
-<div class="wrap"><footer>© وليد العصي · يعمل بـ Gemini من Google</footer></div>
+<section class="sec wrap contact" id="contact" hidden>
+  <h2>Talk to us directly</h2><p class="sub"></p><ul class="contact" id="contact-list"></ul>
+</section>
+</main>
 
-<!-- ===== إعدادات التواصل: ضع بياناتك هنا فقط. تظهر في قائمة "تواصل معنا" وتُستخدم لإرسال الطلبات من المحادثة ===== -->
+<div class="wrap"><footer>© wimo ai · Powered by Gemini from Google</footer></div>
+
 <script>
 window.WAI_CONFIG = {
-  whatsapp: "201274672579",   // رقم واتساب بكود الدولة بلا + مثل 201012345678
-  facebook: "waled.mahran.2025",   // اسم صفحة فيسبوك أو رابطها مثل my.page
-  email: "waledelassy58@gmail.com",      // بريد جيميل مثل you@gmail.com
-  orderEndpoint: "" // (اختياري) رابط Apps Script للإرسال التلقائي للبريد
+  whatsapp: "201274672579",
+  facebook: "waled.mahran.2025",
+  email: "waledelassy58@gmail.com",
+  orderEndpoint: "" // paste your Google Apps Script Web App URL here (see order-sheet.gs)
 };
 (function(){
-  var c=window.WAI_CONFIG, items=[];
-  var wa=(c.whatsapp||"").replace(/\D/g,""), fb=(c.facebook||"").trim().replace(/^https?:\/\/(www\.|m\.)?(m\.me|facebook\.com)\//i,"").replace(/\/+$/,""), ml=(c.email||"").trim();
-  if(wa) items.push(["واتساب","+"+wa,"https://wa.me/"+wa]);
-  if(fb) items.push(["فيسبوك",fb,"https://facebook.com/"+encodeURIComponent(fb)]);
-  if(ml) items.push(["جيميل",ml,"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(ml)]);
-  if(!items.length) return;
+  var c=window.WAI_CONFIG,items=[],wa=(c.whatsapp||"").replace(/\D/g,""),fb=(c.facebook||"").trim(),ml=(c.email||"").trim();
+  if(wa)items.push(["WhatsApp","+"+wa,"https://wa.me/"+wa]);
+  if(fb)items.push(["Facebook",fb,"https://facebook.com/"+encodeURIComponent(fb)]);
+  if(ml)items.push(["Email",ml,"mailto:"+ml]);
+  if(!items.length)return;
   var ul=document.getElementById("contact-list");
   items.forEach(function(i){var li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("small"),b=document.createElement("b");
     s.textContent=i[0];b.textContent=i[1];a.href=i[2];a.target="_blank";a.rel="noopener noreferrer";a.append(s,b);li.appendChild(a);ul.appendChild(li);});
   document.getElementById("contact").hidden=false;
 })();
-</script>
-
-<script>
-document.getElementById("copy").onclick=function(){
-  navigator.clipboard.writeText(document.getElementById("snippet").innerText).then(()=>{this.textContent="تم النسخ";setTimeout(()=>this.textContent="نسخ",1800)});
+document.getElementById("copy").onclick=function(){navigator.clipboard.writeText(document.getElementById("snippet").innerText).then(()=>{this.textContent="Copied";setTimeout(()=>this.textContent="Copy",1800)})};
+/* Order tracker: reads status from the Apps Script endpoint */
+var STAGES=["New","Preparing","Shipped","Delivered"];
+document.getElementById("tf").onsubmit=function(e){
+  e.preventDefault();
+  var id=document.getElementById("tid").value.trim().toUpperCase(),res=document.getElementById("res"),ep=(window.WAI_CONFIG.orderEndpoint||"").trim();
+  if(!ep){res.textContent="Tracking is not connected yet. Add your Apps Script URL in WAI_CONFIG.orderEndpoint.";return}
+  res.textContent="Checking...";
+  fetch(ep+(ep.includes("?")?"&":"?")+"id="+encodeURIComponent(id)).then(r=>r.json()).then(function(d){
+    if(!d||!d.found){res.textContent="No order found with that number. Please check it and try again.";return}
+    var i=STAGES.indexOf(d.status);res.textContent="";
+    var b=document.createElement("b");b.textContent=id+" · "+d.status;res.appendChild(b);
+    var s=document.createElement("div");s.className="steps";
+    STAGES.forEach(function(_,n){var x=document.createElement("span");if(i>=0&&n<=i)x.className="on";s.appendChild(x)});
+    res.appendChild(s);
+  }).catch(function(){res.textContent="Could not reach the tracking service. Try again shortly."});
 };
-/* جسيمات القوس: عدسة من النقاط في الأعلى وعمودان على الجانبين */
-(function(){
-  var cv=document.getElementById("dots"),cx=cv.getContext("2d"),P=[],W,H,dpr=Math.min(2,devicePixelRatio||1),
-      still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  function build(){
-    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);P=[];
-    for(var i=0;i<460;i++){var u=Math.random()*2-1,top=H*.2+H*.1*u*u,bot=H*.36+H*.045*u*u-H*.03*(1-u*u);
-      P.push({x:W*.5+u*W*.27,y:top+Math.random()*(bot-top),r:Math.random()*1.1+.5,p:Math.random()*6.28,s:.6+Math.random()*1.4,a:.35+Math.random()*.6});}
-    [[.075,.12],[.88,.925]].forEach(function(c){for(var j=0;j<150;j++){var y=H*(.58+Math.random()*.4);
-      P.push({x:W*(c[0]+Math.random()*(c[1]-c[0])),y:y,r:Math.random()*1.1+.5,p:Math.random()*6.28,s:.5+Math.random()*1.2,a:.25+Math.random()*.5});}});
-  }
-  function draw(t){
-    cx.clearRect(0,0,W,H);
-    for(var i=0;i<P.length;i++){var q=P[i],o=q.a*(.55+.45*Math.sin(t*.001*q.s+q.p));
-      cx.fillStyle="rgba(196,188,255,"+o.toFixed(3)+")";cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.283);cx.fill();}
-    if(!still&&!document.hidden)requestAnimationFrame(draw);else if(!still)setTimeout(function(){requestAnimationFrame(draw)},500);
-  }
-  build();requestAnimationFrame(draw);
-  addEventListener("resize",build);
-})();
 </script>
-<script src="widget/gemini-widget.js" data-title="wai"
-  data-hints="ما الذي يمكنك فعله؟|كيف أركّبك في موقعي؟|أريد أن أطلب الخدمة"
-  data-prompt="اسمك wai، المساعد الذكي لموقع وليد العصي. أجب بالعربية بإيجاز ولطف."></script>
+<script src="widget/gemini-widget.js" data-title="wimo ai"
+  data-hints="What can you do?|I want to place an order|Track my order"
+  data-prompt="You are wimo ai, the smart assistant of this website. Reply briefly and kindly."></script>
 </body>
 </html>

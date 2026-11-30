@@ -1,57 +1,23 @@
-# Gemini Chat Widget 💬
-ويدجت شات بـ Gemini يعمل بالكامل على GitHub (Pages + Actions) ويتركّب في أي موقع بسطر واحد.
+# wimo ai
 
-## التشغيل
-1. أنشئي مفتاحاً من https://aistudio.google.com/apikey
-2. ارفعي المشروع إلى مستودع GitHub جديد (فرع `main`).
-3. Settings → Secrets and variables → Actions → New repository secret
-   الاسم: `GEMINI_API_KEY` والقيمة: المفتاح.
-4. Settings → Pages → Source: **GitHub Actions**.
-5. Actions → Deploy to GitHub Pages → Run workflow (أو أي push).
-6. حمّي المفتاح (مهم): Google Cloud Console → APIs & Services → Credentials → المفتاح →
-   Application restrictions: **Websites** وأضيفي دومين موقعك و `https://USERNAME.github.io/*`
-   وحدّدي الحصة (Quota) إن أمكن.
+AI chat assistant for any website: answers customers, takes orders, and lets customers track order status. Runs on GitHub Pages + Google Apps Script, no server needed.
 
-## التركيب في أي موقع
+## Setup
+1. Get a key at https://aistudio.google.com/apikey and add it as the repository secret `GEMINI_API_KEY`.
+2. Settings > Pages > Source: GitHub Actions, then push to `main`.
+3. Restrict the key to your website domain in Google Cloud Console.
+
+## Orders and tracking (free)
+1. Create a Google Sheet > Extensions > Apps Script, paste `order-sheet.gs`, set `TO`, then Deploy as a Web app (Execute as: Me, Access: Anyone).
+2. Put the Web app URL in `index.html` (`WAI_CONFIG.orderEndpoint`) or `data-order-endpoint`.
+3. Every confirmed order is saved in the "Orders" sheet with status New and emailed to you.
+4. Change the Status column (New, Preparing, Shipped, Delivered, Cancelled). Customers see it in the tracker section or by asking the chat.
+
+## Customize replies
+Edit `wai/instructions.md` (your products, prices, policies, tone). Contact channels (WhatsApp, Messenger, Gmail) go in `WAI_CONFIG` in `index.html`.
+
+## Install on any site
 ```html
 <script src="https://USERNAME.github.io/REPO/widget/gemini-widget.js"
-  data-title="مساعدي الذكي" data-color="#4285f4"
-  data-prompt="أنت مساعد متجر X" data-model="gemini-2.5-flash"></script>
+  data-title="wimo ai" data-whatsapp="201000000000" data-order-endpoint="YOUR_APPS_SCRIPT_URL"></script>
 ```
-
-## استلام الطلبات (واتساب / فيسبوك / جيميل)
-بعد أن يؤكد العميل طلبه داخل المحادثة، يولّد الويدجت **رقم طلب** (مثل `WAI-261129-CHJK`) ويعرض بطاقة بأزرار إرسال تفتح الرسالة جاهزة. تظهر فقط القنوات التي تضبطها:
-
-| الخاصية | القيمة | مثال |
-|---|---|---|
-| `data-whatsapp` (أو `WAI_CONFIG.whatsapp` في index.html) | رقم واتساب بصيغة دولية | `201012345678` |
-| `data-facebook` | اسم صفحة فيسبوك أو رابطها | `my.page` |
-| `data-email` | بريد جيميل | `you@gmail.com` |
-| `data-order-endpoint` | (اختياري) رابط Apps Script للإرسال التلقائي للبريد | انظر `order-email.gs` |
-| `data-order-msg` | (اختياري) قالب الرسالة، المتغيرات: `{id} {name} {phone} {address} {items} {total} {notes}` و`\n` لسطر جديد | |
-| `data-order-prefix` | (اختياري) بادئة رقم الطلب | `WAI` |
-
-ملاحظات مهمة:
-- **واتساب وجيميل**: تُفتح الرسالة جاهزة ويضغط العميل «إرسال» بنفسه.
-- **ماسنجر**: لا يقبل نصاً جاهزاً في الرابط، فتُنسخ الرسالة تلقائياً ويلصقها العميل في المحادثة.
-- **الإرسال التلقائي** بلا ضغط من العميل ممكن للبريد فقط عبر `order-email.gs` (مجاني). واتساب وماسنجر يتطلبان خادماً وواجهات Meta الرسمية.
-- التعليمات (البرومبت) في `data-prompt` داخل `index.html`؛ عدّل المنتجات والأسعار فيها. قواعد أخذ الطلب تُضاف تلقائياً.
-
-> **أسهل طريقة:** املأ `window.WAI_CONFIG` في `index.html` (واتساب، فيسبوك، جيميل). تظهر البيانات في قسم «تواصل معنا» بالصفحة وتُستخدم تلقائياً لإرسال الطلبات من المحادثة، دون لمس وسم الـ script.
-
-## التحكم بالمعرفة والموقع (مجلد `wai/`)
-المساعد يأخذ تعليماته وأعمالك من ملفات خارجية، فتعدّلها دون لمس الكود (ارفعها إلى GitHub وتُحدَّث خلال دقائق):
-
-| الملف | الوظيفة |
-|---|---|
-| `wai/instructions.md` | تعليمات المساعد كاملة: شخصيته وأسلوبه وحدوده وما يعرضه. |
-| `wai/projects.json` | أعمالك ومشاريعك. الصيغة في `wai/projects.example.json` (`id` و`title` و`description` و`url` و`tags`). |
-
-بعد التحميل يستطيع النموذج استخدام هذه الأدوات، وكلها **للقراءة فقط** (لا تعدّل الموقع ولا تنفّذ أكواداً):
-- **go_to_section:** ينقل الزائر إلى قسم من الصفحة (يكتشف الأقسام ذات `id` تلقائياً).
-- **find_in_site:** يبحث في محتوى الصفحة والمشاريع.
-- **show_project:** يعرض بطاقة مشروع برابطه.
-- **audit_site:** فحص شامل غير اختراقي: العنوان والوصف ولغة الصفحة والجوال ووسوم المشاركة والعناوين والصور والروابط والحقول والأمان البسيط والروابط الداخلية والأداء.
-
-خصائص اختيارية على وسم الـ script: `data-pages="about.html,contact.html"` لإضافة صفحات من نفس الموقع للبحث والفحص الشامل، و`data-tools="off"` لإيقاف الأدوات، و`data-knowledge="رابط/مجلد/"` لتغيير مكان الملفات.
-ملاحظة: يقرأ الودجت صفحات الموقع الذي رُكّب عليه فقط (نفس النطاق)، ولا يتحكم بمواقع أخرى.
