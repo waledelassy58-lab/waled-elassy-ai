@@ -146,6 +146,26 @@ Order-taking rules:
   .gw-menu.on{display:flex}.gw-menu a,.gw-menu button{background:none;border:0;color:#e9e7ff;text-align:start;padding:9px 12px;border-radius:9px;font-size:13.5px;cursor:pointer;text-decoration:none}.gw-menu a:hover,.gw-menu button:hover{background:rgba(255,255,255,.09)}
   @media(max-width:480px){.gw .gw-box{right:8px;left:8px;width:auto;bottom:92px;height:calc(100vh - 108px)}.gw-hello{font-size:25px}}
 `; document.head.appendChild(s2); }
+  { const s3 = document.createElement("style"); s3.textContent = `
+  /* ===== لوجو العيون داخل الدايرة + تنسيق الكروت داخل البوكس ===== */
+  .gw .gw-top .tt{display:flex;align-items:center;gap:10px;visibility:hidden;font-size:14px}.gw-box.chat .gw-top .tt{visibility:visible}
+  .gw-top .tt .gw-orb{font-size:34px;flex:none}.gw-top .tt b{font-weight:600;color:#dcd9ff}
+  .gw-stage{position:relative;display:grid;place-items:center;width:150px;height:150px;margin-bottom:12px;flex:none}
+  .gw-stage::before,.gw-stage::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px solid rgba(143,141,255,.55);animation:gwping 3.6s ease-out infinite;pointer-events:none}
+  .gw-stage::after{animation-delay:1.8s;border-color:rgba(111,212,255,.5)}
+  @keyframes gwping{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+  .gw.think .gw-stage::before,.gw.think .gw-stage::after{animation-duration:1.4s}
+  .gw-stage .gw-orb{font-size:112px;transform:perspective(520px) rotateY(calc(var(--ox,0)*16deg)) rotateX(calc(var(--oy,0)*-16deg));transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 12px 40px rgba(130,110,255,.55))}
+  .gw-box.open .gw-stage{animation:gwpop .8s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes gwpop{from{opacity:0;transform:scale(.4) translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes gwup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .gw-box.open .gw-hello{animation:gwup .6s .25s ease both}.gw-box.open .gw-cards{animation:gwup .6s .4s ease both}
+  .gw .gw-hello{margin:0 0 22px;font-size:27px}
+  .gw .gw-hero{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  .gw .gw-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;padding:0 20px;scroll-snap-type:none}
+  .gw .gw-card{width:auto;min-width:0;min-height:88px;padding:12px 14px;gap:10px;font-size:12.8px}
+  @media(max-height:660px){.gw-stage{width:110px;height:110px}.gw-stage .gw-orb{font-size:80px}.gw .gw-hello{font-size:22px;margin-bottom:14px}.gw .gw-card{min-height:72px}}
+`; document.head.appendChild(s3); }
   if (!document.querySelector('link[href*="family=Poppins"]')) {
     const l = document.createElement("link"); l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap"; document.head.appendChild(l);
@@ -156,8 +176,8 @@ Order-taking rules:
   root.innerHTML = `
     <button class="gw-btn" aria-label="Open chat">${ORB}</button>
     <div class="gw-box" role="dialog" aria-label="${TITLE}">
-      <div class="gw-top"><button type="button" class="gw-ic gw-new" aria-label="New Chat" title="New Chat">＋</button><span class="tt">${TITLE}</span><button class="gw-ic gw-x" aria-label="Close">×</button></div>
-      <div class="gw-hero"><div class="gw-ball"></div><h2 class="gw-hello">Hey there<br>How can I assist you?</h2><div class="gw-cards"><button type="button" class="gw-card" data-q="I want to place an order"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h10l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span>Place an order</span></button><button type="button" class="gw-card" data-q="Track my order"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Track my order</span></button><button type="button" class="gw-card" data-q="What do you offer?"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Products and prices</span></button><button type="button" class="gw-card" data-q="I need help from the support team"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Talk to our support team</span></button></div></div>
+      <div class="gw-top"><button type="button" class="gw-ic gw-new" aria-label="New Chat" title="New Chat">＋</button><span class="tt">${ORB}<b>${TITLE}</b></span><button class="gw-ic gw-x" aria-label="Close">×</button></div>
+      <div class="gw-hero"><div class="gw-stage">${ORB}</div><h2 class="gw-hello">Hey there<br>How can I assist you?</h2><div class="gw-cards"><button type="button" class="gw-card" data-q="I want to place an order"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h10l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span>Place an order</span></button><button type="button" class="gw-card" data-q="Track my order"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Track my order</span></button><button type="button" class="gw-card" data-q="What do you offer?"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Products and prices</span></button><button type="button" class="gw-card" data-q="I need help from the support team"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Talk to our support team</span></button></div></div>
       <div class="gw-msgs" aria-live="polite"></div>
       <form class="gw-form"><div class="gw-menu"></div><div class="gw-inbox">
         <button type="button" class="gw-clip" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.7 17a1.7 1.7 0 01-2.4-2.4l7.5-7.5"/></svg></button>
@@ -173,7 +193,7 @@ Order-taking rules:
   /* ===== حركة العيون: تتبّع المؤشر، نظرات عشوائية، رمش، وتمسح يميناً ويساراً عند التفكير ===== */
   let mode = "idle", lastMove = 0;
   const look = (x, y) => eyes.forEach(e => {
-    e.style.setProperty("--x", x); e.style.setProperty("--y", y);
+    e.style.setProperty("--x", x); e.style.setProperty("--y", y); const o = e.closest(".gw-orb"); if (o) { o.style.setProperty("--ox", x); o.style.setProperty("--oy", y); }
     e.style.setProperty("--s", (1 - .22 * Math.min(1, Math.hypot(x, y))).toFixed(2)); // العين تصغر قليلاً عند النظر للأطراف
   });
   const dotLook = () => { root.classList.add("dot"); setTimeout(() => root.classList.remove("dot"), 900 + Math.random() * 600); };
@@ -182,7 +202,7 @@ Order-taking rules:
     document.addEventListener("pointermove", e => {
       if (mode === "think") return;
       lastMove = Date.now();
-      const r = btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const tgt = !box.classList.contains("open") ? btn : (box.classList.contains("chat") ? root.querySelector(".tt .gw-orb") : root.querySelector(".gw-stage")), r = (tgt || btn).getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
       const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
       look((dx / d) * k, (dy / d) * k);
     }, { passive: true });
@@ -485,6 +505,9 @@ Your abilities on this site (read, navigate and check only; never modify anythin
   if (WA) mi("WhatsApp", null, "https://wa.me/" + WA);
   if (FB) mi("Messenger", null, "https://m.me/" + encodeURIComponent(FB));
   if (MAIL) mi("Gmail", null, "mailto:" + MAIL);
+  const rtl = getComputedStyle(root).direction === "rtl";
+  input.addEventListener("input", () => { lastMove = Date.now(); const k = Math.min(1, input.value.length / 28); look((k - .5) * 1.4 * (rtl ? -1 : 1), .85); });   // العيون "تقرأ" ما يُكتب
+  input.addEventListener("blur", () => look(0, 0));
   const cb = root.querySelector(".gw-clip"); if (!menu.children.length) cb.hidden = true; else cb.onclick = () => menu.classList.toggle("on");
   btn.onclick = () => toggle(!box.classList.contains("open"));
   root.querySelector(".gw-x").onclick = () => toggle(false);
