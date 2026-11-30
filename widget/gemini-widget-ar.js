@@ -166,6 +166,23 @@
   .gw .gw-card{width:auto;min-width:0;min-height:88px;padding:12px 14px;gap:10px;font-size:12.8px}
   @media(max-height:660px){.gw-stage{width:110px;height:110px}.gw-stage .gw-orb{font-size:80px}.gw .gw-hello{font-size:22px;margin-bottom:14px}.gw .gw-card{min-height:72px}}
 `; document.head.appendChild(s3); }
+  { const s4 = document.createElement("style"); s4.textContent = `
+  /* ===== قلب أسود + إضاءة محيطة غير منتظمة ===== */
+  .gw .gw-orb .core{background:radial-gradient(circle at 50% 58%,#0c0c12 0%,#050509 58%,#000 100%);box-shadow:inset 0 0 .12em rgba(0,0,0,.95)}
+  .gw .gw-orb .core::before{display:none}
+  .gw .gw-orb .r1{background:conic-gradient(rgba(255,154,61,1),rgba(255,79,94,.95) 13%,rgba(194,59,214,.4) 25%,rgba(77,107,255,1) 39%,rgba(47,214,255,.55) 54%,rgba(63,224,160,.95) 67%,rgba(255,210,61,.35) 80%,rgba(255,154,61,1))}
+  .gw .gw-orb .r2{inset:-.04em .012em .05em -.035em;opacity:.8;filter:blur(.04em);
+    background:conic-gradient(from 160deg,rgba(47,214,255,.9),rgba(122,92,255,.2) 22%,rgba(255,79,123,.95) 46%,rgba(255,154,61,.25) 66%,rgba(47,214,255,.9))}
+  .gw .gw-orb .r3{inset:-.075em -.02em -.045em -.095em;opacity:.55;filter:blur(.11em);
+    background:conic-gradient(rgba(255,154,61,.9),rgba(194,59,214,.2) 24%,rgba(47,214,255,.95) 48%,rgba(63,224,160,.15) 70%,rgba(255,154,61,.9));
+    animation:gwspin 12s linear infinite,gwmorph 6s ease-in-out infinite}
+  .gw .gw-orb::before{content:"";position:absolute;inset:-.1em -.06em -.12em -.1em;border-radius:50%;z-index:-1;pointer-events:none;filter:blur(.1em);opacity:.5;
+    background:conic-gradient(from 30deg,rgba(77,107,255,.9),rgba(255,79,94,.1) 20%,rgba(255,154,61,.85) 38%,rgba(63,224,160,.1) 58%,rgba(194,59,214,.8) 78%,rgba(77,107,255,.9));
+    animation:gwspin 16s linear infinite reverse,gwglow 5.5s ease-in-out infinite}
+  @keyframes gwglow{0%,100%{inset:-.1em -.06em -.12em -.1em;opacity:.45}33%{inset:-.17em -.1em -.07em -.13em;opacity:.7}66%{inset:-.07em -.16em -.15em -.06em;opacity:.4}}
+  .gw-stage::before,.gw-stage::after{border-color:rgba(143,141,255,.3);animation:gwping 3.6s ease-out infinite,gwmorph 5s ease-in-out infinite}
+  .gw-stage::after{border-color:rgba(111,212,255,.28);animation-delay:1.8s,-2s}
+`; document.head.appendChild(s4); }
   if (!document.querySelector('link[href*="family=Cairo"]')) {
     const l = document.createElement("link"); l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"; document.head.appendChild(l);

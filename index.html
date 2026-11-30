@@ -36,8 +36,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(-
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .stage{position:relative;margin:64px auto 0;max-width:400px;border-radius:34px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(90% 38% at 50% 0%,rgba(96,40,150,.5),transparent 72%),#06040f;box-shadow:0 40px 120px rgba(70,30,160,.4);padding:44px 20px 22px;text-align:center}
 .ball{position:relative;width:104px;height:104px;margin:0 auto 24px;border-radius:50%;animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(111,140,255,.55))}
-.ball::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#FF9A3D,#FF4F5E 16%,#C23BD6 30%,#4D6BFF 46%,#2FD6FF 62%,#3FE0A0 74%,#FFD23D 88%,#FF9A3D);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));animation:spin 6s linear infinite}
-.ball::after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 66%,#23996a,#0f6159 38%,#073a38 66%,#021210)}
+.ball::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(255,154,61,1),rgba(255,79,94,.95) 13%,rgba(194,59,214,.4) 25%,rgba(77,107,255,1) 39%,rgba(47,214,255,.55) 54%,rgba(63,224,160,.95) 67%,rgba(255,210,61,.35) 80%,rgba(255,154,61,1));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));animation:spin 6s linear infinite}
+.ball::after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 58%,#0c0c12,#050509 58%,#000)}
 .ball b{position:absolute;z-index:2;top:50%;width:5px;height:17px;margin-top:-6px;border-radius:3px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9);animation:blink 5s infinite}.ball b:nth-child(1){left:calc(50% - 11px)}.ball b:nth-child(2){left:calc(50% + 6px)}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes fl{50%{transform:translateY(-9px)}}
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-si
 
 <section class="sec wrap contact" id="contact" hidden><h2><span data-en="Talk to us directly" data-ar="كلّمنا مباشرة">Talk to us directly</span></h2><p class="sub"></p><ul class="contact" id="contact-list"></ul></section>
 </main>
-<div class="wrap"><footer>© wimo ai · <span data-en="Powered by Gemini from Google" data-ar="مدعوم بـ Gemini من جوجل">Powered by Gemini from Google</span></footer></div>
+<div class="wrap"><footer>© wimo ai · <span data-en="Made by Waled Elassy" data-ar="صُنع بواسطة Waled Elassy">Made by Waled Elassy</span></footer></div>
 
 <script>
 window.WAI_CONFIG = {
