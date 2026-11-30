@@ -30,7 +30,7 @@ Order-taking rules:
   const history = [];
 
   const css = `
-  .gw,.gw *{box-sizing:border-box;font-family:"Poppins",system-ui,sans-serif}
+  .gw,.gw *{box-sizing:border-box;font-family:"Poppins","Cairo",system-ui,sans-serif}
   .gw{direction:ltr}
   /* ===== الكرة ذات العيون ===== */
   .gw-orb{position:relative;display:block;width:1em;height:1em;font-size:72px;border-radius:50%}
@@ -120,54 +120,35 @@ Order-taking rules:
   @media(max-width:480px){.gw-box{right:12px;bottom:98px;height:calc(100vh - 118px)}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   { const s2 = document.createElement("style"); s2.textContent = `
-  /* ===== واجهة الداشبورد الداكنة ===== */
-  .gw .gw-box{width:min(1020px,calc(100vw - 32px));height:min(660px,calc(100vh - 124px));max-height:none;flex-direction:row;background:#0c0e12;color:#e8eaf0;border:1px solid rgba(255,255,255,.1);border-radius:26px;box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 6px rgba(255,255,255,.04)}
-  .gw-side{width:228px;flex:none;background:#12151a;border-inline-end:1px solid rgba(255,255,255,.07);padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
-  .gw-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;margin-bottom:12px}.gw-brand .gw-orb{font-size:34px}
-  .gw .gw-new{display:flex;align-items:center;gap:8px;background:#1d222b;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13.5px;cursor:pointer;text-align:start}
-  .gw-lbl{letter-spacing:.14em;font-size:10.5px;color:#7c8394;margin:16px 6px 4px}
-  .gw .gw-side .f,.gw .gw-side .h{display:flex;align-items:center;gap:10px;text-align:start;background:none;border:0;color:#c9cedb;padding:9px 10px;border-radius:10px;font-size:13.5px;cursor:pointer;width:100%}
-  .gw .gw-side .h{font-size:12.5px;color:#9aa3b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-  .gw .gw-side .f:hover,.gw .gw-side .h:hover,.gw .gw-new:hover{background:rgba(255,255,255,.08)}
-  .gw-hist{flex:1;min-height:0;overflow:auto}
-  .gw-promo{margin-top:8px;background:linear-gradient(160deg,#1b3a3a,#151a21);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px;font-size:12.5px;color:#c9cedb}
-  .gw-promo a{display:block;margin-top:8px;text-align:center;background:#fff;color:#0c0e12;border-radius:10px;padding:8px;font-weight:600;text-decoration:none}
-  .gw-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;background:radial-gradient(80% 45% at 50% 0%,rgba(40,130,160,.38),transparent 72%),#0e1116}
-  .gw-top{display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:12.5px;color:#aab2c5}
-  .gw-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px}
-  .gw-on{margin-inline-start:auto}.gw-on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80;margin-inline-end:6px}
-  .gw-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;overflow:auto}
-  .gw-hero .gw-orb{font-size:96px;margin-bottom:18px}
-  .gw-hero small{letter-spacing:.3em;color:#aab2c5;font-size:13px}
-  .gw-hero h2{font-size:clamp(22px,3vw,32px);font-weight:500;margin:8px 0 22px;color:#fff}
-  .gw-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:700px;margin-top:20px}
-  .gw .gw-card{position:relative;text-align:start;background:#171b22;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;color:#e8eaf0;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
-  .gw .gw-card:hover{transform:translateY(-3px);border-color:rgba(120,220,255,.45)}
-  .gw-card b{font-size:14px}.gw-card span{font-size:12px;color:#8e96a8;line-height:1.6}.gw-card em{font-style:normal;font-size:18px}
-  .gw-card i{position:absolute;inset-block-start:12px;inset-inline-end:14px;font-style:normal;color:#aab2c5}
-  .gw .gw-msgs{display:none;background:transparent;padding:6px 22px 14px}
-  .gw .gw-box.chat .gw-msgs{display:flex}.gw .gw-box.chat .gw-hero{display:none}
-  .gw .gw-b{background:#1a1f27;color:#e8eaf0;box-shadow:none;border:1px solid rgba(255,255,255,.07)}
-  .gw .gw-u{background:linear-gradient(135deg,#2c7be5,#7b4dff);color:#fff}
-  .gw .gw-m b{color:#fff}.gw .gw-chip{background:#171b22;color:#c9cedb;border-color:rgba(255,255,255,.15)}
-  .gw .gw-oid{background:#0c0e12;color:#fff}.gw .gw-ost,.gw .gw-proj>p{color:#9aa3b6}.gw .gw-proj>b,.gw .gw-order>b{color:#fff}
-  .gw .gw-form{display:block;border:0;background:none;padding:0 18px 18px}
-  .gw-inbox{background:#1a1e26;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-  .gw-ask{display:flex;align-items:center;gap:10px}.gw-ask svg{width:18px;height:18px;flex:none;color:#6fd4ff}
-  .gw .gw-form input{background:transparent;border:0;color:#fff;padding:6px 2px;font-size:15px;border-radius:0;flex:1;box-shadow:none}
-  .gw .gw-form input:focus{box-shadow:none}.gw .gw-form input::placeholder{color:#7c8394}
-  .gw-row{display:flex;gap:8px;align-items:center;margin-top:10px;position:relative}
-  .gw .gw-t2{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#c9cedb;border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer}
-  .gw .gw-t2.on{background:#ff4d6d;color:#fff;border-color:transparent}
-  .gw .gw-send{margin-inline-start:auto;width:38px;height:38px;background:#fff;color:#0c0e12}
-  .gw-menu{display:none;position:absolute;bottom:calc(100% + 8px);inset-inline-start:0;background:#1a1e26;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;min-width:200px;flex-direction:column;z-index:3;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-  .gw-menu.on{display:flex}.gw-menu a,.gw-menu button{background:none;border:0;color:#e8eaf0;text-align:start;padding:9px 12px;border-radius:9px;font-size:13.5px;cursor:pointer;text-decoration:none}
-  .gw-menu a:hover,.gw-menu button:hover{background:rgba(255,255,255,.08)}
-  @media(max-width:760px){.gw .gw-box{right:8px;left:8px;width:auto;bottom:92px;height:calc(100vh - 108px)}.gw-side{display:none}.gw-cards{grid-template-columns:1fr}.gw-hero .gw-orb{font-size:70px}}
+  /* ===== كارت الشات (بنفس تصميم المرجع بألوان الموقع) ===== */
+  .gw .gw-box{width:min(404px,calc(100vw - 32px));height:min(620px,calc(100vh - 124px));max-height:none;flex-direction:column;background:radial-gradient(90% 38% at 50% 0%,rgba(96,40,150,.5),transparent 72%),radial-gradient(60% 28% at 100% 100%,rgba(111,212,255,.1),transparent 70%),#06040f;color:#e9e7ff;border:1px solid rgba(255,255,255,.09);border-radius:34px;box-shadow:0 40px 110px rgba(50,20,120,.55)}
+  .gw-top{display:flex;align-items:center;gap:8px;padding:16px 18px 0}
+  .gw-top .tt{flex:1;font-size:13.5px;font-weight:600;color:#a9a6cc;visibility:hidden}.gw-box.chat .gw-top .tt{visibility:visible}
+  .gw .gw-ic{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cfcdee;display:grid;place-items:center;cursor:pointer;font-size:19px;line-height:1;padding:0}
+  .gw .gw-ic:hover{background:rgba(255,255,255,.12)}
+  .gw-hero{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .gw-ball{width:112px;height:112px;border-radius:50%;margin-bottom:26px;flex:none;background:radial-gradient(circle at 28% 22%,#fff 0,rgba(255,255,255,.85) 7%,transparent 26%),radial-gradient(circle at 72% 80%,rgba(255,255,255,.55) 0,transparent 24%),linear-gradient(150deg,#c18cff 0%,#8f8dff 48%,#7fe3ff 100%);box-shadow:0 0 50px rgba(150,130,255,.5),inset 0 -10px 24px rgba(60,40,160,.35);animation:gwfloat 5s ease-in-out infinite}
+  .gw-hello{font-size:29px;line-height:1.4;font-weight:300;background:linear-gradient(180deg,#b9d4ff,#86cdff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 26px}
+  .gw-cards{display:flex;gap:12px;overflow-x:auto;width:100%;padding:0 20px 2px;scroll-snap-type:x proximity;scrollbar-width:none}.gw-cards::-webkit-scrollbar{display:none}
+  .gw .gw-card{flex:none;width:148px;min-height:112px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:start;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;color:#8f8bb0;font-size:13px;line-height:1.5;cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
+  .gw .gw-card:hover{border-color:rgba(160,140,255,.6);color:#d9d6ff;transform:translateY(-2px)}
+  .gw-card svg{width:20px;height:20px;stroke:#b9b6d8;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .gw .gw-msgs{display:none;background:transparent;padding:12px 18px}.gw .gw-box.chat .gw-msgs{display:flex}.gw .gw-box.chat .gw-hero{display:none}
+  .gw .gw-b{background:rgba(255,255,255,.06);color:#e9e7ff;border:1px solid rgba(255,255,255,.08);box-shadow:none}
+  .gw .gw-u{background:linear-gradient(135deg,#9a6bff,#5b8dff);color:#fff}.gw .gw-m b{color:#fff}
+  .gw .gw-oid{background:#0c0820;color:#fff}.gw .gw-ost,.gw .gw-proj>p{color:#a9a6cc}.gw .gw-proj>b,.gw .gw-order>b{color:#fff}
+  .gw .gw-form{display:block;border:0;background:none;padding:14px 18px 20px;position:relative}
+  .gw-inbox{display:flex;align-items:center;gap:10px;height:50px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding-block:0;padding-inline:16px 7px}
+  .gw .gw-clip{background:none;border:0;color:#a9a6cc;padding:0;display:grid;cursor:pointer}.gw-clip svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gw .gw-form input{background:transparent;border:0;color:#fff;padding:6px 2px;font-size:14.5px;border-radius:0;flex:1;box-shadow:none}.gw .gw-form input:focus{box-shadow:none}.gw .gw-form input::placeholder{color:#cfcdee}
+  .gw .gw-send{width:36px;height:36px;margin:0;flex:none;background:linear-gradient(135deg,#b06bff,#7b4dff);color:#fff}
+  .gw-menu{display:none;position:absolute;bottom:calc(100% - 8px);inset-inline-start:18px;background:#15112a;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:6px;min-width:190px;flex-direction:column;z-index:3;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .gw-menu.on{display:flex}.gw-menu a,.gw-menu button{background:none;border:0;color:#e9e7ff;text-align:start;padding:9px 12px;border-radius:9px;font-size:13.5px;cursor:pointer;text-decoration:none}.gw-menu a:hover,.gw-menu button:hover{background:rgba(255,255,255,.09)}
+  @media(max-width:480px){.gw .gw-box{right:8px;left:8px;width:auto;bottom:92px;height:calc(100vh - 108px)}.gw-hello{font-size:25px}}
 `; document.head.appendChild(s2); }
   if (!document.querySelector('link[href*="family=Poppins"]')) {
     const l = document.createElement("link"); l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"; document.head.appendChild(l);
+    l.href = "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap"; document.head.appendChild(l);
   }
 
   const ORB = '<span class="gw-orb"><i class="r r3"></i><i class="r r1"></i><i class="r r2"></i><i class="core"><b class="gw-eyes"><span></span><span></span></b></i></span>';
@@ -175,26 +156,14 @@ Order-taking rules:
   root.innerHTML = `
     <button class="gw-btn" aria-label="Open chat">${ORB}</button>
     <div class="gw-box" role="dialog" aria-label="${TITLE}">
-      <aside class="gw-side">
-        <div class="gw-brand">${ORB}<span>${TITLE}</span></div>
-        <button type="button" class="gw-new">＋ New Chat</button>
-        <small class="gw-lbl">FEATURES</small><button type="button" class="f" data-q="I want to place an order"><span>🛍</span>Place an order</button><button type="button" class="f" data-q="Track my order"><span>📦</span>Track my order</button><button type="button" class="f" data-q="What do you offer?"><span>🏷</span>Products & prices</button><button type="button" class="f" data-q="I need help from the support team"><span>💬</span>Talk to support</button>
-        <small class="gw-lbl">YOUR CHATS</small><div class="gw-hist"></div>
-        <div class="gw-promo" hidden>Prefer a human?<a target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
-      </aside>
-      <section class="gw-main">
-        <div class="gw-top"><span class="gw-pill">wimo ai</span><span class="gw-on">Online now</span><button class="gw-x" aria-label="Close">×</button></div>
-        <div class="gw-hero">${ORB}<small>WELCOME</small><h2>How can we help you today?</h2><div class="gw-cards"><button type="button" class="gw-card" data-q="I want to place an order"><i>↗</i><em>🛍</em><b>Place an order</b><span>Tell us what you need and we confirm it step by step.</span></button><button type="button" class="gw-card" data-q="Track my order"><i>↗</i><em>📦</em><b>Track order</b><span>Enter your order number to see its status.</span></button><button type="button" class="gw-card" data-q="I need help from the support team"><i>↗</i><em>💬</em><b>Support</b><span>Questions, complaints or advice from our team.</span></button></div></div>
-        <div class="gw-msgs" aria-live="polite"></div>
-        <form class="gw-form"><div class="gw-inbox">
-          <div class="gw-ask"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
-            <input placeholder="Ask me anything..." aria-label="Ask me anything..." maxlength="1000" required></div>
-          <div class="gw-row"><div class="gw-menu"></div>
-            <button type="button" class="gw-t2 gw-tools">⚙ Tools ▾</button>
-            <button type="button" class="gw-t2 gw-voice">🎙 Voice</button>
-            <button class="gw-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
-        </div></form>
-      </section>
+      <div class="gw-top"><button type="button" class="gw-ic gw-new" aria-label="New Chat" title="New Chat">＋</button><span class="tt">${TITLE}</span><button class="gw-ic gw-x" aria-label="Close">×</button></div>
+      <div class="gw-hero"><div class="gw-ball"></div><h2 class="gw-hello">Hey there<br>How can I assist you?</h2><div class="gw-cards"><button type="button" class="gw-card" data-q="I want to place an order"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h10l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span>Place an order</span></button><button type="button" class="gw-card" data-q="Track my order"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Track my order</span></button><button type="button" class="gw-card" data-q="What do you offer?"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Products and prices</span></button><button type="button" class="gw-card" data-q="I need help from the support team"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Talk to our support team</span></button></div></div>
+      <div class="gw-msgs" aria-live="polite"></div>
+      <form class="gw-form"><div class="gw-menu"></div><div class="gw-inbox">
+        <button type="button" class="gw-clip" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.7 17a1.7 1.7 0 01-2.4-2.4l7.5-7.5"/></svg></button>
+        <input placeholder="Ask me anything..." aria-label="Ask me anything..." maxlength="1000" required>
+        <button class="gw-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div></form>
     </div>`;
   document.body.appendChild(root);
 
@@ -506,24 +475,17 @@ Your abilities on this site (read, navigate and check only; never modify anythin
     box.classList.toggle("open", open);
     if (open) { blink(); setTimeout(() => input.focus(), 50); }
   }
-  /* ===== السايدبار + الكروت + الأدوات + الصوت ===== */
-  const hist = root.querySelector(".gw-hist"), menu = root.querySelector(".gw-menu"), sessions = []; let curTitle = "";
-  const renderHist = () => { hist.textContent = ""; sessions.slice(0, 12).forEach((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "h"; b.textContent = x.title; b.onclick = () => openSession(i); hist.appendChild(b); }); };
-  const saveCur = () => { if (history.length) sessions.unshift({ title: curTitle || "...", html: msgs.innerHTML, h: history.slice() }); renderHist(); };
+  /* ===== الكروت + القائمة + محادثة جديدة ===== */
+  const menu = root.querySelector(".gw-menu"); let curTitle = "";
   const reset = () => { history.length = 0; msgs.textContent = ""; curTitle = ""; lastOrder = ""; box.classList.remove("chat"); input.focus(); };
-  const openSession = i => { if (busy) return; const x = sessions.splice(i, 1)[0]; saveCur(); reset(); history.push(...x.h); curTitle = x.title; msgs.innerHTML = x.html; box.classList.add("chat"); renderHist(); msgs.scrollTop = msgs.scrollHeight; };
-  root.querySelector(".gw-new").onclick = () => { if (busy) return; saveCur(); reset(); };
+  root.querySelector(".gw-new").onclick = () => { if (!busy) reset(); };
   root.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { if (!busy) send(b.dataset.q); });
-  const promo = root.querySelector(".gw-promo"); if (WA) { promo.hidden = false; promo.querySelector("a").href = "https://wa.me/" + WA; }
   const mi = (label, fn, href) => { const e = document.createElement(href ? "a" : "button"); e.textContent = label; if (href) { e.href = href; e.target = "_blank"; e.rel = "noopener noreferrer"; } else { e.type = "button"; e.onclick = () => { menu.classList.remove("on"); fn(); }; } menu.appendChild(e); };
   if (HOOK) mi("📦 Track an order", () => { input.value = PREFIX + "-"; input.focus(); });
   if (WA) mi("WhatsApp", null, "https://wa.me/" + WA);
+  if (FB) mi("Messenger", null, "https://m.me/" + encodeURIComponent(FB));
   if (MAIL) mi("Gmail", null, "mailto:" + MAIL);
-  const tb = root.querySelector(".gw-tools"); if (!menu.children.length) tb.hidden = true; else tb.onclick = () => menu.classList.toggle("on");
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, vb = root.querySelector(".gw-voice");
-  if (!SR) vb.hidden = true; else vb.onclick = () => { try { const r = new SR(); r.lang = "en-US"; r.interimResults = false;
-    r.onstart = () => vb.classList.add("on"); r.onend = () => vb.classList.remove("on");
-    r.onresult = e => { input.value = e.results[0][0].transcript; form.requestSubmit(); }; r.start(); } catch (_) {} };
+  const cb = root.querySelector(".gw-clip"); if (!menu.children.length) cb.hidden = true; else cb.onclick = () => menu.classList.toggle("on");
   btn.onclick = () => toggle(!box.classList.contains("open"));
   root.querySelector(".gw-x").onclick = () => toggle(false);
   form.onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; send(t); };
