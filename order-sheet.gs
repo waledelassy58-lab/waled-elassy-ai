@@ -4,7 +4,8 @@
  * 2) Set TO to your email.
  * 3) Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone > Deploy.
  * 4) Put the Web app URL in index.html (WAI_CONFIG.orderEndpoint) and data-order-endpoint.
- * To update an order: change the Status column (New, Preparing, Shipped, Delivered). Customers see it instantly.
+ * To update an order: change the Status column (I) and write where it has reached in "Tracking Note" (J). Customers see both instantly, by order number or phone.
+ * After editing: Deploy > Manage deployments > Edit > New version > Deploy.
  */
 const TO = "waledelassy58@gmail.com";   // 1) Gmail: always on, no setup needed
 
@@ -19,12 +20,13 @@ const WA_TOKEN = "", WA_PHONE_ID = "", WA_TO = "201274672579", WA_TEMPLATE = "ne
 //    someone who messaged it in the last 24 hours, so it works while you keep chatting with your Page.
 const FB_PAGE_TOKEN = "", FB_OWNER_PSID = "";
 
-const HEAD = ["Order ID","Date","Name","Phone","Address","Items","Total","Notes","Status"];
+const HEAD = ["Order ID","Date","Name","Phone","Address","Items","Total","Notes","Status","Tracking Note"];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName("Orders") || ss.insertSheet("Orders");
   if (!sh.getLastRow()) { sh.appendRow(HEAD); sh.setFrozenRows(1); }
   sh.getRange("I2:I1000").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(["New","Preparing","Shipped","Delivered","Cancelled"]).build());
+  if (sh.getRange("J1").getValue() !== "Tracking Note") sh.getRange("J1").setValue("Tracking Note");
   return sh;
 }
 function doPost(e) {
@@ -32,7 +34,7 @@ function doPost(e) {
     const o = JSON.parse(e.postData.contents);
     if (!/^[A-Z]{2,10}-\d{6}-[A-Z0-9]{4}$/.test(String(o.id))) return out_("ignored");
     const c = v => String(v || "").slice(0, 600).replace(/^[=+\-@]/, "'$&"); // block spreadsheet formula injection
-    sheet_().appendRow([o.id, new Date(), c(o.name), c(o.phone), c(o.address), c(o.items), c(o.total), c(o.notes), "New"]);
+    sheet_().appendRow([o.id, new Date(), c(o.name), c(o.phone), c(o.address), c(o.items), c(o.total), c(o.notes), "New", ""]);
     notify_(o.id, String(o.message || "").slice(0, 3000));
     return out_("ok");
   } catch (err) { return out_("error"); }
@@ -52,10 +54,17 @@ function notify_(id, msg) {
 }
 // Run this once from the editor to authorize permissions and test all channels.
 function testSetup() { notify_("WIMO-000000-TEST", "Test order from wimo ai\nName: Test\nItems: 1 x sample"); }
+// Search by order number OR phone. Column J "Tracking Note" is where you write where the order has reached.
 function doGet(e) {
-  const id = String((e.parameter || {}).id || "").trim().toUpperCase(), rows = sheet_().getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) if (String(rows[i][0]).toUpperCase() === id)
-    return ContentService.createTextOutput(JSON.stringify({ found: true, status: rows[i][8] || "New" })).setMimeType(ContentService.MimeType.JSON);
-  return ContentService.createTextOutput(JSON.stringify({ found: false })).setMimeType(ContentService.MimeType.JSON);
+  const p = e.parameter || {}, q = String(p.q || p.id || "").trim().toUpperCase(), d = q.replace(/\D/g, ""), rows = sheet_().getDataRange().getValues(), tz = Session.getScriptTimeZone();
+  const info = r => ({ id: r[0], date: r[1] instanceof Date ? Utilities.formatDate(r[1], tz, "yyyy-MM-dd") : "", items: String(r[5] || "").slice(0, 200), status: r[8] || "New", note: String(r[9] || "").slice(0, 300) });
+  const hits = [];
+  for (let i = rows.length - 1; i >= 1 && hits.length < 3 && q; i--) {   // newest first
+    const byId = String(rows[i][0]).toUpperCase() === q;
+    const byPhone = d.length >= 9 && String(rows[i][3]).replace(/\D/g, "").slice(-9) === d.slice(-9);
+    if (byId || byPhone) hits.push(info(rows[i]));
+  }
+  const res = hits.length ? { found: true, status: hits[0].status, note: hits[0].note, orders: hits } : { found: false };
+  return ContentService.createTextOutput(JSON.stringify(res)).setMimeType(ContentService.MimeType.JSON);
 }
 function out_(t) { return ContentService.createTextOutput(t); }
