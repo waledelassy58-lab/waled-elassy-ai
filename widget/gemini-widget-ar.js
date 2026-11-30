@@ -119,6 +119,52 @@
   @media(prefers-reduced-motion:reduce){.gw-box.open{animation:none}}
   @media(max-width:480px){.gw-box{left:12px;bottom:98px;height:calc(100vh - 118px)}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  { const s2 = document.createElement("style"); s2.textContent = `
+  /* ===== واجهة الداشبورد الداكنة ===== */
+  .gw .gw-box{width:min(1020px,calc(100vw - 32px));height:min(660px,calc(100vh - 124px));max-height:none;flex-direction:row;background:#0c0e12;color:#e8eaf0;border:1px solid rgba(255,255,255,.1);border-radius:26px;box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 6px rgba(255,255,255,.04)}
+  .gw-side{width:228px;flex:none;background:#12151a;border-inline-end:1px solid rgba(255,255,255,.07);padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+  .gw-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;margin-bottom:12px}.gw-brand .gw-orb{font-size:34px}
+  .gw .gw-new{display:flex;align-items:center;gap:8px;background:#1d222b;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13.5px;cursor:pointer;text-align:start}
+  .gw-lbl{letter-spacing:.14em;font-size:10.5px;color:#7c8394;margin:16px 6px 4px}
+  .gw .gw-side .f,.gw .gw-side .h{display:flex;align-items:center;gap:10px;text-align:start;background:none;border:0;color:#c9cedb;padding:9px 10px;border-radius:10px;font-size:13.5px;cursor:pointer;width:100%}
+  .gw .gw-side .h{font-size:12.5px;color:#9aa3b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .gw .gw-side .f:hover,.gw .gw-side .h:hover,.gw .gw-new:hover{background:rgba(255,255,255,.08)}
+  .gw-hist{flex:1;min-height:0;overflow:auto}
+  .gw-promo{margin-top:8px;background:linear-gradient(160deg,#1b3a3a,#151a21);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px;font-size:12.5px;color:#c9cedb}
+  .gw-promo a{display:block;margin-top:8px;text-align:center;background:#fff;color:#0c0e12;border-radius:10px;padding:8px;font-weight:600;text-decoration:none}
+  .gw-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;background:radial-gradient(80% 45% at 50% 0%,rgba(40,130,160,.38),transparent 72%),#0e1116}
+  .gw-top{display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:12.5px;color:#aab2c5}
+  .gw-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px}
+  .gw-on{margin-inline-start:auto}.gw-on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80;margin-inline-end:6px}
+  .gw-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;overflow:auto}
+  .gw-hero .gw-orb{font-size:96px;margin-bottom:18px}
+  .gw-hero small{letter-spacing:.3em;color:#aab2c5;font-size:13px}
+  .gw-hero h2{font-size:clamp(22px,3vw,32px);font-weight:500;margin:8px 0 22px;color:#fff}
+  .gw-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:700px;margin-top:20px}
+  .gw .gw-card{position:relative;text-align:start;background:#171b22;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;color:#e8eaf0;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
+  .gw .gw-card:hover{transform:translateY(-3px);border-color:rgba(120,220,255,.45)}
+  .gw-card b{font-size:14px}.gw-card span{font-size:12px;color:#8e96a8;line-height:1.6}.gw-card em{font-style:normal;font-size:18px}
+  .gw-card i{position:absolute;inset-block-start:12px;inset-inline-end:14px;font-style:normal;color:#aab2c5}
+  .gw .gw-msgs{display:none;background:transparent;padding:6px 22px 14px}
+  .gw .gw-box.chat .gw-msgs{display:flex}.gw .gw-box.chat .gw-hero{display:none}
+  .gw .gw-b{background:#1a1f27;color:#e8eaf0;box-shadow:none;border:1px solid rgba(255,255,255,.07)}
+  .gw .gw-u{background:linear-gradient(135deg,#2c7be5,#7b4dff);color:#fff}
+  .gw .gw-m b{color:#fff}.gw .gw-chip{background:#171b22;color:#c9cedb;border-color:rgba(255,255,255,.15)}
+  .gw .gw-oid{background:#0c0e12;color:#fff}.gw .gw-ost,.gw .gw-proj>p{color:#9aa3b6}.gw .gw-proj>b,.gw .gw-order>b{color:#fff}
+  .gw .gw-form{display:block;border:0;background:none;padding:0 18px 18px}
+  .gw-inbox{background:#1a1e26;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .gw-ask{display:flex;align-items:center;gap:10px}.gw-ask svg{width:18px;height:18px;flex:none;color:#6fd4ff}
+  .gw .gw-form input{background:transparent;border:0;color:#fff;padding:6px 2px;font-size:15px;border-radius:0;flex:1;box-shadow:none}
+  .gw .gw-form input:focus{box-shadow:none}.gw .gw-form input::placeholder{color:#7c8394}
+  .gw-row{display:flex;gap:8px;align-items:center;margin-top:10px;position:relative}
+  .gw .gw-t2{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#c9cedb;border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer}
+  .gw .gw-t2.on{background:#ff4d6d;color:#fff;border-color:transparent}
+  .gw .gw-send{margin-inline-start:auto;width:38px;height:38px;background:#fff;color:#0c0e12}
+  .gw-menu{display:none;position:absolute;bottom:calc(100% + 8px);inset-inline-start:0;background:#1a1e26;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;min-width:200px;flex-direction:column;z-index:3;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .gw-menu.on{display:flex}.gw-menu a,.gw-menu button{background:none;border:0;color:#e8eaf0;text-align:start;padding:9px 12px;border-radius:9px;font-size:13.5px;cursor:pointer;text-decoration:none}
+  .gw-menu a:hover,.gw-menu button:hover{background:rgba(255,255,255,.08)}
+  @media(max-width:760px){.gw .gw-box{right:8px;left:8px;width:auto;bottom:92px;height:calc(100vh - 108px)}.gw-side{display:none}.gw-cards{grid-template-columns:1fr}.gw-hero .gw-orb{font-size:70px}}
+`; document.head.appendChild(s2); }
   if (!document.querySelector('link[href*="family=Cairo"]')) {
     const l = document.createElement("link"); l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"; document.head.appendChild(l);
@@ -129,9 +175,26 @@
   root.innerHTML = `
     <button class="gw-btn" aria-label="فتح المحادثة">${ORB}</button>
     <div class="gw-box" role="dialog" aria-label="${TITLE}">
-      <div class="gw-head">${ORB}<div class="gw-t"><b>${TITLE}</b><small>متصل الآن</small></div><button class="gw-x" aria-label="إغلاق">×</button></div>
-      <div class="gw-msgs" aria-live="polite"></div>
-      <form class="gw-form"><input placeholder="اكتب رسالتك..." aria-label="رسالتك" maxlength="1000" required><button class="gw-send" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
+      <aside class="gw-side">
+        <div class="gw-brand">${ORB}<span>${TITLE}</span></div>
+        <button type="button" class="gw-new">＋ محادثة جديدة</button>
+        <small class="gw-lbl">الخدمات</small><button type="button" class="f" data-q="عايز أعمل طلب"><span>🛍</span>اطلب الآن</button><button type="button" class="f" data-q="عايز أتابع طلبي"><span>📦</span>تتبّع طلبك</button><button type="button" class="f" data-q="إيه المنتجات والأسعار المتاحة؟"><span>🏷</span>المنتجات والأسعار</button><button type="button" class="f" data-q="محتاج أتكلم مع حد من فريق الدعم"><span>💬</span>كلّم الدعم</button>
+        <small class="gw-lbl">محادثاتك</small><div class="gw-hist"></div>
+        <div class="gw-promo" hidden>عايز تكلم حد؟<a target="_blank" rel="noopener noreferrer">كلّمنا على واتساب</a></div>
+      </aside>
+      <section class="gw-main">
+        <div class="gw-top"><span class="gw-pill">wimo ai</span><span class="gw-on">متصل الآن</span><button class="gw-x" aria-label="إغلاق">×</button></div>
+        <div class="gw-hero">${ORB}<small>أهلاً بيك</small><h2>نقدر نساعدك بإيه النهارده؟</h2><div class="gw-cards"><button type="button" class="gw-card" data-q="عايز أعمل طلب"><i>↗</i><em>🛍</em><b>اطلب الآن</b><span>قولنا محتاج إيه ونأكد معاك الطلب خطوة بخطوة.</span></button><button type="button" class="gw-card" data-q="عايز أتابع طلبي"><i>↗</i><em>📦</em><b>تتبّع الطلب</b><span>اكتب رقم طلبك وشوف وصل لفين.</span></button><button type="button" class="gw-card" data-q="محتاج أتكلم مع حد من فريق الدعم"><i>↗</i><em>💬</em><b>الدعم</b><span>أسئلة أو شكوى أو نصيحة من فريقنا.</span></button></div></div>
+        <div class="gw-msgs" aria-live="polite"></div>
+        <form class="gw-form"><div class="gw-inbox">
+          <div class="gw-ask"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
+            <input placeholder="اسألني أي حاجة..." aria-label="اسألني أي حاجة..." maxlength="1000" required></div>
+          <div class="gw-row"><div class="gw-menu"></div>
+            <button type="button" class="gw-t2 gw-tools">⚙ الأدوات ▾</button>
+            <button type="button" class="gw-t2 gw-voice">🎙 صوت</button>
+            <button class="gw-send" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+        </div></form>
+      </section>
     </div>`;
   document.body.appendChild(root);
 
@@ -418,7 +481,7 @@
   async function send(text) {
     if (busy) return; busy = true; input.disabled = true; setMode("think");
     root.querySelectorAll(".gw-chips").forEach(c => c.remove());
-    add(text, "gw-u"); history.push({ role: "user", parts: [{ text }] });
+    box.classList.add("chat"); if (!curTitle) curTitle = text.slice(0, 40); add(text, "gw-u"); history.push({ role: "user", parts: [{ text }] });
     const wait = add('<span class="gw-dots"><span></span><span></span><span></span></span>', "gw-b", true);
     try {
       const reply = await ask(label => { wait.innerHTML = '<span class="gw-dots"><span></span><span></span><span></span></span> ' + label; });
@@ -432,14 +495,26 @@
 
   function toggle(open) {
     box.classList.toggle("open", open);
-    if (open && !msgs.children.length) {
-      add("مرحباً بك 👋 كيف أستطيع مساعدتك اليوم؟", "gw-b");
-      const c = document.createElement("div"); c.className = "gw-chips";
-      HINTS.forEach(h => { const b = document.createElement("button"); b.className = "gw-chip"; b.type = "button"; b.textContent = h; b.onclick = () => send(h); c.appendChild(b); });
-      msgs.appendChild(c);
-    }
     if (open) { blink(); setTimeout(() => input.focus(), 50); }
   }
+  /* ===== السايدبار + الكروت + الأدوات + الصوت ===== */
+  const hist = root.querySelector(".gw-hist"), menu = root.querySelector(".gw-menu"), sessions = []; let curTitle = "";
+  const renderHist = () => { hist.textContent = ""; sessions.slice(0, 12).forEach((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "h"; b.textContent = x.title; b.onclick = () => openSession(i); hist.appendChild(b); }); };
+  const saveCur = () => { if (history.length) sessions.unshift({ title: curTitle || "...", html: msgs.innerHTML, h: history.slice() }); renderHist(); };
+  const reset = () => { history.length = 0; msgs.textContent = ""; curTitle = ""; lastOrder = ""; box.classList.remove("chat"); input.focus(); };
+  const openSession = i => { if (busy) return; const x = sessions.splice(i, 1)[0]; saveCur(); reset(); history.push(...x.h); curTitle = x.title; msgs.innerHTML = x.html; box.classList.add("chat"); renderHist(); msgs.scrollTop = msgs.scrollHeight; };
+  root.querySelector(".gw-new").onclick = () => { if (busy) return; saveCur(); reset(); };
+  root.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { if (!busy) send(b.dataset.q); });
+  const promo = root.querySelector(".gw-promo"); if (WA) { promo.hidden = false; promo.querySelector("a").href = "https://wa.me/" + WA; }
+  const mi = (label, fn, href) => { const e = document.createElement(href ? "a" : "button"); e.textContent = label; if (href) { e.href = href; e.target = "_blank"; e.rel = "noopener noreferrer"; } else { e.type = "button"; e.onclick = () => { menu.classList.remove("on"); fn(); }; } menu.appendChild(e); };
+  if (HOOK) mi("📦 تتبّع طلب", () => { input.value = PREFIX + "-"; input.focus(); });
+  if (WA) mi("WhatsApp", null, "https://wa.me/" + WA);
+  if (MAIL) mi("Gmail", null, "mailto:" + MAIL);
+  const tb = root.querySelector(".gw-tools"); if (!menu.children.length) tb.hidden = true; else tb.onclick = () => menu.classList.toggle("on");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, vb = root.querySelector(".gw-voice");
+  if (!SR) vb.hidden = true; else vb.onclick = () => { try { const r = new SR(); r.lang = "ar-EG"; r.interimResults = false;
+    r.onstart = () => vb.classList.add("on"); r.onend = () => vb.classList.remove("on");
+    r.onresult = e => { input.value = e.results[0][0].transcript; form.requestSubmit(); }; r.start(); } catch (_) {} };
   btn.onclick = () => toggle(!box.classList.contains("open"));
   root.querySelector(".gw-x").onclick = () => toggle(false);
   form.onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; send(t); };

@@ -1,131 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>wimo ai | AI assistant that replies, takes orders and tracks them</title>
-<meta name="description" content="wimo ai answers your customers, takes their orders and lets them track order status. Add it to any website with one line of code.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z'/%3E%3C/svg%3E">
+<title>wimo ai | مساعد ذكي يرد على عملائك ويستلم الطلبات ويتابعها</title>
+<meta name="description" content="wimo ai يرد على عملائك بأسلوب راقي، يستلم الطلبات ويخلي العميل يتابع حالة طلبه. ضيفه لموقعك بسطر كود واحد.">
+<meta name="theme-color" content="#0b0d11">
+<meta property="og:title" content="wimo ai | مساعد ذكي للمبيعات وخدمة العملاء">
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d11'/%3E%3Cpath fill='%236fd4ff' d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%236fd4ff' d='M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#141012;--mute:#5d5a5c;--line:#e9e7e8;--bg:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#f4f2f3;--mute:#a9a5a7;--line:#2a2628;--bg:#0f0d0e}}
+:root{--bg:#0b0d11;--panel:#13161c;--line:rgba(255,255,255,.09);--ink:#f2f4f8;--mute:#9aa3b6;--a:#6fd4ff;--b:#7b6cff;--c:#3fe0a0}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden;
+ background-image:radial-gradient(60% 40% at 50% -5%,rgba(40,130,170,.35),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(123,108,255,.14),transparent 70%)}
 a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-:focus-visible{outline:3px solid #7b6cff;outline-offset:3px}
-header{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:22px 24px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:22px;text-decoration:none}
-.logo svg{width:26px;height:26px;fill:var(--ink)}
-nav{display:flex;gap:30px;font-size:14px;font-weight:500}nav a{text-decoration:none}
-.pill{display:inline-block;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
-.pill.o{background:transparent;color:var(--ink);border-color:var(--line)}
-.hero{text-align:center;padding:64px 0 40px}
-h1{font-size:clamp(38px,6.4vw,68px);line-height:1.1;font-weight:600;letter-spacing:-.03em;max-width:12em;margin:0 auto}
-.lead{margin:22px auto 30px;color:var(--mute);max-width:32em;font-size:17px}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:20px 24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.logo svg{width:28px;height:28px;fill:var(--a)}
+nav{display:flex;gap:30px;font-size:15px;font-weight:600;color:var(--mute)}nav a{text-decoration:none}nav a:hover{color:#fff}
+.pill{display:inline-block;padding:12px 26px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;background:#fff;color:#0b0d11;border:1px solid #fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(111,212,255,.35)}
+.pill.o{background:transparent;color:#fff;border-color:var(--line)}
+.hero{text-align:center;padding:70px 0 20px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:5px 16px;font-size:13px;color:var(--mute);margin-bottom:22px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.25;font-weight:800;max-width:14em;margin:0 auto}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:22px auto 32px;color:var(--mute);max-width:34em;font-size:18px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.stage{position:relative;margin:56px auto 0;max-width:940px;height:420px;border-radius:28px;overflow:hidden;
- background:radial-gradient(60% 80% at 8% 20%,#efff4a,transparent 60%),radial-gradient(50% 70% at 92% 80%,#6fd49a,transparent 60%),radial-gradient(60% 60% at 60% 10%,#bfe3f2,transparent 70%),#dbeeea}
-.orb{position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#fff,#b9b1ff 45%,#6f63ff);box-shadow:0 30px 80px rgba(90,70,255,.35);animation:fl 6s ease-in-out infinite}
-.orb::after{content:"wimo";position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:34px;color:#fff;letter-spacing:-.02em}
-@keyframes fl{50%{transform:translate(-50%,-54%)}}
-.fc{position:absolute;background:#fff;color:#141012;border-radius:16px;padding:12px 16px;font-size:13px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.12);animation:fl2 7s ease-in-out infinite}
-.fc b{display:block;font-size:13px}.fc small{color:#5d5a5c;font-size:12px}
-.fc.a{left:6%;top:52%}.fc.b{right:6%;top:18%;animation-delay:-2s}.fc.c{right:10%;bottom:10%;animation-delay:-4s}
-.tag{display:inline-block;font-size:11px;font-weight:600;background:#e6f7ec;color:#157a3c;border-radius:999px;padding:2px 10px;margin-bottom:4px}
-.tag.y{background:#fff3c4;color:#8a6200}
-@keyframes fl2{50%{transform:translateY(-8px)}}
-.works{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;padding:44px 0 8px;color:var(--mute);font-weight:600;font-size:18px}
-.sec{padding:88px 0}
-h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;font-weight:600;max-width:15em}
+/* مشهد الداشبورد */
+.stage{position:relative;margin:60px auto 0;max-width:940px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,#12151b,#0d1015);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03);overflow:hidden;display:grid;grid-template-columns:180px 1fr;min-height:380px;text-align:start}
+.st-side{border-inline-end:1px solid var(--line);padding:18px 14px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:10px;background:#101319}
+.st-side b{color:#fff;font-size:15px}.st-side span{padding:7px 10px;border-radius:9px}.st-side span:first-of-type{background:rgba(255,255,255,.07);color:#fff}
+.st-main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px;background:radial-gradient(70% 50% at 50% 0%,rgba(40,130,160,.4),transparent 75%)}
+.orb{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#c9f6ff,#2b9fc4 40%,#0a3d57 75%,#04141c);box-shadow:0 0 70px rgba(80,200,255,.45),inset 0 -10px 30px rgba(0,0,0,.4);animation:fl 6s ease-in-out infinite;margin-bottom:12px}
+@keyframes fl{50%{transform:translateY(-9px)}}
+.st-main small{letter-spacing:.2em;color:var(--mute);font-size:12px}.st-main h3{font-size:22px;font-weight:700;margin-bottom:12px}
+.st-in{width:100%;max-width:440px;background:#1a1e26;border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--mute);font-size:14px}
+.st-cards{display:flex;gap:10px;margin-top:14px;width:100%;max-width:440px}
+.st-cards div{flex:1;background:#171b22;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.st-cards b{display:block;color:#fff;font-size:13px}
+.fc{position:absolute;background:#1b2029;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12.5px;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:fl 7s ease-in-out infinite}
+.fc b{display:block}.fc small{letter-spacing:0;color:var(--mute)}.fc.a{inset-inline-start:18px;top:22px}.fc.b{inset-inline-end:18px;bottom:22px;animation-delay:-3s}
+.works{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 44px;padding:44px 0 8px;color:#6b7387;font-weight:700;font-size:18px}
+.sec{padding:84px 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.3;font-weight:800;max-width:15em}
 .sub{color:var(--mute);margin:12px 0 36px;max-width:36em}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:20px;padding:26px}
-.card i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#efff4a;color:#141012;font-weight:600;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(111,212,255,.45)}
+.card i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#06121a;font-weight:800;margin-bottom:16px}
 .card b{display:block;font-size:18px;margin-bottom:6px}.card p{color:var(--mute);font-size:15px}
-.track{border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;counter-reset:s}
+.flow div{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px;counter-increment:s}
+.flow div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);color:#06121a;font-weight:800;margin-bottom:12px}
+.flow b{display:block;font-size:17px}.flow p{color:var(--mute);font-size:14px}
+.track{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:center}
 .track form{display:flex;gap:10px;flex-wrap:wrap}
-.track input{flex:1;min-width:200px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px}
-.track button{cursor:pointer;font:inherit;font-size:14px}
+.track input{flex:1;min-width:200px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:#0d1015;color:#fff;font:inherit;font-size:15px;direction:ltr;text-align:start}
 #res{margin-top:18px;font-size:15px;min-height:24px}
-.steps{display:flex;gap:6px;margin-top:12px}.steps span{flex:1;height:6px;border-radius:9px;background:var(--line)}.steps span.on{background:#2fb46a}
-.code{background:#0f0d14;color:#d9e8ff;border-radius:20px;padding:26px;overflow-x:auto;position:relative}
+.steps{display:flex;gap:6px;margin-top:12px}.steps span{flex:1;height:6px;border-radius:9px;background:#272c36}.steps span.on{background:var(--c)}
+.code{background:#07090c;border:1px solid var(--line);color:#d9e8ff;border-radius:20px;padding:26px;overflow-x:auto;position:relative;direction:ltr;text-align:left}
 .code pre{font:13.5px/1.9 ui-monospace,Menlo,Consolas,monospace}.code .k{color:#ffc470}.code .v{color:#8debdd}
-.copy{position:absolute;top:12px;right:12px;border:0;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:500;background:#fff;cursor:pointer}
+.copy{position:absolute;top:12px;right:12px;border:0;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:700;background:#fff;color:#0b0d11;cursor:pointer}
 .contact{list-style:none;display:flex;flex-wrap:wrap;gap:14px;padding:0}
-.contact a{display:flex;flex-direction:column;min-width:230px;padding:16px 22px;border-radius:16px;border:1px solid var(--line);text-decoration:none}
-.contact small{color:var(--mute)}
+.contact a{display:flex;flex-direction:column;min-width:230px;padding:16px 22px;border-radius:16px;border:1px solid var(--line);background:var(--panel);text-decoration:none}
+.contact small{color:var(--mute)}.contact b{direction:ltr;text-align:start}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:14px}
-@media(max-width:820px){nav{display:none}.track{grid-template-columns:1fr;padding:26px}.stage{height:340px}.orb{width:170px;height:170px}.fc.a{top:60%;left:3%}.fc.b{right:3%}.fc.c{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:820px){nav{display:none}.track{grid-template-columns:1fr;padding:26px}.stage{grid-template-columns:1fr}.st-side{display:none}.fc{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
   <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z"/></svg>wimo ai</a>
-  <nav><a href="#features">Product</a><a href="#track">Track order</a><a href="#install">Install</a><a href="#contact">Support</a></nav>
-  <a class="pill" href="#install">Get Started</a>
+  <nav><a href="#features">المميزات</a><a href="#service">أسلوب التعامل</a><a href="#track">تتبّع طلب</a><a href="#install">التركيب</a><a href="#contact">الدعم</a></nav>
+  <a class="pill" href="#install">ابدأ الآن</a>
 </header>
 
 <main>
 <section class="hero wrap" id="top">
-  <h1>The AI assistant that sells while you sleep</h1>
-  <p class="lead">Reply to customers, take orders and track every order status, all from one smart chat you add to your website in minutes.</p>
-  <div class="btns"><a class="pill" href="#install">Get Started, It's Free</a><a class="pill o" href="#track">Track an Order</a></div>
+  <span class="badge">مساعد ذكي شغّال 24 ساعة</span>
+  <h1>مساعد ذكي <em>يبيع ويخدم عملاءك</em> وانت نايم</h1>
+  <p class="lead">يرد على العملاء بأسلوب راقي ومحترف، يستلم الطلبات ويخلي كل عميل يتابع طلبه، من شات واحد تضيفه لموقعك في دقايق.</p>
+  <div class="btns"><a class="pill" href="#install">ابدأ مجاناً</a><a class="pill o" href="#track">تتبّع طلب</a></div>
   <div class="stage" aria-hidden="true">
-    <div class="orb"></div>
-    <div class="fc a"><span class="tag">New</span><b>Sara M.</b><small>Hi! Do you have this in black?</small></div>
-    <div class="fc b"><span class="tag">Order confirmed</span><b>WIMO-261130-K7QX</b><small>2 items · Cash on delivery</small></div>
-    <div class="fc c"><span class="tag y">Shipped</span><b>Status updated</b><small>Customer notified instantly</small></div>
+    <div class="st-side"><b>wimo ai</b><span>＋ محادثة جديدة</span><span>🛍 اطلب الآن</span><span>📦 تتبّع طلبك</span><span>💬 كلّم الدعم</span></div>
+    <div class="st-main">
+      <div class="orb"></div><small>أهلاً بيك</small><h3>نقدر نساعدك بإيه النهارده؟</h3>
+      <div class="st-in">✦ اسألني أي حاجة...</div>
+      <div class="st-cards"><div><b>اطلب الآن</b>خطوة بخطوة</div><div><b>تتبّع الطلب</b>لحظة بلحظة</div><div><b>الدعم</b>فريق جاهز</div></div>
+      <div class="fc a"><b>الطلب اتأكد ✔</b><small>WIMO-261130-K7QX</small></div>
+      <div class="fc b"><b>🚚 تم الشحن</b><small>العميل اتبلّغ فوراً</small></div>
+    </div>
   </div>
   <div class="works"><span>WhatsApp</span><span>Messenger</span><span>Gmail</span><span>Google Sheets</span><span>Gemini</span></div>
 </section>
 
 <section class="sec wrap" id="features">
-  <h2>Everything your store needs from one chat</h2>
-  <p class="sub">No server, no database. Customize it with simple text files and keep full control of what it says.</p>
+  <h2>كل اللي متجرك محتاجه في شات واحد</h2>
+  <p class="sub">من غير سيرفر ولا قاعدة بيانات. بتعدّل ملفات نصية بسيطة وتتحكم في كل اللي بيقوله.</p>
   <div class="cards">
-    <div class="card"><i>01</i><b>Answers customers</b><p>Trained on your own instructions: products, prices, policies and tone. Replies in the customer's language.</p></div>
-    <div class="card"><i>02</i><b>Takes orders</b><p>Collects name, phone, address and items step by step, confirms, then issues a unique order number.</p></div>
-    <div class="card"><i>03</i><b>Tracks order status</b><p>Customers ask the chat or use the tracker to see New, Preparing, Shipped or Delivered anytime.</p></div>
-    <div class="card"><i>04</i><b>You stay in control</b><p>Every order lands in your Google Sheet and inbox. Change a status there and customers see it right away.</p></div>
+    <div class="card"><i>01</i><b>بيرد على العملاء</b><p>متدرّب على تعليماتك: منتجاتك وأسعارك وسياساتك وأسلوبك، وبيرد بلغة العميل.</p></div>
+    <div class="card"><i>02</i><b>بيستلم الطلبات</b><p>بيجمع الاسم والتليفون والعنوان والمنتجات خطوة بخطوة، يأكد ويطلّع رقم طلب مميز.</p></div>
+    <div class="card"><i>03</i><b>بيتابع حالة الطلب</b><p>العميل يسأل الشات أو يستخدم التتبّع ويعرف الطلب جديد ولا بيتجهز ولا اتشحن.</p></div>
+    <div class="card"><i>04</i><b>انت المتحكم</b><p>كل طلب بيوصل لشيت جوجل وبريدك. غيّر عمود الحالة والعميل يشوفه فوراً.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="service">
+  <h2>أسلوب التعامل مع العملاء</h2>
+  <p class="sub">wimo ai بيمشي على منهج ثابت في كل محادثة، بنبرة مصرية دافئة ومحترمة من غير ضغط على العميل.</p>
+  <div class="flow">
+    <div><b>ترحيب</b><p>تحية قصيرة وباسم العميل، وسؤال واضح: أقدر أساعدك إزاي؟</p></div>
+    <div><b>فهم</b><p>يسمع الأول، ولو الطلب مش واضح يسأل سؤال واحد بدل ما يخمّن.</p></div>
+    <div><b>حل</b><p>الإجابة المباشرة أولاً، وبعدها الخطوة اللي بعدها.</p></div>
+    <div><b>تأكيد</b><p>يعيد على العميل التفاصيل قبل ما يثبّت أي طلب.</p></div>
+    <div><b>ختام</b><p>شكر، وتوضيح اللي هيحصل، وباب مفتوح لأي سؤال.</p></div>
+  </div>
+  <div class="cards" style="margin-top:16px">
+    <div class="card"><b>🤝 العميل الغاضب</b><p>يهدّى الموقف، يعتذر مرة بصدق، يعرض حل واضح، ولو ما اتحلّش يحوّله لفريقك على واتساب.</p></div>
+    <div class="card"><b>💡 العميل المتردد</b><p>يسأله إيه الأهم عنده (السعر ولا السرعة ولا الجودة) ويرشّح على أساسه، من غير ضغط ولا خصومات وهمية.</p></div>
+    <div class="card"><b>🔒 حدود واضحة</b><p>ما بيخترعش أسعار ولا مواعيد، ولا بيطلب باسوورد أو بيانات كارت، وبيسلّم لفريقك في الاسترجاع والقرارات.</p></div>
   </div>
 </section>
 
 <section class="sec wrap" id="track">
   <div class="track">
     <div>
-      <h2>Where is my order?</h2>
-      <p class="sub" style="margin-bottom:22px">Enter your order number to see its latest status.</p>
-      <form id="tf"><input id="tid" placeholder="e.g. WIMO-261130-K7QX" aria-label="Order number" required><button class="pill" type="submit">Track</button></form>
+      <h2>طلبي وصل لفين؟</h2>
+      <p class="sub" style="margin-bottom:22px">اكتب رقم طلبك وشوف آخر حالة.</p>
+      <form id="tf"><input id="tid" placeholder="مثال: WIMO-261130-K7QX" aria-label="رقم الطلب" required><button class="pill" type="submit">تتبّع</button></form>
       <div id="res" role="status" aria-live="polite"></div>
     </div>
-    <div class="card"><i>✦</i><b>How it works</b><p>When the AI confirms an order, it is saved to your Google Sheet with the status "New". You update the Status column, and customers see the change here or by asking the chat.</p></div>
+    <div class="card"><i>✦</i><b>إزاي بيشتغل؟</b><p>لما الـ AI يأكد الطلب بيتسجل في شيت جوجل بحالة "جديد". انت بتغيّر عمود الحالة، والعميل يشوف التغيير هنا أو بسؤال الشات.</p></div>
   </div>
 </section>
 
 <section class="sec wrap" id="install">
-  <h2>Paste this before &lt;/body&gt;</h2>
-  <p class="sub">Change the title, color and instructions as you like.</p>
-  <div class="code"><button class="copy" id="copy">Copy</button>
-<pre id="snippet">&lt;script src="<span class="v">https://waledelassy58-lab.github.io/waled-elassy-ai/widget/gemini-widget.js</span>"
+  <h2>ألصق الكود قبل &lt;/body&gt;</h2>
+  <p class="sub">غيّر الاسم والتعليمات زي ما تحب. استخدم النسخة العربية للواجهة RTL.</p>
+  <div class="code"><button class="copy" id="copy">نسخ</button>
+<pre id="snippet">&lt;script src="<span class="v">https://waledelassy58-lab.github.io/waled-elassy-ai/widget/gemini-widget-ar.js</span>"
   <span class="k">data-title</span>="wimo ai"
   <span class="k">data-whatsapp</span>="201000000000"
   <span class="k">data-email</span>="you@gmail.com"
-  <span class="k">data-order-endpoint</span>="YOUR_APPS_SCRIPT_URL"
-  <span class="k">data-prompt</span>="You are the assistant of my store..."&gt;&lt;/script&gt;</pre></div>
+  <span class="k">data-order-endpoint</span>="YOUR_APPS_SCRIPT_URL"&gt;&lt;/script&gt;</pre></div>
 </section>
 
 <section class="sec wrap contact" id="contact" hidden>
-  <h2>Talk to us directly</h2><p class="sub"></p><ul class="contact" id="contact-list"></ul>
+  <h2>كلّمنا مباشرة</h2><p class="sub"></p><ul class="contact" id="contact-list"></ul>
 </section>
 </main>
 
-<div class="wrap"><footer>© wimo ai · Powered by Gemini from Google</footer></div>
+<div class="wrap"><footer>© wimo ai · مدعوم بـ Gemini من جوجل</footer></div>
 
 <script>
 window.WAI_CONFIG = {
@@ -145,26 +177,23 @@ window.WAI_CONFIG = {
     s.textContent=i[0];b.textContent=i[1];a.href=i[2];a.target="_blank";a.rel="noopener noreferrer";a.append(s,b);li.appendChild(a);ul.appendChild(li);});
   document.getElementById("contact").hidden=false;
 })();
-document.getElementById("copy").onclick=function(){navigator.clipboard.writeText(document.getElementById("snippet").innerText).then(()=>{this.textContent="Copied";setTimeout(()=>this.textContent="Copy",1800)})};
-/* Order tracker: reads status from the Apps Script endpoint */
-var STAGES=["New","Preparing","Shipped","Delivered"];
+document.getElementById("copy").onclick=function(){var b=this;navigator.clipboard.writeText(document.getElementById("snippet").innerText).then(function(){b.textContent="تم النسخ";setTimeout(function(){b.textContent="نسخ"},1800)})};
+var STAGES=["New","Preparing","Shipped","Delivered"],AR={New:"جديد",Preparing:"بيتجهز",Shipped:"اتشحن",Delivered:"اتسلّم",Cancelled:"ملغي"};
 document.getElementById("tf").onsubmit=function(e){
   e.preventDefault();
   var id=document.getElementById("tid").value.trim().toUpperCase(),res=document.getElementById("res"),ep=(window.WAI_CONFIG.orderEndpoint||"").trim();
-  if(!ep){res.textContent="Tracking is not connected yet. Add your Apps Script URL in WAI_CONFIG.orderEndpoint.";return}
-  res.textContent="Checking...";
-  fetch(ep+(ep.includes("?")?"&":"?")+"id="+encodeURIComponent(id)).then(r=>r.json()).then(function(d){
-    if(!d||!d.found){res.textContent="No order found with that number. Please check it and try again.";return}
+  if(!ep){res.textContent="التتبّع لسه مش متوصّل. حط رابط Apps Script في WAI_CONFIG.orderEndpoint.";return}
+  res.textContent="بنتأكد...";
+  fetch(ep+(ep.includes("?")?"&":"?")+"id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.found){res.textContent="مفيش طلب بالرقم ده. راجع الرقم وجرّب تاني.";return}
     var i=STAGES.indexOf(d.status);res.textContent="";
-    var b=document.createElement("b");b.textContent=id+" · "+d.status;res.appendChild(b);
+    var b=document.createElement("b");b.textContent=id+" · "+(AR[d.status]||d.status);res.appendChild(b);
     var s=document.createElement("div");s.className="steps";
     STAGES.forEach(function(_,n){var x=document.createElement("span");if(i>=0&&n<=i)x.className="on";s.appendChild(x)});
     res.appendChild(s);
-  }).catch(function(){res.textContent="Could not reach the tracking service. Try again shortly."});
+  }).catch(function(){res.textContent="مقدرناش نوصل لخدمة التتبّع. جرّب تاني بعد شوية."});
 };
 </script>
-<script src="widget/gemini-widget.js" data-title="wimo ai"
-  data-hints="What can you do?|I want to place an order|Track my order"
-  data-prompt="You are wimo ai, the smart assistant of this website. Reply briefly and kindly."></script>
+<script src="widget/gemini-widget-ar.js" data-title="wimo ai"></script>
 </body>
 </html>

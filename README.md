@@ -21,3 +21,7 @@ Edit `wai/instructions.md` (your products, prices, policies, tone). Contact chan
 <script src="https://USERNAME.github.io/REPO/widget/gemini-widget.js"
   data-title="wimo ai" data-whatsapp="201000000000" data-order-endpoint="YOUR_APPS_SCRIPT_URL"></script>
 ```
+
+## Chat experience
+The chat opens as a dark dashboard (sidebar with New Chat, services and past chats, a welcome screen, quick-action cards, Tools menu and voice input). Use `widget/gemini-widget-ar.js` for Arabic/RTL or `widget/gemini-widget.js` for English.
+The customer-service style (greeting, complaints, upselling, escalation) lives in `wai/instructions.md`.
