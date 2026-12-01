@@ -28,6 +28,8 @@ Order-taking rules:
   const TITLE = s.dataset.title || "wimo ai";
   const HINTS = (s.dataset.hints || "What do you offer?|I want to place an order|Track my order").split("|");
   const history = [];
+  const MAXI = 4, pend = [];
+  const IMG_RULE = "\n\nThe user may attach images. Analyze them carefully: describe what is visible, read any visible text, and if it is a product, receipt or problem, explain it and help. Do not guess what is not clearly visible; ask for a clearer image if needed.";
 
   const css = `
   .gw,.gw *{box-sizing:border-box;font-family:"Poppins","Cairo",system-ui,sans-serif}
@@ -76,6 +78,13 @@ Order-taking rules:
     animation:gwfloat 4.5s ease-in-out infinite;transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
   .gw-btn:hover{scale:1.09} .gw-btn:hover .gw-eyes span{height:.19em}
   .gw-btn:focus-visible,.gw-send:focus-visible,.gw-x:focus-visible,.gw-chip:focus-visible{outline:3px solid #FF8A3D;outline-offset:3px}
+  /* ===== إرفاق الصور ===== */
+  .gw .gw-img{background:none;border:0;color:#a9a6cc;padding:0;display:grid;cursor:pointer}.gw-img:hover{color:#fff}.gw-img svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gw-prev{display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px}.gw-prev.on{display:flex}
+  .gw-pv{position:relative;width:54px;height:54px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}.gw-pv img{width:100%;height:100%;object-fit:cover;display:block}
+  .gw .gw-pv button{position:absolute;top:2px;inset-inline-end:2px;width:18px;height:18px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:12px;line-height:1;padding:0;cursor:pointer}
+  .gw-imgs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.gw-imgs img{max-width:160px;max-height:160px;border-radius:10px;display:block;object-fit:cover}
+  .gw-box.gw-dz{outline:2px dashed #6fd4ff;outline-offset:-6px}
   /* ===== نافذة المحادثة ===== */
   .gw-box{position:fixed;bottom:104px;right:20px;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 130px);background:#fff;color:#1A2240;border-radius:22px;box-shadow:0 24px 70px rgba(20,16,70,.35);display:none;flex-direction:column;overflow:hidden;z-index:99999}
   .gw-box.open{display:flex;animation:gwin .26s ease}
@@ -197,9 +206,10 @@ Order-taking rules:
       <div class="gw-top"><button type="button" class="gw-ic gw-new" aria-label="New Chat" title="New Chat">＋</button><span class="tt">${ORB}<b>${TITLE}</b></span><button class="gw-ic gw-x" aria-label="Close">×</button></div>
       <div class="gw-hero"><div class="gw-stage">${ORB}</div><h2 class="gw-hello">Hey there<br>How can I assist you?</h2><div class="gw-cards"><button type="button" class="gw-card" data-q="I want to place an order"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h10l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span>Place an order</span></button><button type="button" class="gw-card" data-q="Track my order"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Track my order</span></button><button type="button" class="gw-card" data-q="What do you offer?"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Products and prices</span></button><button type="button" class="gw-card" data-q="I need help from the support team"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Talk to our support team</span></button></div></div>
       <div class="gw-msgs" aria-live="polite"></div>
-      <form class="gw-form"><div class="gw-menu"></div><div class="gw-inbox">
+      <form class="gw-form"><div class="gw-menu"></div><div class="gw-prev"></div><div class="gw-inbox">
         <button type="button" class="gw-clip" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.7 17a1.7 1.7 0 01-2.4-2.4l7.5-7.5"/></svg></button>
-        <input placeholder="Ask me anything..." aria-label="Ask me anything..." maxlength="1000" required>
+        <button type="button" class="gw-img" aria-label="Attach image" title="Attach image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button>
+        <input placeholder="Ask me anything..." aria-label="Ask me anything..." maxlength="1000"><input type="file" class="gw-file" accept="image/*" multiple hidden style="display:none">
         <button class="gw-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div></form>
     </div>`;
@@ -424,7 +434,7 @@ Your abilities on this site (read, navigate and check only; never modify anythin
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST", signal: ctrl.signal, headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT }] }, contents, ...(withTools ? { tools: [{ functionDeclarations: TOOL_DECLS }] } : {}) }),
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT + IMG_RULE }] }, contents, ...(withTools ? { tools: [{ functionDeclarations: TOOL_DECLS }] } : {}) }),
       });
       return { status: r.status, data: await r.json() };
     } finally { clearTimeout(timer); }
@@ -532,17 +542,51 @@ Your abilities on this site (read, navigate and check only; never modify anythin
     msgs.scrollTop = msgs.scrollHeight;
   }
 
+  /* ===== الصور: ضغط في المتصفح ثم إرسال inlineData إلى Gemini ===== */
+  const shrink = (f, max, q) => new Promise((res, rej) => {
+    const u = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", q)); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(); }; im.src = u;
+  });
+  const prevEl = root.querySelector(".gw-prev"), fileEl = root.querySelector(".gw-file");
+  function drawPrev() {
+    prevEl.textContent = ""; prevEl.classList.toggle("on", pend.length > 0);
+    pend.forEach((g, i) => { const d = document.createElement("div"), m = document.createElement("img"), b = document.createElement("button");
+      d.className = "gw-pv"; m.src = g.thumb; m.alt = ""; b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Remove image");
+      b.onclick = () => { pend.splice(i, 1); drawPrev(); }; d.append(m, b); prevEl.appendChild(d); });
+  }
+  async function addFiles(list) {
+    const fl = [...(list || [])].filter(f => /^image\//.test(f.type)); let bad = 0;
+    for (const f of fl) {
+      if (pend.length >= MAXI) { alert(`Up to ${MAXI} images per message.`); break; }
+      try { pend.push({ full: await shrink(f, 1600, .85), thumb: await shrink(f, 480, .6) }); } catch (_) { bad++; }
+    }
+    drawPrev(); if (bad) alert("Could not read an image (unsupported format). Try JPG or PNG.");
+  }
+  root.querySelector(".gw-img").onclick = () => fileEl.click();
+  fileEl.onchange = () => { addFiles(fileEl.files); fileEl.value = ""; };
+  input.addEventListener("paste", e => { const f = [...((e.clipboardData && e.clipboardData.items) || [])].filter(it => it.kind === "file" && /^image\//.test(it.type)).map(it => it.getAsFile()); if (f.length) { e.preventDefault(); addFiles(f); } });
+  box.addEventListener("dragover", e => { e.preventDefault(); box.classList.add("gw-dz"); });
+  box.addEventListener("dragleave", () => box.classList.remove("gw-dz"));
+  box.addEventListener("drop", e => { e.preventDefault(); box.classList.remove("gw-dz"); if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
   let busy = false;
-  async function send(text) {
+  async function send(text, imgs = []) {
     if (busy) return; busy = true; input.disabled = true; setMode("think");
     root.querySelectorAll(".gw-chips").forEach(c => c.remove());
-    box.classList.add("chat"); if (!curTitle) curTitle = text.slice(0, 40); add(text, "gw-u"); history.push({ role: "user", parts: [{ text }] });
+    box.classList.add("chat"); if (!curTitle) curTitle = text.slice(0, 40); const um = add(text, "gw-u");
+    if (imgs.length) { const g = document.createElement("div"); g.className = "gw-imgs"; imgs.forEach(x => { const i = document.createElement("img"); i.src = x.thumb; i.alt = "Attached image"; g.appendChild(i); }); um.insertBefore(g, um.firstChild); }
+    const uturn = { role: "user", parts: [...imgs.map(x => ({ inlineData: { mimeType: "image/jpeg", data: x.full.split(",")[1] } })), { text }] }; history.push(uturn);
     const wait = add('<span class="gw-dots"><span></span><span></span><span></span></span>', "gw-b", true);
     try {
       const reply = await ask(label => { wait.innerHTML = '<span class="gw-dots"><span></span><span></span><span></span></span> ' + label; });
       const { text: shown, order, bad } = ORDER_ON ? takeOrder(reply) : { text: reply, order: null, bad: false };
       wait.innerHTML = fmt((shown || "Done ✅") + (bad ? "\n\nI could not prepare the order. Type \"I confirm the order\" to try again." : ""));
       history.push({ role: "model", parts: [{ text: reply }] });
+      if (imgs.length) uturn.parts = [...imgs.map(x => ({ inlineData: { mimeType: "image/jpeg", data: x.thumb.split(",")[1] } })), { text }];   // بعد الرد نحتفظ بنسخة مصغّرة فقط لتخفيف الطلبات
       if (order) orderCard(order);
     } catch (err) { history.pop(); wait.textContent = "The service is busy right now. Please try again shortly.\n(" + err.message + ")"; }
     busy = false; input.disabled = false; input.focus(); setMode("idle"); msgs.scrollTop = msgs.scrollHeight;
@@ -571,5 +615,5 @@ Your abilities on this site (read, navigate and check only; never modify anythin
   btn.onclick = () => toggle(!box.classList.contains("open"));
   root.querySelector(".gw-x").onclick = () => toggle(false);
   if (window.visualViewport) { const fit = () => { const f = box.classList.contains("open") && innerWidth <= 700; box.style.height = f ? visualViewport.height + "px" : ""; box.style.top = f ? visualViewport.offsetTop + "px" : ""; }; visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
-  form.onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; send(t); };
+  form.onsubmit = e => { e.preventDefault(); if (busy) return; let t = input.value.trim(); const im = pend.splice(0); if (!t && !im.length) return; if (!t) t = im.length > 1 ? "Analyze these images and tell me what you see" : "Analyze this image and tell me what you see"; input.value = ""; drawPrev(); send(t, im); };
 })();
