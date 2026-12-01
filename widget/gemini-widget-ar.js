@@ -58,7 +58,7 @@
   @keyframes gwspin{to{transform:rotate(360deg)}}
   @keyframes gwfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   @keyframes gwpulse{0%,100%{opacity:.14;transform:scale(1)}50%{opacity:.28;transform:scale(1.04)}}
-  20%{transform:translate(-.06em,-.02em) rotate(-8deg)}40%{transform:translate(.06em,.02em) rotate(8deg)}60%{transform:translate(-.04em,.03em) rotate(-6deg)}80%{transform:translate(.05em,-.02em) rotate(6deg)}}
+  
 
   .gw-box{position:fixed;bottom:104px;left:20px;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 124px));background:linear-gradient(180deg,#141418 0%,#0a0a0c 100%);color:var(--gw-text);border:1px solid var(--gw-line);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;display:none;flex-direction:column;overflow:hidden;z-index:99999}
   .gw-box.open{display:flex;animation:gwIn .28s cubic-bezier(.2,.9,.3,1)}
