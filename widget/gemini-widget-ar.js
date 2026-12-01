@@ -60,7 +60,7 @@
   @keyframes gwpulse{0%,100%{opacity:.14;transform:scale(1)}50%{opacity:.28;transform:scale(1.04)}}
   20%{transform:translate(-.06em,-.02em) rotate(-8deg)}40%{transform:translate(.06em,.02em) rotate(8deg)}60%{transform:translate(-.04em,.03em) rotate(-6deg)}80%{transform:translate(.05em,-.02em) rotate(6deg)}}
 
-  .gw-box{position:fixed;bottom:104px;left:20px;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 124px));background:linear-gradient(180deg,#141418 0%,#0a0a0c 100%);color:var(--gw-text);border:1px solid var(--gw-line);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;display:none;flex-direction:column;overflow:hidden;z-index:99999}
+  .gw-box{position:fixed;bottom:104px;left:20px;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 124px));background:linear-gradient(180deg,#141418 0%,#0a0a0c 100%);color:var(--gw-text);border:1px solid var(--gw-line);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;display:none;flex-direction:column;overflow:hidden;z-index:99999}
   .gw-box.open{display:flex;animation:gwIn .28s cubic-bezier(.2,.9,.3,1)}
   @keyframes gwIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 
@@ -132,7 +132,7 @@
   .gw-menu a:hover,.gw-menu button:hover{background:rgba(255,255,255,.06);color:#fff}
 
   @media(max-width:700px){
-    .gw .gw-box.open{position:fixed;inset:auto 10px calc(84px + env(safe-area-inset-bottom,0px)) 10px;width:auto;max-width:none;height:min(58dvh,500px);max-height:calc(100dvh - 110px - env(safe-area-inset-bottom,0px));border-radius:18px;border:1px solid var(--gw-line);box-shadow:0 16px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;z-index:100000}
+    .gw .gw-box.open{position:fixed;inset:auto auto calc(96px + env(safe-area-inset-bottom,0px)) 10px;width:min(360px,calc(100vw - 20px));max-width:none;height:min(56dvh,480px);max-height:calc(100dvh - 110px - env(safe-area-inset-bottom,0px));border-radius:18px;border:1px solid var(--gw-line);box-shadow:0 16px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;z-index:100000}
     .gw-btn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
     .gw-hero{padding:18px 14px 14px}
     .gw-stage{width:88px;height:88px;margin:0 0 12px}
@@ -556,9 +556,16 @@
 
   function toggle(open) {
     box.classList.toggle("open", open);
-    const full = open && innerWidth <= 700; btn.style.display = full ? "none" : ""; document.documentElement.style.overflow = full ? "hidden" : "";
-    if (!open) { box.style.height = ""; box.style.top = ""; }
-    if (open) { blink(); setTimeout(() => input.focus(), 50); }
+    if (!open) { box.style.height = ""; box.style.bottom = ""; box.style.maxHeight = ""; }
+    if (open) { blink(); setTimeout(() => input.focus(), 50); fit(); }
+  }
+  /* على الموبايل: الشات يبقى مصغّرًا فوق الصفحة ويرتفع فوق الكيبورد بدل ما يملأ الشاشة */
+  function fit() {
+    const vv = window.visualViewport;
+    if (!vv || !box.classList.contains("open") || innerWidth > 700) { box.style.bottom = ""; box.style.maxHeight = ""; return; }
+    const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+    if (kb > 80) { box.style.bottom = (kb + 10) + "px"; box.style.maxHeight = (vv.height - 20) + "px"; }
+    else { box.style.bottom = ""; box.style.maxHeight = ""; }
   }
   /* ===== الكروت + القائمة + محادثة جديدة ===== */
   const menu = root.querySelector(".gw-menu"); let curTitle = "";
@@ -576,6 +583,6 @@
   const cb = root.querySelector(".gw-clip"); if (!menu.children.length) cb.hidden = true; else cb.onclick = () => menu.classList.toggle("on");
   btn.onclick = () => toggle(!box.classList.contains("open"));
   root.querySelector(".gw-x").onclick = () => toggle(false);
-  if (window.visualViewport) { const fit = () => { const f = box.classList.contains("open") && innerWidth <= 700; box.style.height = f ? visualViewport.height + "px" : ""; box.style.top = f ? visualViewport.offsetTop + "px" : ""; }; visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
+  if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   form.onsubmit = e => { e.preventDefault(); if (busy) return; let t = input.value.trim(); const im = pend.splice(0); if (!t && !im.length) return; if (!t) t = im.length > 1 ? "حلل الصور دي وقولي إيه اللي فيها" : "حلل الصورة دي وقولي إيه اللي فيها"; input.value = ""; drawPrev(); send(t, im); };
 })();
