@@ -1,20 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <radialGradient id="core" cx="35%" cy="30%" r="65%">
-      <stop offset="0%" stop-color="#2a2a32"/>
-      <stop offset="45%" stop-color="#141418"/>
-      <stop offset="100%" stop-color="#050507"/>
+    <radialGradient id="glowA" cx="30%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#7a6bff" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#7a6bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="75%" cy="82%" r="65%">
+      <stop offset="0%" stop-color="#e0359f" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#e0359f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="92%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#3fd0ff" stop-opacity=".6"/>
+      <stop offset="100%" stop-color="#3fd0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#0c0912"/>
+      <stop offset="60%" stop-color="#110b1a"/>
+      <stop offset="100%" stop-color="#1c0f28"/>
     </radialGradient>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="25%" stop-color="#6b7280"/>
-      <stop offset="50%" stop-color="#ffffff"/>
-      <stop offset="75%" stop-color="#3f3f46"/>
-      <stop offset="100%" stop-color="#ffffff"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset="45%" stop-color="#b9b2e0" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".7"/>
     </linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d9d6ea"/>
+    </linearGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+    <clipPath id="c"><circle cx="64" cy="64" r="43"/></clipPath>
   </defs>
-  <circle cx="64" cy="64" r="60" fill="none" stroke="url(#ring)" stroke-width="6" opacity="0.95"/>
-  <circle cx="64" cy="64" r="52" fill="url(#core)" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
-  <rect x="46" y="52" width="8" height="24" rx="4" fill="#ffffff"/>
-  <rect x="74" y="52" width="8" height="24" rx="4" fill="#ffffff"/>
+  <!-- وهج خارجي -->
+  <g filter="url(#blur)" opacity=".9">
+    <circle cx="64" cy="64" r="48" fill="url(#glowA)"/>
+    <circle cx="64" cy="64" r="48" fill="url(#glowB)"/>
+    <circle cx="64" cy="64" r="48" fill="url(#glowC)"/>
+  </g>
+  <!-- قلب الكورة -->
+  <circle cx="64" cy="64" r="44" fill="url(#core)"/>
+  <g clip-path="url(#c)">
+    <circle cx="64" cy="64" r="44" fill="url(#glowA)" opacity=".3"/>
+    <circle cx="64" cy="64" r="44" fill="url(#glowB)" opacity=".5"/>
+    <ellipse cx="52" cy="36" rx="20" ry="6" fill="#fff" opacity=".07" transform="rotate(-20 52 36)"/>
+  </g>
+  <!-- الحلقة الزجاجية -->
+  <circle cx="64" cy="64" r="46" fill="none" stroke="url(#ring)" stroke-width="3.200"/>
+  <circle cx="64" cy="64" r="43" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.500"/>
+  <!-- العيون -->
+  <g filter="url(#soft)" opacity=".55"><rect x="51" y="50" width="8" height="24" rx="4" fill="#fff"/><rect x="69" y="50" width="8" height="24" rx="4" fill="#fff"/></g>
+  <rect x="51" y="50" width="8" height="24" rx="4" fill="url(#eye)"/>
+  <rect x="69" y="50" width="8" height="24" rx="4" fill="url(#eye)"/>
+  <!-- نجوم صغيرة -->
+  <circle cx="14" cy="42" r="1.100" fill="#6fa8ff"/>
+  <circle cx="112" cy="26" r="1.200" fill="#9db4ff"/>
+  <circle cx="104" cy="110" r="1" fill="#6fa8ff"/>
+  <circle cx="22" cy="100" r=".9" fill="#8a9cff"/>
 </svg>

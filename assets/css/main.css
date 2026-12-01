@@ -58,8 +58,8 @@ button{cursor:pointer}
 .site-header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(11,15,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.01em}
-.brand-mark{width:34px;height:34px;flex:none;border-radius:50%;object-fit:cover;display:block}
-img.brand-mark{background:#0b1018}
+.brand-mark{width:34px;height:34px;flex:none;border-radius:0;object-fit:contain;display:block}
+img.brand-mark{background:none}
 .nav-links{display:flex;align-items:center;gap:4px}
 .nav-links a{padding:10px 14px;color:var(--muted);font-size:14px;font-weight:600;border-radius:10px}
 .nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,.04)}
