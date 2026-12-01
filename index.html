@@ -355,15 +355,6 @@
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <div class="brand" style="font-size:18px">
-        <img class="brand-mark" src="assets/brand-icon.svg" alt="" aria-hidden="true">
-        <span>wimo ai</span>
-      </div>
-      <div class="footer-links">
-        <a href="#features" data-en="Features" data-ar="المميزات">المميزات</a>
-        <a href="#track" data-en="Tracking" data-ar="التتبع">التتبع</a>
-        <a href="#" data-open-support="1" data-en="Customer Service" data-ar="خدمة العملاء">خدمة العملاء</a>
-      </div>
       <div>© <span id="year"></span> wimo ai · Waled Elassy</div>
     </div>
   </footer>
@@ -463,10 +454,8 @@
       renderAuth();
       renderOtpText();
       try { localStorage.setItem("wimo-lang", l); } catch (_) {}
-      loadWidget();
     }
 
-    /* Widget */
     function loadWidget() {
       document.querySelectorAll(".gw").forEach(function (el) { el.remove(); });
       var old = document.querySelector("script[data-wimo-widget]");
@@ -480,7 +469,7 @@
     function openChat() {
       var btn = document.querySelector(".gw-btn");
       if (btn) btn.click();
-      else enterFlow();
+      else loadWidget();
     }
 
     /* Account / Auth */
@@ -615,20 +604,19 @@
     $$("#nav-links a").forEach(function (a) { a.addEventListener("click", function () { $("#nav-links").classList.remove("open"); $("#menu-toggle").setAttribute("aria-expanded", "false"); }); });
     $$("[data-open-support]").forEach(function (a) { a.addEventListener("click", function (e) {
       e.preventDefault();
-      var box = document.querySelector('.gw-box');
-      var btn = document.querySelector('.gw-btn');
-      if (box && !box.classList.contains('open') && btn) btn.click();
-      setTimeout(function(){ var b = document.querySelector('.gw [data-action="support"]'); if (b) b.click(); }, box && box.classList.contains('open') ? 0 : 280);
+      var btn = document.querySelector(".gw-btn");
+      if (btn) btn.click();
+      setTimeout(function(){ var b = document.querySelector('.gw [data-action="support"]'); if (b) b.click(); }, 350);
     }); });
     $("#try-btn").addEventListener("click", openChat);
-    $("#nav-account").addEventListener("click", enterFlow);
+    $("#nav-account").addEventListener("click", openChat);
     $("#auth-close").addEventListener("click", closeAuth);
     $("#auth").addEventListener("click", function (e) { if (e.target === this) closeAuth(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAuth(); });
     $("#tab-up").addEventListener("click", function () { AUTH_MODE = "up"; $("#auth-error").textContent = ""; renderAuth(); });
     $("#tab-in").addEventListener("click", function () { AUTH_MODE = "in"; $("#auth-error").textContent = ""; renderAuth(); });
 
-    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".gw-btn")) { e.preventDefault(); e.stopPropagation(); enterFlow(); } }, true);
+    /* The floating widget handles its own open/close through its button. */
 
     $("#auth-form").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -687,6 +675,7 @@
     /* Init */
     $("#year").textContent = new Date().getFullYear();
     renderContacts();
+    loadWidget();
     var saved = ""; try { saved = localStorage.getItem("wimo-lang") || ""; } catch (_) {}
     if (location.hash === "#login") { setLang(saved || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar")); openAuth("in"); }
     else { setLang(saved || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar")); }
