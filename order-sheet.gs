@@ -33,8 +33,8 @@ const ID_RE = /^[A-Z]{2,10}-\d{6}-[A-Z0-9]{4}$/;
 const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // no I, O, 0, 1: easy to read out loud
 const COLS = {   // header names understood when reading old sheets (lower case); defaults are the standard positions
   id: ["order id", "order number", "order no", "id", "رقم الطلب", "رقم الاوردر", "رقم الأوردر", "كود الطلب"],
-  date: ["date", "التاريخ"], phone: ["phone", "mobile", "tel", "الهاتف", "رقم الهاتف", "التليفون", "الموبايل", "الجوال"],
-  items: ["items", "order", "الطلب", "المنتجات"], status: ["status", "الحالة"], note: ["tracking note", "note", "ملاحظة التتبع"], ref: ["ref"]
+  date: ["date", "التاريخ"], name: ["name", "customer", "الاسم", "اسم العميل"], phone: ["phone", "mobile", "tel", "الهاتف", "رقم الهاتف", "التليفون", "الموبايل", "الجوال"],
+  address: ["address", "العنوان"], items: ["items", "order", "الطلب", "المنتجات"], total: ["total", "الإجمالي", "الاجمالي"], status: ["status", "الحالة"], note: ["tracking note", "note", "ملاحظة التتبع"], ref: ["ref"]
 };
 
 /* ---------- helpers ---------- */
@@ -74,7 +74,7 @@ function orderSheets_() {
 }
 function cols_(head) {
   const h = (head || []).map(x => String(x).trim().toLowerCase()), f = (names, d) => { const i = h.findIndex(x => names.indexOf(x) >= 0); return i >= 0 ? i : d; };
-  return { id: f(COLS.id, 0), date: f(COLS.date, 1), phone: f(COLS.phone, 3), items: f(COLS.items, 5), status: f(COLS.status, 8), note: f(COLS.note, 9), ref: f(COLS.ref, 10) };
+  return { id: f(COLS.id, 0), date: f(COLS.date, 1), name: f(COLS.name, 2), phone: f(COLS.phone, 3), address: f(COLS.address, 4), items: f(COLS.items, 5), total: f(COLS.total, 6), status: f(COLS.status, 8), note: f(COLS.note, 9), ref: f(COLS.ref, 10) };
 }
 function load_() {
   return orderSheets_().map(sh => { const v = sh.getLastRow() ? sh.getDataRange().getValues() : [[]]; return { sh, c: cols_(v[0]), rows: v.slice(1) }; });
@@ -155,7 +155,7 @@ function doGet(e) {
     const byPhone = phone9 && digits_(r[d.c.phone]).indexOf(phone9) >= 0;
     if (!byId && !byPhone) return;
     const dt = r[d.c.date] instanceof Date ? r[d.c.date] : null;
-    const hit = { t: dt ? dt.getTime() : 0, seq, info: { id: String(r[d.c.id]).trim(), date: dt ? Utilities.formatDate(dt, tz, "yyyy-MM-dd") : String(r[d.c.date] || "").slice(0, 10), items: String(r[d.c.items] || "").slice(0, 200), status: r[d.c.status] || "New", note: String(r[d.c.note] || "").slice(0, 300) } };
+    const hit = { t: dt ? dt.getTime() : 0, seq, info: { id: String(r[d.c.id]).trim(), date: dt ? Utilities.formatDate(dt, tz, "yyyy-MM-dd") : String(r[d.c.date] || "").slice(0, 10), name: String(r[d.c.name] || r[2] || "").slice(0, 120), phone: String(r[d.c.phone] || r[3] || "").slice(0, 40), address: String(r[d.c.address] || r[4] || "").slice(0, 200), items: String(r[d.c.items] || r[5] || "").slice(0, 200), total: String(r[d.c.total] || r[6] || "").slice(0, 80), status: r[d.c.status] || "New", note: String(r[d.c.note] || "").slice(0, 300) } };
     (byId ? idHits : phoneHits).push(hit);
   }));
   const hits = (idHits.length ? idHits : phoneHits).sort((a, b) => b.t - a.t || b.seq - a.seq).slice(0, 5).map(h => h.info);   // newest first
