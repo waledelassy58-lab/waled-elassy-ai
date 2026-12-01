@@ -4,8 +4,7 @@
   var C = {
     whatsapp: "201274672579", phoneDisplay: "01274672579", facebook: "waled.mahran.2025",
     email: "waledelassy58@gmail.com",
-    orderEndpoint: "https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1FbsNBI3X1AeLTqCmMmlURepeA23qRgNiEPS5ztsUdSM/edit?usp=sharing"
+    orderEndpoint: "https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec"
   };
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return document.querySelectorAll(s); };
@@ -25,15 +24,13 @@
     return [
       [ar ? "واتساب" : "WhatsApp", C.phoneDisplay, "https://wa.me/" + wa],
       ["Facebook", C.facebook, "https://facebook.com/" + encodeURIComponent(C.facebook)],
-      [ar ? "البريد الإلكتروني" : "Email", C.email, "mailto:" + C.email],
-      [ar ? "جوجل شيت" : "Google Sheet", ar ? "فتح الشيت" : "Open sheet", C.sheetUrl]
+      [ar ? "البريد الإلكتروني" : "Email", C.email, "mailto:" + C.email]
     ];
   }
   function fill(ul, withValue) {
     if (!ul) return;
     ul.innerHTML = "";
     contacts().forEach(function (it, i) {
-      if (!withValue && i === 3) return;
       var li = document.createElement("li"), a = document.createElement("a");
       a.href = it[2]; a.target = "_blank"; a.rel = "noopener noreferrer";
       if (withValue) {

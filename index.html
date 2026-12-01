@@ -387,8 +387,7 @@
     phoneDisplay: "01274672579",
     facebook: "waled.mahran.2025",
     email: "waledelassy58@gmail.com",
-    orderEndpoint: "https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1FbsNBI3X1AeLTqCmMmlURepeA23qRgNiEPS5ztsUdSM/edit?usp=sharing"
+    orderEndpoint: "https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec"
   };
 
   (function () {
@@ -627,7 +626,6 @@
       if (wa) items.push([LANG === "ar" ? "واتساب" : "WhatsApp", phoneText, "https://wa.me/" + wa]);
       if (C.facebook) items.push(["Facebook", C.facebook, "https://facebook.com/" + encodeURIComponent(C.facebook)]);
       if (C.email) items.push([LANG === "ar" ? "البريد الإلكتروني" : "Email", C.email, "mailto:" + C.email]);
-      if (C.sheetUrl) items.push([LANG === "ar" ? "جوجل شيت" : "Google Sheet", LANG === "ar" ? "فتح الشيت" : "Open sheet", C.sheetUrl]);
       ul.innerHTML = "";
       items.forEach(function (it) {
         var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("small"), b = document.createElement("b");

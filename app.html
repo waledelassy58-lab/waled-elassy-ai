@@ -364,7 +364,7 @@
     var U=users[ph];if(!U)return;
     function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}}
     function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
-    var DEF={wa:"201274672579",fb:"waled.mahran.2025",mail:"waledelassy58@gmail.com",ep:"https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",sheet:"https://docs.google.com/spreadsheets/d/1FbsNBI3X1AeLTqCmMmlURepeA23qRgNiEPS5ztsUdSM/edit?usp=sharing",model:"",cu:""};
+    var DEF={wa:"201274672579",fb:"waled.mahran.2025",mail:"waledelassy58@gmail.com",ep:"https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",model:"",cu:""};
     var S=Object.assign({},DEF,ld("wimo-set:"+ph,{})),chats=ld("wimo-chats:"+ph,[]),cur=null,busy=false,BASE="أنت wimo ai، مساعد ودود يجيب بإيجاز وبنفس لغة المستخدم.";
     fetch("wai/instructions.md").then(function(r){return r.ok?r.text():""}).then(function(t){if(t)BASE=t}).catch(function(){});
     var ORDER_RULES="\n\nقواعد الطلبات:\n- اجمع بيانات العميل بسؤال واحد في كل رد: الاسم، الهاتف، العنوان، المنتجات والكميات، الملاحظات.\n- لا تخترع أسعارًا أو منتجات.\n- عند اكتمال البيانات لخّص الطلب واسأل: «هل تؤكد الطلب؟».\n- فقط بعد التأكيد الصريح اكتب شكرًا قصيرًا ثم اختم بسطر واحد حرفيًا:\n<<ORDER>>{\"name\":\"\",\"phone\":\"\",\"address\":\"\",\"items\":\"\",\"total\":\"\",\"notes\":\"\"}<</ORDER>>\n- لا تذكر رقم طلب من عندك.";

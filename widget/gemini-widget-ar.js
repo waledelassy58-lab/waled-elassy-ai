@@ -65,14 +65,14 @@
   @keyframes gwIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 
   .gw-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--gw-line);background:rgba(20,20,24,.85);backdrop-filter:blur(10px)}
-  .gw-top .tt{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--gw-text);min-width:0}
-  .gw-box.chat .gw-top .tt{visibility:visible}
-  .gw-box:not(.chat) .gw-top .tt .gw-orb{display:none}
+  .gw-top .gw-tt{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--gw-text);min-width:0}
+  .gw-box.chat .gw-top .gw-tt{visibility:visible}
+  .gw-box:not(.chat) .gw-top .gw-tt .gw-orb{display:none}
   .gw-tt-text{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.2}
   .gw-tt-text b{font-size:14px}
   .gw-model{direction:ltr;text-align:start;font-size:11px;font-weight:600;color:var(--gw-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .gw-top .tt .gw-orb{font-size:34px;flex:none}
-  .gw-top .tt b{font-weight:700;letter-spacing:.2px}
+  .gw-top .gw-tt .gw-orb{font-size:34px;flex:none}
+  .gw-top .gw-tt b{font-weight:700;letter-spacing:.2px}
   .gw .gw-ic{width:36px;height:36px;border-radius:10px;border:1px solid var(--gw-line);background:var(--gw-surface2);color:#d4d4d8;display:grid;place-items:center;cursor:pointer;font-size:18px;line-height:1;padding:0;transition:all .2s}
   .gw .gw-ic:hover{background:#1e1e24;border-color:var(--gw-line2);color:#fff}
   .gw-x{font-size:22px}
@@ -158,7 +158,7 @@
   root.innerHTML = `
     <button class="gw-btn" aria-label="فتح المحادثة">${ORB}</button>
     <div class="gw-box" role="dialog" aria-label="${TITLE}">
-      <div class="gw-top"><button type="button" class="gw-ic gw-new" aria-label="محادثة جديدة" title="محادثة جديدة">＋</button><span class="tt">${ORB}<span class="gw-tt-text"><b>${TITLE}</b><small class="gw-model"></small></span></span><button type="button" class="gw-ic gw-full" aria-label="فتح الشات الكامل / تسجيل الدخول" title="فتح الشات الكامل / تسجيل الدخول"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><button class="gw-ic gw-x" aria-label="إغلاق">×</button></div>
+      <div class="gw-top"><button type="button" class="gw-ic gw-new" aria-label="محادثة جديدة" title="محادثة جديدة">＋</button><span class="gw-tt">${ORB}<span class="gw-tt-text"><b>${TITLE}</b><small class="gw-model"></small></span></span><button type="button" class="gw-ic gw-full" aria-label="فتح الشات الكامل / تسجيل الدخول" title="فتح الشات الكامل / تسجيل الدخول"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><button class="gw-ic gw-x" aria-label="إغلاق">×</button></div>
       <div class="gw-hero"><div class="gw-stage">${ORB}</div><h2 class="gw-hello">أهلاً بيك<br>أقدر أساعدك إزاي؟</h2><div class="gw-cards"><button type="button" class="gw-card" data-q="عايز أعمل طلب"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h10l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span>اعمل طلب جديد</span></button><button type="button" class="gw-card" data-q="عايز أتابع طلبي"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><span>تابع طلبك</span></button><button type="button" class="gw-card" data-q="إيه المنتجات والأسعار المتاحة؟"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>المنتجات والأسعار</span></button><button type="button" class="gw-card" data-action="support"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>خدمة العملاء</span></button></div></div>
       <div class="gw-msgs" aria-live="polite"></div>
       <form class="gw-form"><div class="gw-menu"></div><div class="gw-prev"></div><div class="gw-inbox">
@@ -171,6 +171,7 @@
   document.body.appendChild(root);
 
   root.querySelector(".gw-model").textContent = MODEL;
+  if (s.dataset.full === "off") root.querySelector(".gw-full").style.display = "none";   // data-full="off" يخفي زر الشات الكامل/الدخول
   const btn = root.querySelector(".gw-btn"), box = root.querySelector(".gw-box"), msgs = root.querySelector(".gw-msgs"),
         form = root.querySelector("form"), input = root.querySelector("input"), eyes = [...root.querySelectorAll(".gw-eyes")];
 
@@ -186,7 +187,7 @@
     document.addEventListener("pointermove", e => {
       if (mode === "think") return;
       lastMove = Date.now();
-      const tgt = !box.classList.contains("open") ? btn : (box.classList.contains("chat") ? root.querySelector(".tt .gw-orb") : root.querySelector(".gw-stage")), r = (tgt || btn).getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const tgt = !box.classList.contains("open") ? btn : (box.classList.contains("chat") ? root.querySelector(".gw-tt .gw-orb") : root.querySelector(".gw-stage")), r = (tgt || btn).getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
       const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
       look((dx / d) * k, (dy / d) * k);
     }, { passive: true });
