@@ -10,7 +10,7 @@ AI chat assistant for any website: answers customers, takes orders, and lets cus
 ## Orders and tracking (free)
 1. Create a Google Sheet > Extensions > Apps Script, paste `order-sheet.gs`, set `TO`, then Deploy as a Web app (Execute as: Me, Access: Anyone).
 2. Put the Web app URL in `index.html` (`WAI_CONFIG.orderEndpoint`) or `data-order-endpoint`.
-3. Every confirmed order is saved in the "Orders" sheet with status New and emailed to you.
+3. Every confirmed order is saved in the "Orders" sheet with status New and emailed to you. The order number is created by the Sheet script itself (checked against all existing orders, so it never repeats) and the same order sent twice is saved once. Search works by order number or customer phone, in the Orders tab and any old-orders tab whose first header is "Order ID".
 4. Change the Status column (New, Preparing, Shipped, Delivered, Cancelled). Customers see it in the tracker section or by asking the chat.
 
 ## Customize replies

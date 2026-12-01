@@ -482,28 +482,52 @@ Your abilities on this site (read, navigate and check only; never modify anythin
   };
   const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] || "—");
   let lastOrder = "";
+  const newKey = () => { let k = ""; try { k = crypto.randomUUID().replace(/-/g, ""); } catch (_) { k = Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); } return k.replace(/[^A-Za-z0-9_-]/g, "").padEnd(16, "0").slice(0, 64); };
+  // The number is created in the Sheet and never repeats. Retrying with the same key never saves the order twice.
+  async function register(o, key, msg) {
+    for (let n = 0; n < 4; n++) {
+      try {
+        const r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...o, key, prefix: PREFIX, message: msg }), signal: AbortSignal.timeout(20000) });
+        const d = await r.json(); if (d && d.ok && d.id) return d.id;
+      } catch (_) {}
+      await new Promise(res => setTimeout(res, 1500 * (n + 1)));
+    }
+    return "";
+  }
   function orderCard(o) {
     const sig = JSON.stringify(o); if (sig === lastOrder) return; lastOrder = sig;
-    o.id = orderId(); const msg = fill(ORDER_MSG, o), enc = encodeURIComponent;
+    const enc = encodeURIComponent, key = newKey();
     const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
     const card = add("", "gw-b gw-order");
-    const note = el("div", "gw-ost");
-    card.append(el("b", "", "✅ Your order is placed. Order number:"), el("div", "gw-oid", o.id));
-    const links = el("div", "gw-chs");
-    const link = (cls, label, href) => { const a = el("a", "gw-ch " + cls, label); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a); return a; };
-    if (WA) link("wa", "WhatsApp", `https://wa.me/${WA}?text=${enc(msg)}`);
-    if (FB) link("fb", "Messenger", `https://m.me/${enc(FB)}`).addEventListener("click", () => {
-      // ماسنجر لا يقبل نصاً جاهزاً في الرابط، لذلك ننسخ الرسالة ليلصقها العميل
-      navigator.clipboard?.writeText(msg).then(() => { note.textContent = "Order message copied. Paste it in the Messenger chat and send."; }).catch(() => {});
-    });
-    if (MAIL) link("ml", "Gmail", `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(MAIL)}&su=${enc("New order " + o.id)}&body=${enc(msg)}`);
-    card.append(links, note);
-    if (links.children.length) note.textContent = "Tap a channel to send your order with its number; the message opens ready.";
-    if (HOOK) {
-      note.textContent = "Sending your order to the store...";
-      fetch(HOOK, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...o, message: msg }) })
-        .then(() => { note.textContent = "Order sent to the store ✔ You can track it by asking me, \"Where is order " + o.id + "?\"" + (links.children.length ? " You can also send it yourself with the buttons." : ""); })
-        .catch(() => { note.textContent = "Automatic sending failed. Please use the buttons to send your order."; });
+    const title = el("b", "", ""), idBox = el("div", "gw-oid"), links = el("div", "gw-chs"), note = el("div", "gw-ost");
+    card.append(title, idBox, links, note);
+    const show = id => {   // builds the channel buttons once the number arrives
+      o.id = id; const msg = fill(ORDER_MSG, o); links.textContent = "";
+      const link = (cls, label, href) => { const a = el("a", "gw-ch " + cls, label); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a); return a; };
+      if (WA) link("wa", "WhatsApp", `https://wa.me/${WA}?text=${enc(msg)}`);
+      if (FB) link("fb", "Messenger", `https://m.me/${enc(FB)}`).addEventListener("click", () => {
+        navigator.clipboard?.writeText(msg).then(() => { note.textContent = "Order message copied. Paste it in the Messenger chat and send."; }).catch(() => {});
+      });
+      if (MAIL) link("ml", "Gmail", `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(MAIL)}&su=${enc("New order " + (id || ""))}&body=${enc(msg)}`);
+    };
+    if (!HOOK) {   // no Sheet link: local number as before
+      title.textContent = "✅ Your order is placed. Order number:"; idBox.textContent = orderId(); show(idBox.textContent);
+      if (links.children.length) note.textContent = "Tap a channel to send your order with its number; the message opens ready.";
+    } else {
+      const run = async () => {
+        title.textContent = "⏳ Placing your order..."; idBox.textContent = ""; links.textContent = ""; note.textContent = "";
+        const id = await register(o, key, fill(ORDER_MSG, { ...o, id: "{id}" }));
+        if (id) {
+          title.textContent = "✅ Your order is placed. Order number:"; idBox.textContent = id; show(id);
+          note.textContent = "Order sent to the store ✔ You can track it by asking me about your order number." + (links.children.length ? " You can also send it yourself with the buttons." : "");
+        } else {
+          title.textContent = "⚠️ Your order has not reached the store yet"; show("");
+          const again = el("button", "gw-ch", "Try again"); again.type = "button"; again.onclick = run; links.appendChild(again);
+          note.textContent = "Check your connection and tap Try again. The order will not be saved twice.";
+        }
+        msgs.scrollTop = msgs.scrollHeight;
+      };
+      run();
     }
     msgs.scrollTop = msgs.scrollHeight;
   }

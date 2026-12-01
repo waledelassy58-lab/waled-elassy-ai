@@ -473,28 +473,52 @@
   };
   const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] || "—");
   let lastOrder = "";
+  const newKey = () => { let k = ""; try { k = crypto.randomUUID().replace(/-/g, ""); } catch (_) { k = Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); } return k.replace(/[^A-Za-z0-9_-]/g, "").padEnd(16, "0").slice(0, 64); };
+  // الرقم يُنشأ في الشيت ولا يتكرر. إعادة الإرسال بنفس المفتاح لا تحفظ الطلب مرتين.
+  async function register(o, key, msg) {
+    for (let n = 0; n < 4; n++) {
+      try {
+        const r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...o, key, prefix: PREFIX, message: msg }), signal: AbortSignal.timeout(20000) });
+        const d = await r.json(); if (d && d.ok && d.id) return d.id;
+      } catch (_) {}
+      await new Promise(res => setTimeout(res, 1500 * (n + 1)));
+    }
+    return "";
+  }
   function orderCard(o) {
     const sig = JSON.stringify(o); if (sig === lastOrder) return; lastOrder = sig;
-    o.id = orderId(); const msg = fill(ORDER_MSG, o), enc = encodeURIComponent;
+    const enc = encodeURIComponent, key = newKey();
     const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
     const card = add("", "gw-b gw-order");
-    const note = el("div", "gw-ost");
-    card.append(el("b", "", "✅ تم تسجيل طلبك — رقم الطلب:"), el("div", "gw-oid", o.id));
-    const links = el("div", "gw-chs");
-    const link = (cls, label, href) => { const a = el("a", "gw-ch " + cls, label); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a); return a; };
-    if (WA) link("wa", "واتساب", `https://wa.me/${WA}?text=${enc(msg)}`);
-    if (FB) link("fb", "فيسبوك ماسنجر", `https://m.me/${enc(FB)}`).addEventListener("click", () => {
-      // ماسنجر لا يقبل نصاً جاهزاً في الرابط، لذلك ننسخ الرسالة ليلصقها العميل
-      navigator.clipboard?.writeText(msg).then(() => { note.textContent = "تم نسخ رسالة الطلب — الصقها في محادثة ماسنجر وأرسلها."; }).catch(() => {});
-    });
-    if (MAIL) link("ml", "جيميل", `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(MAIL)}&su=${enc("طلب جديد " + o.id)}&body=${enc(msg)}`);
-    card.append(links, note);
-    if (links.children.length) note.textContent = "اضغط على قناة لإرسال الطلب برقمه، وستفتح الرسالة جاهزة.";
-    if (HOOK) {
-      note.textContent = "جارٍ إرسال الطلب للمتجر...";
-      fetch(HOOK, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...o, message: msg }) })
-        .then(() => { note.textContent = "أُرسل الطلب للمتجر ✔" + (links.children.length ? " — ويمكنك أيضاً إرساله بنفسك عبر الأزرار." : ""); })
-        .catch(() => { note.textContent = "تعذّر الإرسال التلقائي، استخدم الأزرار لإرسال الطلب."; });
+    const title = el("b", "", ""), idBox = el("div", "gw-oid"), links = el("div", "gw-chs"), note = el("div", "gw-ost");
+    card.append(title, idBox, links, note);
+    const show = id => {   // يبني أزرار القنوات بعد وصول الرقم
+      o.id = id; const msg = fill(ORDER_MSG, o); links.textContent = "";
+      const link = (cls, label, href) => { const a = el("a", "gw-ch " + cls, label); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a); return a; };
+      if (WA) link("wa", "واتساب", `https://wa.me/${WA}?text=${enc(msg)}`);
+      if (FB) link("fb", "فيسبوك ماسنجر", `https://m.me/${enc(FB)}`).addEventListener("click", () => {
+        navigator.clipboard?.writeText(msg).then(() => { note.textContent = "تم نسخ رسالة الطلب — الصقها في محادثة ماسنجر وأرسلها."; }).catch(() => {});
+      });
+      if (MAIL) link("ml", "جيميل", `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(MAIL)}&su=${enc("طلب جديد " + (id || ""))}&body=${enc(msg)}`);
+    };
+    if (!HOOK) {   // بدون رابط شيت: رقم محلي كما كان
+      title.textContent = "✅ تم تسجيل طلبك — رقم الطلب:"; idBox.textContent = orderId(); show(idBox.textContent);
+      if (links.children.length) note.textContent = "اضغط على قناة لإرسال الطلب برقمه، وستفتح الرسالة جاهزة.";
+    } else {
+      const run = async () => {
+        title.textContent = "⏳ جارٍ تسجيل طلبك..."; idBox.textContent = ""; links.textContent = ""; note.textContent = "";
+        const id = await register(o, key, fill(ORDER_MSG, { ...o, id: "{id}" }));
+        if (id) {
+          title.textContent = "✅ تم تسجيل طلبك — رقم الطلب:"; idBox.textContent = id; show(id);
+          note.textContent = "أُرسل الطلب للمتجر ✔ ويمكنك تتبّعه بسؤالي عن رقم الطلب." + (links.children.length ? " — ويمكنك أيضاً إرساله بنفسك عبر الأزرار." : "");
+        } else {
+          title.textContent = "⚠️ لم يصل طلبك للمتجر بعد"; show("");
+          const again = el("button", "gw-ch", "إعادة المحاولة"); again.type = "button"; again.onclick = run; links.appendChild(again);
+          note.textContent = "تأكد من الإنترنت ثم اضغط «إعادة المحاولة». لن يُسجَّل الطلب مرتين.";
+        }
+        msgs.scrollTop = msgs.scrollHeight;
+      };
+      run();
     }
     msgs.scrollTop = msgs.scrollHeight;
   }

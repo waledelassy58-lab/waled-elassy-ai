@@ -165,7 +165,7 @@ document.getElementById("tf").onsubmit=function(e){e.preventDefault();var m=M[LA
   if(!ep){res.textContent=m.none;return}res.textContent=m.chk;
   fetch(ep+(ep.includes("?")?"&":"?")+"id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){
     if(!d||!d.found){res.textContent=m.nf;return}
-    var i=STAGES.indexOf(d.status);res.textContent="";var b=document.createElement("b");b.textContent=id+" · "+(m.st[d.status]||d.status);res.appendChild(b);if(d.note){var n=document.createElement("p");n.textContent=d.note;n.style.cssText="color:var(--mute);margin-top:8px";res.appendChild(n)}
+    var i=STAGES.indexOf(d.status);res.textContent="";var b=document.createElement("b");b.textContent=((d.orders&&d.orders[0]&&d.orders[0].id)||id)+" · "+(m.st[d.status]||d.status);res.appendChild(b);if(d.note){var n=document.createElement("p");n.textContent=d.note;n.style.cssText="color:var(--mute);margin-top:8px";res.appendChild(n)}
     var s=document.createElement("div");s.className="steps";STAGES.forEach(function(_,n){var x=document.createElement("span");if(i>=0&&n<=i)x.className="on";s.appendChild(x)});res.appendChild(s)
   }).catch(function(){res.textContent=m.err})};
 
