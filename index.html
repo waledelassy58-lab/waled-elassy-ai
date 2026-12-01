@@ -32,7 +32,8 @@ html.ok .gate{display:none}#app{display:none}html.ok #app{display:block}
 .au svg{width:34px;height:34px;fill:var(--a);margin-bottom:6px}.au h2{font-size:24px;margin:0 0 4px}.au p{color:var(--mute);font-size:14.5px;margin-bottom:18px}
 .au .tg{display:flex;background:#1b1b1e;border-radius:999px;padding:4px;margin-bottom:18px}.au .tg button{flex:1;border:0;background:none;color:var(--mute);border-radius:999px;padding:8px;font:inherit;font-size:14px;cursor:pointer}.au .tg button.on{background:#fff;color:#000;font-weight:600}
 .au form{display:flex;flex-direction:column;gap:12px}.au input{padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:#0a0a0b;color:#fff;font:inherit;font-size:16px;direction:ltr;text-align:center}
-.au small{min-height:20px;color:#ff6b6b;font-size:13.5px}.au .x{position:absolute;top:10px;inset-inline-end:14px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer}
+.au small{min-height:20px;color:#ff6b6b;font-size:13.5px}
+.au .otp{display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.au .otp.open{display:block}.au .otp p{margin-bottom:6px}.au .otpcode{font-size:32px;font-weight:700;letter-spacing:10px;color:#fff;background:#1b1b1e;border:1px dashed var(--line);border-radius:14px;padding:10px 10px 10px 20px;direction:ltr;margin:0 0 8px}.au .otp .hint{display:block;min-height:0;color:var(--mute);margin-bottom:12px}.au .otp .lk{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;margin:8px 8px 0}.au input:disabled{opacity:.55}.au .x{position:absolute;top:10px;inset-inline-end:14px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer}
 /* header */
 header{position:sticky;top:0;z-index:20;backdrop-filter:saturate(180%) blur(20px);background:rgba(0,0,0,.7);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:1080px;margin:0 auto;padding:0 24px}
@@ -86,7 +87,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z"/></svg>
 <h2 id="at"></h2><p id="ad"></p>
 <div class="tg"><button type="button" id="t-up" data-m="up"></button><button type="button" id="t-in" data-m="in"></button></div>
-<form id="af" autocomplete="off"><input id="an" data-ph-en="Your name" data-ph-ar="اسمك" style="direction:inherit"><input id="ap" type="tel" inputmode="tel" data-ph-en="Phone number (e.g. 01012345678)" data-ph-ar="رقم الهاتف (مثال 01012345678)" required><input id="aw" type="password" data-ph-en="Password (6+ characters)" data-ph-ar="كلمة السر (6 أحرف أو أكثر)" required minlength="6"><small id="ae" role="alert"></small><button class="pill" type="submit" id="ab"></button></form></div></div>
+<form id="af" autocomplete="off"><input id="an" data-ph-en="Your name" data-ph-ar="اسمك" style="direction:inherit"><input id="ap" type="tel" inputmode="tel" data-ph-en="Phone number (e.g. 01012345678)" data-ph-ar="رقم الهاتف (مثال 01012345678)" required><input id="aw" type="password" data-ph-en="Password (6+ characters)" data-ph-ar="كلمة السر (6 أحرف أو أكثر)" required minlength="6"><small id="ae" role="alert"></small><button class="pill" type="submit" id="ab"></button></form><div class="otp" id="otp"><p id="otn"></p><div class="otpcode" id="otc" aria-live="polite"></div><small class="hint" id="oth"></small><form id="of" autocomplete="off"><input id="oi" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><small id="oe" role="alert"></small><button class="pill" type="submit" id="ov"></button></form><div><button type="button" class="lk" id="orr"></button><button type="button" class="lk" id="oed"></button></div></div></div></div>
 <div id="app">
 <header><div class="bar">
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z"/></svg>wimo ai</a>
@@ -169,29 +170,45 @@ document.getElementById("tf").onsubmit=function(e){e.preventDefault();var m=M[LA
   }).catch(function(){res.textContent=m.err})};
 
 /* ===== phone accounts (stored on this device) ===== */
-var AM="up",AT={en:{up:"Sign up",in:"Log in",t1:"Create your account",t2:"Welcome back",d1:"Sign up with your phone number and go straight to the chat.",d2:"Log in with your phone number.",chat:"Open chat",bad:"Enter a valid phone number",pw:"Password must be 6+ characters",nm:"Enter your name",ex:"This number already has an account. Log in instead.",no:"Wrong number or password",sec:"Open the site over https"},
- ar:{up:"إنشاء حساب",in:"تسجيل الدخول",t1:"أنشئ حسابك",t2:"أهلاً بعودتك",d1:"سجّل برقم هاتفك وادخل على الشات مباشرة.",d2:"سجّل دخولك برقم هاتفك.",chat:"افتح الشات",bad:"اكتب رقم هاتف صحيح",pw:"كلمة السر 6 أحرف على الأقل",nm:"اكتب اسمك",ex:"الرقم ده عنده حساب. سجّل دخول بدل كده.",no:"الرقم أو كلمة السر غلط",sec:"افتح الموقع عبر https"}};
+var AM="up",AT={en:{up:"Sign up",in:"Log in",t1:"Create your account",t2:"Welcome back",d1:"Sign up with your phone number and go straight to the chat.",d2:"Log in with your phone number.",chat:"Open chat",bad:"Enter a valid phone number",pw:"Password must be 6+ characters",nm:"Enter your name",ex:"This number already has an account. Log in instead.",no:"Wrong number or password",sec:"Open the site over https",otn:"Verification code (temporary: shown here until SMS is connected)",oth:"Enter this code below to finish signing up.",ov:"Verify and continue",orr:"New code",oed:"Edit details",oph:"6-digit code",obad:"Wrong code",oex:"Code expired. Request a new one."},
+ ar:{up:"إنشاء حساب",in:"تسجيل الدخول",t1:"أنشئ حسابك",t2:"أهلاً بعودتك",d1:"سجّل برقم هاتفك وادخل على الشات مباشرة.",d2:"سجّل دخولك برقم هاتفك.",chat:"افتح الشات",bad:"اكتب رقم هاتف صحيح",pw:"كلمة السر 6 أحرف على الأقل",nm:"اكتب اسمك",ex:"الرقم ده عنده حساب. سجّل دخول بدل كده.",no:"الرقم أو كلمة السر غلط",sec:"افتح الموقع عبر https",otn:"كود التحقق (مؤقت: يظهر هنا لحين ربط الرسائل)",oth:"اكتب الكود ده في الخانة تحت لإكمال التسجيل.",ov:"تأكيد والدخول",orr:"كود جديد",oed:"تعديل البيانات",oph:"الكود من 6 أرقام",obad:"الكود غلط",oex:"انتهت صلاحية الكود. اطلب كود جديد."}};
 function users(){try{return JSON.parse(localStorage.getItem("wimo-users")||"{}")}catch(_){return{}}}
 function sess(){try{var p=localStorage.getItem("wimo-session");return users()[p]?p:""}catch(_){return""}}
 function normPhone(v){var d=String(v).replace(/\D/g,"").replace(/^00/,"");if(/^01\d{9}$/.test(d))d="2"+d;return d.length>=10&&d.length<=15?d:""}
+function hex(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(hex)}
 function authText(){var a=AT[LANG],up=AM=="up";document.getElementById("at").textContent=up?a.t1:a.t2;document.getElementById("ad").textContent=up?a.d1:a.d2;
   document.getElementById("t-up").textContent=a.up;document.getElementById("t-in").textContent=a.in;document.getElementById("ab").textContent=up?a.up:a.in;
   document.getElementById("an").style.display=up?"":"none";document.getElementById("t-up").className=up?"on":"";document.getElementById("t-in").className=up?"":"on";
-  var b=document.getElementById("acct");b.textContent=sess()?a.chat:a.in}
-function authMode(m){AM=m;document.getElementById("ae").textContent="";authText()}
+  var b=document.getElementById("acct");b.textContent=sess()?a.chat:a.in;otpText()}
+function authMode(m){endOtp();AM=m;document.getElementById("ae").textContent="";authText()}
 function showAuth(m){authMode(m||"up");document.getElementById("auth").classList.add("open");setTimeout(function(){document.getElementById(AM=="up"?"an":"ap").focus()},50)}
 function enter(){if(sess())location.href="app.html";else showAuth("up")}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".gw-btn")){e.preventDefault();e.stopPropagation();enter()}},true);
-document.getElementById("acct").onclick=enter;document.getElementById("ax").onclick=function(){document.getElementById("auth").classList.remove("open")};
+document.getElementById("acct").onclick=enter;document.getElementById("ax").onclick=function(){endOtp();document.getElementById("auth").classList.remove("open")};
 document.getElementById("t-up").onclick=function(){authMode("up")};document.getElementById("t-in").onclick=function(){authMode("in")};
 document.getElementById("af").onsubmit=function(e){e.preventDefault();var a=AT[LANG],er=document.getElementById("ae"),ph=normPhone(document.getElementById("ap").value),pw=document.getElementById("aw").value,nm=document.getElementById("an").value.trim();
   if(!window.crypto||!crypto.subtle){er.textContent=a.sec;return}
   if(!ph){er.textContent=a.bad;return}if(pw.length<6){er.textContent=a.pw;return}
   if(AM=="up"&&!nm){er.textContent=a.nm;return}
   sha("wimo-u:"+ph+":"+pw).then(function(h){var u=users();
-    if(AM=="up"){if(u[ph]){er.textContent=a.ex;return}u[ph]={name:nm,h:h,at:Date.now()}}else if(!u[ph]||u[ph].h!==h){er.textContent=a.no;return}
-    try{localStorage.setItem("wimo-users",JSON.stringify(u));localStorage.setItem("wimo-session",ph)}catch(_){}location.href="app.html"})};
+    if(AM=="up"){if(u[ph]){er.textContent=a.ex;return}startOtp(ph,nm,h);return}
+    if(!u[ph]||u[ph].h!==h){er.textContent=a.no;return}
+    try{localStorage.setItem("wimo-session",ph)}catch(_){}location.href="app.html"})};
+/* ===== OTP (temporary: the code is shown on screen until real SMS is connected) ===== */
+var PEND=null,$o=function(i){return document.getElementById(i)};
+function newCode(){var b=new Uint32Array(1);crypto.getRandomValues(b);return String(100000+b[0]%900000)}
+function otpText(){if(!PEND)return;var a=AT[LANG];$o("otn").textContent=a.otn;$o("oth").textContent=a.oth;$o("ov").textContent=a.ov;$o("orr").textContent=a.orr;$o("oed").textContent=a.oed;$o("oi").placeholder=a.oph}
+function lockForm(l){["an","ap","aw"].forEach(function(i){$o(i).disabled=l});$o("ab").style.display=l?"none":"";$o("ae").textContent=""}
+function showCode(){PEND.code=newCode();PEND.exp=Date.now()+600000;PEND.tries=0;$o("otc").textContent=PEND.code;$o("oi").value="";$o("oe").textContent=""}
+function startOtp(ph,nm,h){PEND={ph:ph,nm:nm,h:h};showCode();lockForm(true);$o("otp").classList.add("open");otpText();$o("oi").focus()}
+function endOtp(){if(!PEND)return;PEND=null;lockForm(false);$o("otp").classList.remove("open")}
+$o("orr").onclick=function(){if(PEND){showCode();$o("oi").focus()}};$o("oed").onclick=endOtp;
+$o("of").onsubmit=function(e){e.preventDefault();if(!PEND)return;var a=AT[LANG],er=$o("oe");
+  if(Date.now()>PEND.exp){er.textContent=a.oex;return}
+  if($o("oi").value.replace(/\D/g,"")!==PEND.code){PEND.tries++;er.textContent=a.obad;if(PEND.tries>=5)showCode();return}
+  var u=users();u[PEND.ph]={name:PEND.nm,h:PEND.h,at:Date.now()};
+  try{localStorage.setItem("wimo-users",JSON.stringify(u));localStorage.setItem("wimo-session",PEND.ph)}catch(_){}location.href="app.html"};
 if(location.hash=="#login")showAuth("in");
 var saved="";try{saved=localStorage.getItem("wimo-lang")||""}catch(_){}
 setLang(saved||((navigator.language||"").slice(0,2)=="en"?"en":"ar"));
