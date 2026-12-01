@@ -303,11 +303,13 @@
       </div>
       <div class="dialog-pane on" id="p1">
         <h4 data-en="Channel connections" data-ar="ربط القنوات">ربط القنوات</h4>
-        <p data-en="Channels where customer orders will be received. Leave empty to hide." data-ar="القنوات التي ستستلم عليها طلبات العملاء. اتركها فارغة لإخفائها.">القنوات التي ستستلم عليها طلبات العملاء. اتركها فارغة لإخفائها.</p>
+        <p data-en="Contact info (phone, WhatsApp, Facebook, Gmail, Apps Script link) is set once for the whole site in wai/contact.txt on GitHub." data-ar="بيانات التواصل (الهاتف، واتساب، فيسبوك، الجيميل، رابط Apps Script) تُضبط مرة واحدة للموقع كله في ملف wai/contact.txt على GitHub.">بيانات التواصل (الهاتف، واتساب، فيسبوك، الجيميل، رابط Apps Script) تُضبط مرة واحدة للموقع كله في ملف wai/contact.txt على GitHub.</p>
+        <div hidden>
         <label data-en="WhatsApp number (international, no +)" data-ar="رقم واتساب (بصيغة دولية بدون +)">رقم واتساب (بصيغة دولية بدون +)</label><input class="l" id="s-wa" inputmode="numeric" placeholder="201012345678">
         <label data-en="Facebook page" data-ar="صفحة فيسبوك">صفحة فيسبوك</label><input class="l" id="s-fb" placeholder="page.name">
         <label data-en="Email (Gmail)" data-ar="الإيميل (Gmail)">الإيميل (Gmail)</label><input class="l" id="s-mail" type="email" placeholder="you@gmail.com">
         <label data-en="Google Apps Script URL (orders & tracking)" data-ar="رابط Google Apps Script (حفظ الطلبات وتتبعها)">رابط Google Apps Script (حفظ الطلبات وتتبعها)</label><input class="l" id="s-ep" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
         <label data-en="Gemini model (optional)" data-ar="موديل Gemini (اختياري)">موديل Gemini (اختياري)</label><input class="l" id="s-model" placeholder="gemini-3.5-flash-lite">
         <label data-en="Model display name (optional)" data-ar="اسم النموذج الظاهر (اختياري)">اسم النموذج الظاهر (اختياري)</label><input class="l" id="s-mlabel" placeholder="wimo ai">
         <button class="btn-save" type="button" id="sv1" data-en="Save" data-ar="حفظ">حفظ</button><span class="save-ok" id="ok1"></span>
@@ -318,11 +320,9 @@
         <div class="code-block">
           <button class="copy-btn" id="copy-embed" type="button" data-en="Copy" data-ar="نسخ">نسخ</button>
           <pre id="embed-code">&lt;script src="<span class="v">https://waledelassy58-lab.github.io/waled-elassy-ai/widget/gemini-widget-ar.js</span>"
-  <span class="k">data-title</span>="wimo ai"
-  <span class="k">data-whatsapp</span>="201274672579"
-  <span class="k">data-order-endpoint</span>="https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec"&gt;&lt;/script&gt;</pre>
+  <span class="k">data-title</span>="wimo ai"&gt;&lt;/script&gt;</pre>
         </div>
-        <p style="margin-top:16px;color:var(--muted);font-size:13px;line-height:1.8" data-en="Tip: change data-whatsapp and data-order-endpoint to your own values if needed." data-ar="ملاحظة: غيّر data-whatsapp وdata-order-endpoint لقيمك الخاصة إذا احتجت.">ملاحظة: غيّر data-whatsapp وdata-order-endpoint لقيمك الخاصة إذا احتجت.</p>
+        <p style="margin-top:16px;color:var(--muted);font-size:13px;line-height:1.8" data-en="Nothing else to set: phone, WhatsApp, Gmail and the orders link are read automatically from wai/contact.txt." data-ar="مفيش حاجة تانية تضبطها: الهاتف وواتساب والجيميل ورابط الطلبات بتتقري تلقائيًا من ملف wai/contact.txt.">مفيش حاجة تانية تضبطها: الهاتف وواتساب والجيميل ورابط الطلبات بتتقري تلقائيًا من ملف wai/contact.txt.</p>
       </div>
       <div class="dialog-pane" id="p2">
         <h4 data-en="Assistant instructions" data-ar="تعليمات المساعد">تعليمات المساعد</h4>
@@ -353,8 +353,9 @@
     </div>
   </div>
 
+  <script src="assets/js/wai-config.js"></script>
   <script>
-  (function(){
+  waiLoad("",function(CF){(function(){
     var KEY="__GEMINI_API_KEY__",$=function(s){return document.querySelector(s)},ph=localStorage.getItem("wimo-session"),users={};
     var LANG=(localStorage.getItem("wimo-lang")==="en")?"en":"ar";
     function T(ar,en){return LANG==="en"?en:ar}
@@ -373,9 +374,9 @@
     var U=users[ph];if(!U)return;
     function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}}
     function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
-    var DEF={wa:"201274672579",fb:"waled.mahran.2025",mail:"waledelassy58@gmail.com",ep:"https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",model:"",mlabel:"",cu:""};
-    var S=Object.assign({},DEF,ld("wimo-set:"+ph,{})),chats=ld("wimo-chats:"+ph,[]),cur=null,busy=false,BASE="أنت wimo ai، مساعد ودود يجيب بإيجاز وبنفس لغة المستخدم.";
-    fetch("wai/instructions.md").then(function(r){return r.ok?r.text():""}).then(function(t){if(t)BASE=t}).catch(function(){});
+    var DEF={wa:"",fb:"",mail:"",ep:"",model:"",mlabel:"",cu:""},CT={wa:CF.whatsapp,fb:CF.facebook,mail:CF.email,ep:CF.orderEndpoint};Object.keys(CT).forEach(function(k){if(!CT[k])delete CT[k]});
+    var S=Object.assign({},DEF,ld("wimo-set:"+ph,{}),CT),chats=ld("wimo-chats:"+ph,[]),cur=null,busy=false,BASE="أنت wimo ai، مساعد ودود يجيب بإيجاز وبنفس لغة المستخدم.";
+    fetch("wai/instructions.md").then(function(r){return r.ok?r.text():""}).then(function(t){if(t)BASE=waiFill(t,CF)}).catch(function(){});
     var ORDER_RULES="\n\nقواعد الطلبات:\n- اجمع بيانات العميل بسؤال واحد في كل رد: الاسم، الهاتف، العنوان، المنتجات والكميات، الملاحظات.\n- لا تخترع أسعارًا أو منتجات.\n- عند اكتمال البيانات لخّص الطلب واسأل: «هل تؤكد الطلب؟».\n- فقط بعد التأكيد الصريح اكتب شكرًا قصيرًا ثم اختم بسطر واحد حرفيًا:\n<<ORDER>>{\"name\":\"\",\"phone\":\"\",\"address\":\"\",\"items\":\"\",\"total\":\"\",\"notes\":\"\"}<</ORDER>>\n- لا تذكر رقم طلب من عندك.";
     var IMG_RULES="\n\nيمكن للعميل إرفاق صور. حلّل الصورة بدقة: صِف ما فيها، اقرأ أي نص ظاهر، وإذا كانت منتجًا أو إيصالًا أو مشكلة فاشرحها وساعد. لا تخمّن ما لا يظهر بوضوح، واطلب صورة أوضح عند الحاجة.";
     var TOOL=[{name:"track_order",description:"Look up an order by order number (like WIMO-261130-K7QX) or customer phone. Returns status and progress note.",parameters:{type:"OBJECT",properties:{query:{type:"STRING",description:"order number or phone"}},required:["query"]}}];
@@ -469,7 +470,7 @@
     var copyEmbed=$("#copy-embed");if(copyEmbed){copyEmbed.onclick=function(){var t=$("#embed-code").textContent;navigator.clipboard.writeText(t).then(function(){var b=copyEmbed,old=b.textContent;b.textContent=(document.documentElement.lang==="en"?"Copied!":"تم النسخ!");setTimeout(function(){b.textContent=old},1500)}).catch(function(){})};}
     var langBtn=$("#lang-btn"); if(langBtn) langBtn.onclick=function(){LANG=LANG==="en"?"ar":"en";applyLang();renderList();show();};
     applyLang(); fill();renderList();show();inp.focus();
-  })();
+  })();});
 
 
   

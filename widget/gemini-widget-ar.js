@@ -1,9 +1,40 @@
 (function () {
   const s = document.currentScript || { dataset: {} };
+  /* إعدادات التواصل تُقرأ من wai/contact.txt (مرة واحدة لكل المواقع) */
+  function waiParse(t) {
+    var o = {};
+    String(t || "").split(/\r?\n/).forEach(function (l) {
+      l = l.trim(); if (!l || l.charAt(0) === "#") return;
+      var i = l.indexOf("="); if (i < 1) return;
+      o[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim();
+    });
+    return { whatsapp: o.whatsapp || "", phoneDisplay: o.phone || "", facebook: o.facebook || "", email: o.email || "", orderEndpoint: o.orders_url || "" };
+  }
+  /* cached copy = instant start; the file is re-read every time and the cache refreshed */
+  function waiLoad(root, cb) {
+    var K = "wimo-contact", done = false, c = {};
+    try { c = JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch (_) {}
+    function fin(x) { if (!done) { done = true; cb(x); } }
+    if (c.whatsapp || c.email || c.orderEndpoint || c.facebook) fin(c);
+    var tm = setTimeout(function () { fin(c); }, 1500);
+    try {
+      fetch(root + "wai/contact.txt?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { var n = waiParse(t); try { localStorage.setItem(K, JSON.stringify(n)); } catch (_) {} clearTimeout(tm); fin(n); })
+        .catch(function () { clearTimeout(tm); fin(c); });
+    } catch (_) { clearTimeout(tm); fin(c); }
+  }
+  function waiFill(t, C) {
+    var wa = String(C.whatsapp || "").replace(/\D/g, "");
+    var m = { WHATSAPP: wa, PHONE: C.phoneDisplay || (wa ? "+" + wa : ""), EMAIL: C.email || "", FACEBOOK: C.facebook || "" };
+    return String(t).replace(/\{\{(\w+)\}\}/g, function (x, k) { return k in m ? m[k] : x; });
+  }
+  waiLoad(s.src ? new URL("../", s.src).href : "", main);
+  function main(CF) {
   const KEY = "__GEMINI_API_KEY__";                // يستبدلها GitHub Actions أثناء النشر
   const FALLBACKS = (s.dataset.fallback || "gemini-3.8-flash,gemini-3.5-flash,gemini-3.1-flash-lite").split(",");
   /* ===== قنوات استلام الطلبات (كلها اختيارية؛ يظهر منها فقط ما تم ضبطه) ===== */
-  const C = window.WAI_CONFIG || {};                                              // بديل عن data-*: إعدادات مركزية في الصفحة
+  const C = Object.assign({}, CF); { const W = window.WAI_CONFIG || {}; for (const k in W) if (W[k]) C[k] = W[k]; }   // ملف contact.txt هو المصدر؛ WAI_CONFIG أو data-* للاستثناء فقط
   let WS = {};
   try { const x = JSON.parse(localStorage.getItem("wimo-settings") || "{}"); WS = (x && typeof x === "object") ? x : {}; } catch (_) {}
   const WA = (s.dataset.whatsapp || C.whatsapp || WS.wa || "").replace(/\D/g, "");
@@ -268,7 +299,7 @@
     let instr = "";
     if (BASE) {
       const [i, p] = await Promise.allSettled([grab(new URL("instructions.md", BASE), false), grab(new URL("projects.json", BASE), true)]);
-      if (i.status === "fulfilled" && squash(i.value)) instr = i.value.trim();
+      if (i.status === "fulfilled" && squash(i.value)) instr = waiFill(i.value.trim(), { whatsapp: WA, phoneDisplay: C.phoneDisplay, email: MAIL, facebook: FB });
       if (p.status === "fulfilled") PROJECTS = (Array.isArray(p.value) ? p.value : (p.value && p.value.projects) || []).map((x, n) => ({
         id: squash(x.id) || "p" + (n + 1), title: squash(x.title), description: squash(x.description).slice(0, 500),
         url: httpUrl(x.url), tags: (Array.isArray(x.tags) ? x.tags : []).map(squash).slice(0, 8) })).filter(x => x.title).slice(0, 60);
@@ -637,4 +668,5 @@
   };
   if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   form.onsubmit = e => { e.preventDefault(); if (busy) return; let t = input.value.trim(); const im = pend.splice(0); if (!t && !im.length) return; if (!t) t = im.length > 1 ? "حلل الصور دي وقولي إيه اللي فيها" : "حلل الصورة دي وقولي إيه اللي فيها"; input.value = ""; drawPrev(); send(t, im); };
+}
 })();

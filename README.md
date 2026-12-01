@@ -9,17 +9,19 @@ AI chat assistant for any website: answers customers, takes orders, and lets cus
 
 ## Orders and tracking (free)
 1. Create a Google Sheet > Extensions > Apps Script, paste `order-sheet.gs`, set `TO`, then Deploy as a Web app (Execute as: Me, Access: Anyone).
-2. Put the Web app URL in `index.html` (`WAI_CONFIG.orderEndpoint`) or `data-order-endpoint`.
+2. Put the Web app URL in `wai/contact.txt` (`orders_url=`).
 3. Every confirmed order is saved in the "Orders" sheet with status New and emailed to you. The order number is created by the Sheet script itself (checked against all existing orders, so it never repeats) and the same order sent twice is saved once. Search works by order number or customer phone, in the Orders tab and any old-orders tab whose first header is "Order ID".
 4. Change the Status column (New, Preparing, Shipped, Delivered, Cancelled). Customers see it in the tracker section or by asking the chat.
 
+## Contact settings (set once)
+All contact info lives in ONE text file: `wai/contact.txt` (phone, WhatsApp, Facebook, Gmail, Apps Script orders link). Edit it on GitHub and commit; the widget, chat page, inner pages and the bot's own instructions all read it automatically. Nothing is hard-coded elsewhere.
+
 ## Customize replies
-Edit `wai/instructions.md` (your products, prices, policies, tone). Contact channels (WhatsApp, Messenger, Gmail) go in `WAI_CONFIG` in `index.html`.
+Edit `wai/instructions.md` (your products, prices, policies, tone). Contact details there use the placeholders `{{PHONE}}`, `{{WHATSAPP}}`, `{{EMAIL}}`, `{{FACEBOOK}}`, filled from `wai/contact.txt`.
 
 ## Install on any site
 ```html
-<script src="https://USERNAME.github.io/REPO/widget/gemini-widget.js"
-  data-title="wimo ai" data-whatsapp="201000000000" data-order-endpoint="YOUR_APPS_SCRIPT_URL"></script>
+<script src="https://USERNAME.github.io/REPO/widget/gemini-widget.js" data-title="wimo ai"></script>
 ```
 
 ## Chat experience

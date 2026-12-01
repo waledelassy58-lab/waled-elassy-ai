@@ -389,14 +389,10 @@
     </div>
   </footer>
 
+  <script src="assets/js/wai-config.js"></script>
   <script>
-  window.WAI_CONFIG = {
-    whatsapp: "201274672579",
-    phoneDisplay: "01274672579",
-    facebook: "waled.mahran.2025",
-    email: "waledelassy58@gmail.com",
-    orderEndpoint: "https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec"
-  };
+  waiLoad("", function (CF) {
+  window.WAI_CONFIG = CF;
 
   (function () {
     "use strict";
@@ -728,6 +724,7 @@
     if (location.hash === "#login") { setLang(saved || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar")); openAuth("in"); }
     else { setLang(saved || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar")); }
   })();
+  });
 
     // Scroll reveal
     (function(){

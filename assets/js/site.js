@@ -1,11 +1,7 @@
 /* Shared logic for inner pages: language, footer, contacts, tracking */
-(function () {
+waiLoad("", function (CF) {
   "use strict";
-  var C = {
-    whatsapp: "201274672579", phoneDisplay: "01274672579", facebook: "waled.mahran.2025",
-    email: "waledelassy58@gmail.com",
-    orderEndpoint: "https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec"
-  };
+  var C = CF;
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return document.querySelectorAll(s); };
   var LANG = "ar";
@@ -82,7 +78,7 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  (function (f) { if (document.readyState !== "loading") f(); else document.addEventListener("DOMContentLoaded", f); })(function () {
     var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
     $("#lang-btn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
     var mt = $("#menu-toggle");
@@ -101,4 +97,4 @@
     var saved = ""; try { saved = localStorage.getItem("wimo-lang") || ""; } catch (_) {}
     setLang(saved || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar"));
   });
-})();
+});
