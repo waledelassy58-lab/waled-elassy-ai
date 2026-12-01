@@ -485,6 +485,8 @@
       try { localStorage.setItem("wimo-lang", l); } catch (_) {}
     }
 
+    /* اسم النموذج الظاهر في الشات — اكتب الاسم اللي تعجبك (فاضي = يظهر اسم النموذج الحقيقي) */
+    var MODEL_LABEL = "";
     function loadWidget() {
       document.querySelectorAll(".gw").forEach(function (el) { el.remove(); });
       var old = document.querySelector("script[data-wimo-widget]");
@@ -492,6 +494,7 @@
       var s = document.createElement("script");
       s.src = "widget/gemini-widget" + (LANG === "ar" ? "-ar" : "") + ".js";
       s.dataset.title = "wimo ai";
+      if (MODEL_LABEL) s.dataset.modelLabel = MODEL_LABEL;
       s.dataset.wimoWidget = "1";
       document.body.appendChild(s);
     }

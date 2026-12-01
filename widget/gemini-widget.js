@@ -11,6 +11,8 @@
   const MAIL = (s.dataset.email || C.email || WS.mail || "").trim();
   const HOOK = (s.dataset.orderEndpoint || C.orderEndpoint || WS.ep || "").trim();
   const MODEL = s.dataset.model || WS.model || "gemini-3.5-flash-lite";
+  // الاسم الظاهر للعميل تحت العنوان (اختياري) — مش بيأثر على النموذج الفعلي
+  const MODEL_LABEL = (s.dataset.modelLabel || WS.modelLabel || "").trim() || MODEL;
   const PREFIX = (s.dataset.orderPrefix || "WIMO").toUpperCase();
   const ORDER_ON = !!(WA || FB || MAIL || HOOK) && s.dataset.orders !== "off";
   const ORDER_MSG = (s.dataset.orderMsg ||
@@ -178,7 +180,7 @@ Order-taking rules:
     </div>`;
   document.body.appendChild(root);
 
-  root.querySelector(".gw-model").textContent = MODEL;
+  root.querySelector(".gw-model").textContent = MODEL_LABEL;
   if (s.dataset.full === "off") root.querySelector(".gw-full").style.display = "none";   // data-full="off" يخفي زر الشات الكامل/الدخول
   const btn = root.querySelector(".gw-btn"), box = root.querySelector(".gw-box"), msgs = root.querySelector(".gw-msgs"),
         form = root.querySelector("form"), input = root.querySelector("input"), eyes = [...root.querySelectorAll(".gw-eyes")];

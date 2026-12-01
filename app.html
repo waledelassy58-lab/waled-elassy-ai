@@ -309,6 +309,7 @@
         <label data-en="Email (Gmail)" data-ar="الإيميل (Gmail)">الإيميل (Gmail)</label><input class="l" id="s-mail" type="email" placeholder="you@gmail.com">
         <label data-en="Google Apps Script URL (orders & tracking)" data-ar="رابط Google Apps Script (حفظ الطلبات وتتبعها)">رابط Google Apps Script (حفظ الطلبات وتتبعها)</label><input class="l" id="s-ep" placeholder="https://script.google.com/macros/s/.../exec">
         <label data-en="Gemini model (optional)" data-ar="موديل Gemini (اختياري)">موديل Gemini (اختياري)</label><input class="l" id="s-model" placeholder="gemini-3.5-flash-lite">
+        <label data-en="Model display name (optional)" data-ar="اسم النموذج الظاهر (اختياري)">اسم النموذج الظاهر (اختياري)</label><input class="l" id="s-mlabel" placeholder="wimo ai">
         <button class="btn-save" type="button" id="sv1" data-en="Save" data-ar="حفظ">حفظ</button><span class="save-ok" id="ok1"></span>
       </div>
       <div class="dialog-pane" id="p5">
@@ -372,7 +373,7 @@
     var U=users[ph];if(!U)return;
     function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}}
     function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
-    var DEF={wa:"201274672579",fb:"waled.mahran.2025",mail:"waledelassy58@gmail.com",ep:"https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",model:"",cu:""};
+    var DEF={wa:"201274672579",fb:"waled.mahran.2025",mail:"waledelassy58@gmail.com",ep:"https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",model:"",mlabel:"",cu:""};
     var S=Object.assign({},DEF,ld("wimo-set:"+ph,{})),chats=ld("wimo-chats:"+ph,[]),cur=null,busy=false,BASE="أنت wimo ai، مساعد ودود يجيب بإيجاز وبنفس لغة المستخدم.";
     fetch("wai/instructions.md").then(function(r){return r.ok?r.text():""}).then(function(t){if(t)BASE=t}).catch(function(){});
     var ORDER_RULES="\n\nقواعد الطلبات:\n- اجمع بيانات العميل بسؤال واحد في كل رد: الاسم، الهاتف، العنوان، المنتجات والكميات، الملاحظات.\n- لا تخترع أسعارًا أو منتجات.\n- عند اكتمال البيانات لخّص الطلب واسأل: «هل تؤكد الطلب؟».\n- فقط بعد التأكيد الصريح اكتب شكرًا قصيرًا ثم اختم بسطر واحد حرفيًا:\n<<ORDER>>{\"name\":\"\",\"phone\":\"\",\"address\":\"\",\"items\":\"\",\"total\":\"\",\"notes\":\"\"}<</ORDER>>\n- لا تذكر رقم طلب من عندك.";
@@ -441,14 +442,14 @@
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
     if(!SR)$("#vc").style.display="none";else $("#vc").onclick=function(){var b=this;if(rec){rec.stop();return}rec=new SR();rec.lang="ar-EG";rec.interimResults=false;rec.onresult=function(e){var t="";for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;inp.value=(inp.value+" "+t).trim();inp.oninput()};rec.onend=function(){rec=null;b.classList.remove("on")};rec.onerror=function(){};b.classList.add("on");try{rec.start()}catch(_){rec=null;b.classList.remove("on")}};
     /* settings */
-    function fill(){$("#s-wa").value=S.wa;$("#s-fb").value=S.fb;$("#s-mail").value=S.mail;$("#s-ep").value=S.ep;$("#s-model").value=S.model;$("#s-cu").value=S.cu;$("#a-name").value=U.name;$("#a-ph").value="+"+ph;$("#mdl").textContent=S.model||"gemini-3.5-flash-lite";$("#me").textContent=U.name||("+"+ph);$("#av").textContent=(U.name||"?").trim().charAt(0);var w=(S.wa||"").replace(/\D/g,"");$("#pro").style.display=w?"":"none";$("#pw").href="https://wa.me/"+w}
+    function fill(){$("#s-wa").value=S.wa;$("#s-fb").value=S.fb;$("#s-mail").value=S.mail;$("#s-ep").value=S.ep;$("#s-model").value=S.model;$("#s-mlabel").value=S.mlabel||"";$("#s-cu").value=S.cu;$("#a-name").value=U.name;$("#a-ph").value="+"+ph;$("#mdl").textContent=S.mlabel||S.model||"gemini-3.5-flash-lite";$("#me").textContent=U.name||("+"+ph);$("#av").textContent=(U.name||"?").trim().charAt(0);var w=(S.wa||"").replace(/\D/g,"");$("#pro").style.display=w?"":"none";$("#pw").href="https://wa.me/"+w}
     function open(p){fill();$("#ov").classList.add("open");tab(p||"p1")}
     function tab(p){document.querySelectorAll(".dialog-pane").forEach(function(e){e.classList.toggle("on",e.id===p)});document.querySelectorAll(".dialog-tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)})}
     function ok(id){var e=$(id);e.textContent=T("تم الحفظ ✔","Saved ✔");setTimeout(function(){e.textContent=""},1800)}
     $("#gs").onclick=function(){open("p1")};$("#gh").onclick=function(){open("p3")};$("#dx").onclick=function(){$("#ov").classList.remove("open")};
     $("#ov").onclick=function(e){if(e.target===this)this.classList.remove("open")};document.onkeydown=function(e){if(e.key==="Escape")$("#ov").classList.remove("open")};
     document.querySelectorAll(".dialog-tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.p)}});
-    $("#sv1").onclick=function(){S.wa=$("#s-wa").value.replace(/\D/g,"");S.fb=$("#s-fb").value.trim().replace(/^https?:\/\/(www\.|m\.)?(m\.me|facebook\.com)\//i,"").replace(/\/+$/,"");S.mail=$("#s-mail").value.trim();S.ep=$("#s-ep").value.trim();S.model=$("#s-model").value.trim();sv("wimo-set:"+ph,S);fill();ok("#ok1")};
+    $("#sv1").onclick=function(){S.wa=$("#s-wa").value.replace(/\D/g,"");S.fb=$("#s-fb").value.trim().replace(/^https?:\/\/(www\.|m\.)?(m\.me|facebook\.com)\//i,"").replace(/\/+$/,"");S.mail=$("#s-mail").value.trim();S.ep=$("#s-ep").value.trim();S.model=$("#s-model").value.trim();S.mlabel=$("#s-mlabel").value.trim();sv("wimo-set:"+ph,S);fill();ok("#ok1")};
     $("#sv2").onclick=function(){S.cu=$("#s-cu").value.slice(0,6000);sv("wimo-set:"+ph,S);ok("#ok2")};
     $("#sv4").onclick=function(){var n=$("#a-name").value.trim();if(!n)return;U.name=n;users[ph]=U;sv("wimo-users",users);ok("#ok4");show()};
     $("#clr").onclick=function(){if(confirm(T("مسح كل المحادثات؟","Clear all chats?"))){chats=[];cur=null;save();renderList();show();$("#ov").classList.remove("open")}};
