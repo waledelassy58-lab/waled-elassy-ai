@@ -531,6 +531,7 @@
       $("#auth").classList.remove("open"); $("#auth").setAttribute("aria-hidden", "true");
     }
     function enterFlow() { if (sessionPhone()) location.href = "app.html"; else openAuth("up"); }
+    window.addEventListener("wimo-enter", function (e) { e.preventDefault(); enterFlow(); });
 
     function newCode() { var b = new Uint32Array(1); crypto.getRandomValues(b); return String(100000 + (b[0] % 900000)); }
     function showCode() { PEND.code = newCode(); PEND.exp = Date.now() + 600000; PEND.tries = 0; $("#otp-code").textContent = PEND.code; $("#otp-input").value = ""; $("#otp-error").textContent = ""; }
