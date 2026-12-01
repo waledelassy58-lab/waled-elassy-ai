@@ -25,3 +25,6 @@ Edit `wai/instructions.md` (your products, prices, policies, tone). Contact chan
 ## Chat experience
 The chat opens as a dark dashboard (sidebar with New Chat, services and past chats, a welcome screen, quick-action cards, Tools menu and voice input). Use `widget/gemini-widget-ar.js` for Arabic/RTL or `widget/gemini-widget.js` for English.
 The customer-service style (greeting, complaints, upselling, escalation) lives in `wai/instructions.md`.
+
+## Accounts and chat page
+Visitors sign up with a phone number + password (stored on their own device) and go straight to `app.html`, a full-screen desktop chat (history sidebar, Settings for linking WhatsApp/Facebook/Gmail/Apps Script, custom instructions, and a how-it-works tab). The floating orb button opens sign-up or the chat page. For real SMS verification, replace the local sign-up in `index.html` with Firebase Phone Auth.
