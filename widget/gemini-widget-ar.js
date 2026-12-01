@@ -387,26 +387,40 @@
     return { error: "unknown tool" };
   };
 
-  async function callModel(model, contents, withTools) {
-    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+  let FAST = true, STREAM = true;   // FAST: تفكير أقل = أول رد أسرع | STREAM: الرد يظهر وهو بيتكتب
+  async function callModel(model, contents, withTools, onText) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000);
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:${STREAM ? "streamGenerateContent?alt=sse" : "generateContent"}`, {
         method: "POST", signal: ctrl.signal, headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT + IMG_RULE }] }, contents, ...(withTools ? { tools: [{ functionDeclarations: TOOL_DECLS }] } : {}) }),
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: PROMPT + IMG_RULE }] }, contents, ...(withTools ? { tools: [{ functionDeclarations: TOOL_DECLS }] } : {}), ...(FAST ? { generationConfig: { thinkingConfig: { thinkingLevel: "minimal" } } } : {}) }),
       });
-      return { status: r.status, data: await r.json() };
+      if (!STREAM || !r.ok || !r.body) return { status: r.status, data: await r.json().catch(() => ({})) };
+      const rdr = r.body.getReader(), dec = new TextDecoder(); let buf = "", parts = [], text = "";
+      for (;;) {
+        const { value, done } = await rdr.read(); if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let k; while ((k = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, k).replace(/\r$/, ""); buf = buf.slice(k + 1);
+          if (!line.startsWith("data:")) continue;
+          let j; try { j = JSON.parse(line.slice(5)); } catch (_) { continue; }
+          if (j && j.error) return { status: j.error.code || 500, data: j };
+          for (const p of (j?.candidates?.[0]?.content?.parts || [])) { parts.push(p); if (p.text && !p.thought) { text += p.text; onText && onText(text); } }
+        }
+      }
+      return { status: 200, data: { candidates: [{ content: { role: "model", parts } }] } };
     } finally { clearTimeout(timer); }
   }
 
-  async function ask(onStatus) {
+  async function ask(onStatus, onText) {
     await ready;
     const models = [MODEL, ...FALLBACKS]; let lastErr = "", withTools = TOOL_DECLS.length > 0;
     for (let i = 0; i < models.length; i++) {
-      let stop = false;
+      let stop = false, again = false;
       try {
         const contents = history.slice(-20);                       // نسخة محلية: خطوات الأدوات لا تدخل السجل الدائم
         for (let step = 0; step < 6; step++) {
-          const { status, data } = await callModel(models[i], contents, withTools);
+          const { status, data } = await callModel(models[i], contents, withTools, onText);
           const content = data?.candidates?.[0]?.content, parts = content?.parts || [], calls = parts.filter(p => p.functionCall);
           if (calls.length) {
             contents.push(content); const out = [];
@@ -419,13 +433,14 @@
           const reply = parts.map(p => p.text || "").join("");
           if (reply) return reply;
           lastErr = data?.error?.message || JSON.stringify(data);
-          if (status === 400 && withTools) { withTools = false; i--; }          // الموديل لا يقبل الأدوات: أعد المحاولة بدونها
+          if (status === 400 && FAST) { FAST = false; again = true; i--; }
+          else if (status === 400 && withTools) { withTools = false; again = true; i--; }          // الموديل لا يقبل الأدوات: أعد المحاولة بدونها
           else if (!([429, 500, 503].includes(status) || /demand|overloaded|unavailable/i.test(lastErr))) stop = true;
           break;
         }
-      } catch (err) { lastErr = err.name === "AbortError" ? "انتهت المهلة" : err.message; }
+      } catch (err) { if (STREAM && err.name === "TypeError") { STREAM = false; again = true; i--; } lastErr = err.name === "AbortError" ? "انتهت المهلة" : err.message; }
       if (stop) break;
-      await sleep(700);
+      if (!again) await sleep(700);
     }
     throw new Error(lastErr);
   }
@@ -452,15 +467,29 @@
   let lastOrder = "";
   const newKey = () => { let k = ""; try { k = crypto.randomUUID().replace(/-/g, ""); } catch (_) { k = Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); } return k.replace(/[^A-Za-z0-9_-]/g, "").padEnd(16, "0").slice(0, 64); };
   // الرقم يُنشأ في الشيت ولا يتكرر. إعادة الإرسال بنفس المفتاح لا تحفظ الطلب مرتين.
+  let regErr = "";   // آخر سبب فشل: يظهر في الكارت للتشخيص
   async function register(o, key, msg) {
-    for (let n = 0; n < 4; n++) {
+    for (let n = 0; n < 3; n++) {
       try {
-        const r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...o, key, prefix: PREFIX, message: msg }), signal: AbortSignal.timeout(20000) });
-        const d = await r.json(); if (d && d.ok && d.id) return d.id;
-      } catch (_) {}
+        const r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...o, key, prefix: PREFIX, message: msg, defer: true }), signal: AbortSignal.timeout(15000) });
+        let d = null; try { d = JSON.parse(await r.text()); } catch (_) {}
+        if (d && d.ok && d.id) return d.id;
+        regErr = d ? "server: " + String(d.error || "unknown").slice(0, 160) : "HTTP " + r.status + " — الرد ليس JSON (غالباً النشر ليس «Anyone» أو السكربت يحتاج تفويضاً)";
+      } catch (e) { regErr = e && e.name === "TimeoutError" ? "timeout" : "الطلب محجوب أو لا يوجد اتصال (CORS / النشر ليس «Anyone»)"; }
       await new Promise(res => setTimeout(res, 1500 * (n + 1)));
     }
     return "";
+  }
+
+  // الإيميل والواتساب يتبعتوا في الخلفية فور ظهور رقم الطلب (العميل مش بيستنى)
+  function notifyBg(key, id) {
+    const body = JSON.stringify({ action: "notify", key, id });
+    (async () => {
+      for (let n = 0; n < 3; n++) {
+        try { const r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }); const d = await r.json(); if (d && d.ok) return; } catch (_) {}
+        await new Promise(res => setTimeout(res, 1500 * (n + 1)));
+      }
+    })();
   }
   function orderCard(o) {
     const sig = JSON.stringify(o); if (sig === lastOrder) return; lastOrder = sig;
@@ -486,12 +515,13 @@
         title.textContent = "⏳ جارٍ تسجيل طلبك..."; idBox.textContent = ""; links.textContent = ""; note.textContent = "";
         const id = await register(o, key, fill(ORDER_MSG, { ...o, id: "{id}" }));
         if (id) {
+          notifyBg(key, id);
           title.textContent = "✅ تم تسجيل طلبك — رقم الطلب:"; idBox.textContent = id; show(id);
           note.textContent = "أُرسل الطلب للمتجر ✔ ويمكنك تتبّعه بسؤالي عن رقم الطلب." + (links.children.length ? " — ويمكنك أيضاً إرساله بنفسك عبر الأزرار." : "");
         } else {
           title.textContent = "⚠️ لم يصل طلبك للمتجر بعد"; show("");
           const again = el("button", "gw-ch", "إعادة المحاولة"); again.type = "button"; again.onclick = run; links.appendChild(again);
-          note.textContent = "تأكد من الإنترنت ثم اضغط «إعادة المحاولة». لن يُسجَّل الطلب مرتين.";
+          note.textContent = "تأكد من الإنترنت ثم اضغط «إعادة المحاولة». لن يُسجَّل الطلب مرتين." + (regErr ? "\nالسبب: " + regErr : "");
         }
         msgs.scrollTop = msgs.scrollHeight;
       };
@@ -560,7 +590,7 @@
     const uturn = { role: "user", parts: [...imgs.map(x => ({ inlineData: { mimeType: "image/jpeg", data: x.full.split(",")[1] } })), { text }] }; history.push(uturn);
     const wait = add('<span class="gw-dots"><span></span><span></span><span></span></span>', "gw-b", true);
     try {
-      const reply = await ask(label => { wait.innerHTML = '<span class="gw-dots"><span></span><span></span><span></span></span> ' + label; });
+      const reply = await ask(label => { wait.innerHTML = '<span class="gw-dots"><span></span><span></span><span></span></span> ' + label; }, part => { const seen = part.split("<<")[0]; if (seen.trim()) { wait.innerHTML = fmt(seen); msgs.scrollTop = msgs.scrollHeight; } });
       const { text: shown, order, bad } = ORDER_ON ? takeOrder(reply) : { text: reply, order: null, bad: false };
       wait.innerHTML = fmt((shown || "تم ✅") + (bad ? "\n\nتعذّر تجهيز الطلب، اكتب «أؤكد الطلب» لإعادة المحاولة." : ""));
       history.push({ role: "model", parts: [{ text: reply }] });
