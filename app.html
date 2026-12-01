@@ -11,8 +11,8 @@
 :root{--bg:#0f1115;--side:#12141a;--card:#1b1e25;--panel:#161920;--ink:#f1f1f5;--mute:#8b8f9a;--line:rgba(255,255,255,.08);--a:#6fd4ff;--b:#7b6cff}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{font-family:"Cairo",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#dfee9f 0%,#b4c2b8 45%,#8f9bd8 100%);color:var(--ink);padding:30px 44px;overflow:hidden;-webkit-font-smoothing:antialiased}
-.app{height:100%;display:flex;gap:10px;padding:10px;background:var(--bg);border:6px solid #0b0c0f;border-radius:34px;box-shadow:0 30px 60px rgba(30,40,80,.35),0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+body{font-family:"Cairo",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#dfee9f 0%,#b4c2b8 45%,#8f9bd8 100%);color:var(--ink);padding:0;overflow:hidden;-webkit-font-smoothing:antialiased}
+.app{height:100%;width:100%;display:flex;gap:10px;padding:10px;background:var(--bg);overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -258,7 +258,7 @@ async function ask(imgs){var models=[S.model||"gemini-3.5-flash-lite","gemini-3.
  throw new Error("fail")}
 async function go(text){text=(text||"").trim();var imgs=pend.slice();if((!text&&!imgs.length)||busy)return;if(!text)text=imgs.length>1?"حلل الصور دي وقولي إيه اللي فيها":"حلل الصورة دي وقولي إيه اللي فيها";pend=[];drawPrev();busy=true;snd.disabled=true;
  if(!cur){cur={id:Date.now(),title:text.slice(0,32),msgs:[]};chats.push(cur)}
- cur.msgs.push({r:"user",t:text,im:imgs.map(function(g){return g.thumb})});save();inp.value="";inp.style.height="auto";
+ cur.msgs.push({r:"user",t:text,im:imgs.map(function(g){return g.thumb})});mainEl.classList.remove("empty");save();inp.value="";inp.style.height="auto";
  if(cur.msgs.length===1)col.innerHTML="";bubble("user",text,imgs.map(function(g){return g.thumb}));renderList();
  var ty=bubble("model","");ty.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';scr.scrollTop=scr.scrollHeight;
  try{var r=await ask(imgs),m=r.match(/<<ORDER>>([\s\S]*?)<<\/ORDER>>/),o=null,clean=r.replace(/<<ORDER>>[\s\S]*?<<\/ORDER>>/g,"").trim();
