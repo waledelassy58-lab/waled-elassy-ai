@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#07090f">
   <title>wimo ai | الشات</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236fd4ff'/%3E%3Cstop offset='1' stop-color='%238b7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='13' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='%230b1018'/%3E%3Crect x='11' y='13' width='2.4' height='6' rx='1.2' fill='white'/%3E%3Crect x='18.6' y='13' width='2.4' height='6' rx='1.2' fill='white'/%3E%3C/svg%3E">
+  <link rel="icon" href="assets/brand-icon.svg">
   <script>try{var p=localStorage.getItem("wimo-session"),u=JSON.parse(localStorage.getItem("wimo-users")||"{}");if(!p||!u[p])location.replace("index.html#login")}catch(_){location.replace("index.html#login")}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,8 +61,8 @@
     .col{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding-bottom:24px;min-height:100%}
     main.empty .col{justify-content:center}
     .hero-welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 8px}
-    .hero-orb{width:88px;height:88px;border-radius:50%;margin-bottom:24px;background:conic-gradient(#ff9a3d,#ff4f5e 14%,rgba(194,59,214,.45) 26%,#4d6bff 40%,rgba(47,214,255,.6) 54%,#3fe0a0 68%,rgba(255,210,61,.4) 82%,#ff9a3d);padding:6px;animation:spin 8s linear infinite;filter:drop-shadow(0 0 24px rgba(111,212,255,.2))}
-    .hero-orb .in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 55%,#161922,#080a10 65%,#000);display:grid;place-items:center;animation:spin 8s linear infinite reverse}
+    .hero-orb:not(.ai-orb){width:88px;height:88px;border-radius:50%;margin-bottom:24px;background:conic-gradient(#ff9a3d,#ff4f5e 14%,rgba(194,59,214,.45) 26%,#4d6bff 40%,rgba(47,214,255,.6) 54%,#3fe0a0 68%,rgba(255,210,61,.4) 82%,#ff9a3d);padding:6px;animation:spin 8s linear infinite;filter:drop-shadow(0 0 24px rgba(111,212,255,.2))}
+    .hero-orb:not(.ai-orb) .in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 55%,#161922,#080a10 65%,#000);display:grid;place-items:center;animation:spin 8s linear infinite reverse}
     .hero-orb .eyes{display:flex;gap:12px}.hero-orb .eyes span{width:5px;height:16px;border-radius:4px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7)}
     @keyframes spin{to{transform:rotate(360deg)}}
     .hero-welcome p{margin:0;color:var(--muted);font-size:15px}
@@ -153,10 +153,16 @@
     .btn-save{margin-top:20px;padding:11px 22px;border:0;border-radius:999px;background:#fff;color:#091018;font-weight:800;font-size:14px}
     .btn-danger{margin-top:12px;padding:11px 22px;border:1px solid rgba(255,123,123,.25);border-radius:999px;background:rgba(255,123,123,.08);color:#ff9a9a;font-weight:700;font-size:14px}
     .save-ok{font-size:13px;color:var(--accent);margin-inline-start:10px}
+    .code-block{position:relative;padding:16px;border-radius:14px;background:#0d1520;border:1px solid var(--line-strong);overflow:auto;margin-top:8px}
+    .code-block pre{margin:0;font:500 12.5px/1.8 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;color:#cfe0f4;white-space:pre-wrap;word-break:break-word}
+    .code-block .k{color:#8bd3ff}.code-block .v{color:#a5f3c8}
+    .copy-btn{position:absolute;top:10px;inset-inline-end:10px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:#d7dde6;font-size:12px;font-weight:700;cursor:pointer}
+    .copy-btn:hover{background:rgba(255,255,255,.08);color:#fff}
     .how ol{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:12px;color:#d7dee8;font-size:14px;line-height:1.8}
     .how li b{color:#fff}
 
-    body.dz .composer-box{border-color:var(--primary);box-shadow:0 0 0 4px rgba(111,212,255,.12)}
+    body.dz .composer-box{border-color:var(--primary);box-shadow:0 0 0 4px rgba(111,212,255,.12)}20%{transform:translate(-4px,-2px) rotate(-8deg)}40%{transform:translate(4px,2px) rotate(8deg)}60%{transform:translate(-3px,2px) rotate(-6deg)}80%{transform:translate(4px,-2px) rotate(6deg)}}
+
     @media (max-width: 980px){
       .app{grid-template-columns:1fr;padding:0;gap:0}
       aside{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:150;border-radius:0;border:0;border-inline-end:1px solid var(--line);transform:translateX(105%);transition:transform .25s ease}
@@ -176,13 +182,28 @@
       .dialog-pane{padding:24px 20px}
     }
     @media (prefers-reduced-motion:reduce){.hero-orb,.hero-orb .in{animation:none}}
+  
+    .ai-orb{width:112px;height:112px;display:grid;place-items:center}
+    .ai-orb-wrap{position:relative;display:block;width:112px;height:112px;border-radius:50%;font-size:112px}
+    .ai-orb-wrap .r{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - .085em),#000 calc(100% - .07em));mask:radial-gradient(farthest-side,transparent calc(100% - .085em),#000 calc(100% - .07em))}
+    .ai-orb-wrap .r1{background:conic-gradient(from 0deg,#fff,#6b7280,#fff,#3f3f46,#fff);opacity:.95}
+    .ai-orb-wrap .r2{inset:-.015em .015em .02em -.015em;opacity:.45;background:conic-gradient(from 140deg,#fff,transparent 30%,#9ca3af 50%,transparent 70%,#fff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - .14em),#000 calc(100% - .07em));mask:radial-gradient(farthest-side,transparent calc(100% - .14em),#000 calc(100% - .07em));filter:blur(.02em)}
+    .ai-orb-wrap .r3{inset:-.03em;opacity:.12;-webkit-mask:none;mask:none;filter:blur(.08em);background:radial-gradient(circle,#fff,transparent 70%)}
+    .ai-orb-wrap .core{position:absolute;inset:.08em;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 35% 30%,#2a2a32 0%,#141418 45%,#050507 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),inset 0 -8px 20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+    .ai-orb-wrap .core::before{content:"";position:absolute;inset:-20%;border-radius:50%;pointer-events:none;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.08) 45%,transparent 55%)}
+    .ai-eyes{position:relative;display:flex;gap:16px;transform:translate(calc(var(--mx,0)*10px),calc(var(--my,0)*7px)) rotate(calc(var(--mx,0)*-10deg));transition:transform .2s ease}
+    .ai-eyes span{width:6px;height:20px;border-radius:6px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.85);transition:transform .09s,height .22s,width .22s}
+    .ai-orb.blink .ai-eyes span{transform:scaleY(.08)}
+    .ai-orb.dot .ai-eyes span{height:6px;width:6px;border-radius:50%}
+    @keyframes gwspin{to{transform:rotate(360deg)}}
+    @keyframes gwpulse{0%,100%{opacity:.14;transform:scale(1)}50%{opacity:.28;transform:scale(1.04)}}
   </style>
 </head>
 <body>
   <div class="app">
     <aside id="side" class="panel">
       <div class="side-brand">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd4ff"/><stop offset="1" stop-color="#8b7cff"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#g-side)"/><circle cx="16" cy="16" r="9.5" fill="#0b1018"/><rect x="11" y="13" width="2.4" height="6" rx="1.2" fill="white"/><rect x="18.6" y="13" width="2.4" height="6" rx="1.2" fill="white"/></svg>
+        <img class="brand-mark" src="assets/brand-icon.svg" alt="" aria-hidden="true">
         <span>wimo ai</span>
       </div>
       <button class="new-chat" id="nw" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span data-en="New chat" data-ar="محادثة جديدة">محادثة جديدة</span></button>
@@ -202,7 +223,9 @@
       </div>
       <div class="side-foot">
         <span class="me" id="me"></span>
-        <a href="index.html" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></a>
+        <button type="button" id="side-out" aria-label="تسجيل الخروج" title="تسجيل الخروج" style="width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        </button>
       </div>
     </aside>
 
@@ -214,6 +237,7 @@
           <button type="button" class="active hide-m" data-en="Chat" data-ar="الشات">الشات</button>
           <button type="button" id="gs" class="hide-m" data-en="Settings" data-ar="الإعدادات">الإعدادات</button>
           <button type="button" id="gh" class="hide-m" data-en="Help" data-ar="المساعدة">المساعدة</button>
+          <button type="button" id="lang-btn" class="hide-m">English</button>
           <span class="avatar" id="av" aria-hidden="true"></span>
         </div>
       </div>
@@ -264,6 +288,7 @@
       <div class="dialog-tabs">
         <h3 data-en="Settings" data-ar="الإعدادات">الإعدادات</h3>
         <button type="button" data-p="p1" class="on" data-en="Connections" data-ar="الربط">الربط</button>
+        <button type="button" data-p="p5" data-en="Connect your site or app" data-ar="ربط بموقعك أو تطبيقك">ربط بموقعك أو تطبيقك</button>
         <button type="button" data-p="p2" data-en="Instructions" data-ar="التعليمات">التعليمات</button>
         <button type="button" data-p="p3" data-en="How it works" data-ar="طريقة العمل">طريقة العمل</button>
         <button type="button" data-p="p4" data-en="Account" data-ar="الحساب">الحساب</button>
@@ -277,6 +302,18 @@
         <label data-en="Google Apps Script URL (orders & tracking)" data-ar="رابط Google Apps Script (حفظ الطلبات وتتبعها)">رابط Google Apps Script (حفظ الطلبات وتتبعها)</label><input class="l" id="s-ep" placeholder="https://script.google.com/macros/s/.../exec">
         <label data-en="Gemini model (optional)" data-ar="موديل Gemini (اختياري)">موديل Gemini (اختياري)</label><input class="l" id="s-model" placeholder="gemini-3.5-flash-lite">
         <button class="btn-save" type="button" id="sv1" data-en="Save" data-ar="حفظ">حفظ</button><span class="save-ok" id="ok1"></span>
+      </div>
+      <div class="dialog-pane" id="p5">
+        <h4 data-en="Connect your site or app" data-ar="ربط بموقعك أو تطبيقك">ربط بموقعك أو تطبيقك</h4>
+        <p data-en="Paste this code before the closing body tag on your website or app page. It works on any page." data-ar="الصق هذا الكود قبل إغلاق وسم body في موقعك أو صفحة تطبيقك. يعمل على أي صفحة.">الصق هذا الكود قبل إغلاق وسم body في موقعك أو صفحة تطبيقك. يعمل على أي صفحة.</p>
+        <div class="code-block">
+          <button class="copy-btn" id="copy-embed" type="button" data-en="Copy" data-ar="نسخ">نسخ</button>
+          <pre id="embed-code">&lt;script src="<span class="v">https://waledelassy58-lab.github.io/waled-elassy-ai/widget/gemini-widget-ar.js</span>"
+  <span class="k">data-title</span>="wimo ai"
+  <span class="k">data-whatsapp</span>="201274672579"
+  <span class="k">data-order-endpoint</span>="https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec"&gt;&lt;/script&gt;</pre>
+        </div>
+        <p style="margin-top:16px;color:var(--muted);font-size:13px;line-height:1.8" data-en="Tip: change data-whatsapp and data-order-endpoint to your own values if needed." data-ar="ملاحظة: غيّر data-whatsapp وdata-order-endpoint لقيمك الخاصة إذا احتجت.">ملاحظة: غيّر data-whatsapp وdata-order-endpoint لقيمك الخاصة إذا احتجت.</p>
       </div>
       <div class="dialog-pane" id="p2">
         <h4 data-en="Assistant instructions" data-ar="تعليمات المساعد">تعليمات المساعد</h4>
@@ -310,6 +347,19 @@
   <script>
   (function(){
     var KEY="__GEMINI_API_KEY__",$=function(s){return document.querySelector(s)},ph=localStorage.getItem("wimo-session"),users={};
+    var LANG=(localStorage.getItem("wimo-lang")==="en")?"en":"ar";
+    function T(ar,en){return LANG==="en"?en:ar}
+    function applyLang(){
+      var ar=LANG!=="en";
+      document.documentElement.lang=ar?"ar":"en"; document.documentElement.dir=ar?"rtl":"ltr";
+      document.querySelectorAll("[data-en][data-ar]").forEach(function(el){var v=el.getAttribute(ar?"data-ar":"data-en"); if(el.children.length===0) el.textContent=v;});
+      var lb=$("#lang-btn"); if(lb) lb.textContent=ar?"English":"العربية";
+      var inp=$("#in"); if(inp){inp.placeholder=ar?"اسألني أي حاجة...":"Ask me anything..."; inp.setAttribute("aria-label",ar?"رسالتك":"Your message");}
+      var menu=$("#menu"); if(menu) menu.setAttribute("aria-label",ar?"القائمة":"Menu");
+      var so=$("#side-out"); if(so){so.setAttribute("aria-label",ar?"تسجيل الخروج":"Log out"); so.title=ar?"تسجيل الخروج":"Log out";}
+      document.title = ar ? "wimo ai | محادثة" : "wimo ai | Chat";
+      try{localStorage.setItem("wimo-lang",LANG)}catch(_){}
+    }
     try{users=JSON.parse(localStorage.getItem("wimo-users")||"{}")}catch(_){}
     var U=users[ph];if(!U)return;
     function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}}
@@ -325,15 +375,15 @@
     function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     var mainEl=$("#mn"),DT=false,col=$("#col"),scr=$("#scroll"),inp=$("#in"),snd=$("#send");
     function save(){var k="wimo-chats:"+ph;try{localStorage.setItem(k,JSON.stringify(chats))}catch(_){chats.forEach(function(c){c.msgs.forEach(function(m,j){if(m.im&&!(c===cur&&j>=c.msgs.length-2))delete m.im})});try{localStorage.setItem(k,JSON.stringify(chats))}catch(_){}}}
-    function renderList(){var l=$("#list");l.innerHTML="";chats.slice().reverse().forEach(function(c){var d=el("button","side-item"+(cur&&c.id===cur.id?" on":""));d.type="button";var ic=document.createElementNS("http://www.w3.org/2000/svg","svg");ic.setAttribute("viewBox","0 0 24 24");ic.innerHTML='<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" fill="none" stroke="currentColor" stroke-width="1.8"/>';var s=el("span");s.textContent=c.title;var x=el("button","del");x.type="button";x.textContent="×";x.title="حذف";x.onclick=function(e){e.stopPropagation();chats=chats.filter(function(k){return k!==c});if(cur===c)cur=null;save();renderList();show()};d.append(ic,s,x);d.onclick=function(){cur=c;renderList();show();$("#side").classList.remove("open")};l.appendChild(d)})}
+    function renderList(){var l=$("#list");l.innerHTML="";chats.slice().reverse().forEach(function(c){var d=el("button","side-item"+(cur&&c.id===cur.id?" on":""));d.type="button";var ic=document.createElementNS("http://www.w3.org/2000/svg","svg");ic.setAttribute("viewBox","0 0 24 24");ic.innerHTML='<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" fill="none" stroke="currentColor" stroke-width="1.8"/>';var s=el("span");s.textContent=c.title;var x=el("button","del");x.type="button";x.textContent="×";x.title=T("حذف","Delete");x.onclick=function(e){e.stopPropagation();chats=chats.filter(function(k){return k!==c});if(cur===c)cur=null;save();renderList();show()};d.append(ic,s,x);d.onclick=function(){cur=c;renderList();show();$("#side").classList.remove("open")};l.appendChild(d)})}
     function bubble(r,t,im){var m=el("div","msg "+(r==="user"?"user":"bot"));if(r!=="user"){var av=el("div","msg-avatar");av.innerHTML="<span></span>";m.appendChild(av)}var x=el("div","bubble");if(r==="user"){x.textContent=t;if(im&&im.length){var g=el("div","msg-imgs");im.forEach(function(d){var i=el("img");i.src=d;i.alt="صورة مرفقة";g.appendChild(i)});x.insertBefore(g,x.firstChild)}}else x.innerHTML=md(t);m.appendChild(x);col.appendChild(m);return x}
     function show(){col.innerHTML="";var em=!cur||!cur.msgs.length;mainEl.classList.toggle("empty",em);
-      if(em){var h=el("div","hero-welcome");h.innerHTML='<div class="hero-orb"><div class="in"><div class="eyes"><span></span><span></span></div></div></div><p>أهلاً بعودتك يا '+esc(U.name)+'</p><h1>أقدر أساعدك إزاي النهارده؟</h1>';col.appendChild(h)}
+      if(em){var h=el("div","hero-welcome");h.innerHTML='<div class="hero-orb ai-orb" aria-hidden="true"><span class="ai-orb-wrap"><i class="r r3"></i><i class="r r1"></i><i class="r r2"></i><i class="core"><b class="ai-eyes"><span></span><span></span></b></i></span></div><p>'+T('أهلاً بعودتك يا ','Welcome back, ')+esc(U.name)+'</p><h1>'+T('أقدر أساعدك إزاي النهارده؟','How can I help you today?')+'</h1>';col.appendChild(h)}
       else cur.msgs.forEach(function(m){var x=bubble(m.r,m.t.replace(/<<ORDER>>[\s\S]*?<<\/ORDER>>/g,"").trim(),m.im);if(m.o)card(x,m.o)});scr.scrollTop=scr.scrollHeight}
-    function card(host,o){var c=el("div","order-card");c.innerHTML='<span class="label">رقم طلبك:</span><b class="oid"></b>';c.querySelector(".oid").textContent=o.id||"لم يُسجَّل بعد — أعد تأكيد الطلب";var msg="طلب جديد رقم "+o.id+"\nالاسم: "+o.name+"\nالهاتف: "+o.phone+"\nالعنوان: "+o.address+"\nالطلب: "+o.items+"\nالإجمالي: "+o.total+"\nملاحظات: "+o.notes,w=(S.wa||"").replace(/\D/g,"");
+    function card(host,o){var c=el("div","order-card");c.innerHTML='<span class="label">'+T("رقم طلبك:","Your order number:")+'</span><b class="oid"></b>';c.querySelector(".oid").textContent=o.id||T("لم يُسجَّل بعد — أعد تأكيد الطلب","Not registered yet — please confirm again");var msg=(LANG==="en"?"New order ":"طلب جديد رقم ")+o.id+"\n"+T("الاسم: ","Name: ")+o.name+"\n"+T("الهاتف: ","Phone: ")+o.phone+"\n"+T("العنوان: ","Address: ")+o.address+"\n"+T("الطلب: ","Order: ")+o.items+"\n"+T("الإجمالي: ","Total: ")+o.total+"\n"+T("ملاحظات: ","Notes: ")+o.notes,w=(S.wa||"").replace(/\D/g,"");
       var acts=el("div","actions");
       function a(cl,tx,h){var k=el("a",cl);k.textContent=tx;k.href=h;k.target="_blank";k.rel="noopener noreferrer";acts.appendChild(k)}
-      if(w)a("wa","واتساب","https://wa.me/"+w+"?text="+encodeURIComponent(msg));if(S.fb)a("fb","ماسنجر","https://m.me/"+encodeURIComponent(S.fb));if(S.mail)a("em","إيميل","mailto:"+S.mail+"?subject="+encodeURIComponent("طلب "+o.id)+"&body="+encodeURIComponent(msg));
+      if(w)a("wa","WhatsApp","https://wa.me/"+w+"?text="+encodeURIComponent(msg));if(S.fb)a("fb","Messenger","https://m.me/"+encodeURIComponent(S.fb));if(S.mail)a("em","Email","mailto:"+S.mail+"?subject="+encodeURIComponent(T("طلب ","Order ")+o.id)+"&body="+encodeURIComponent(msg));
       c.appendChild(acts);host.appendChild(c)}
     function newOrderId(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")},r="";for(var i=0;i<4;i++)r+="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)];return "WIMO-"+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+"-"+r}
     function nkey(){var k="";try{k=crypto.randomUUID().replace(/-/g,"")}catch(_){k=Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}return k.replace(/[^A-Za-z0-9_-]/g,"").padEnd(16,"0").slice(0,64)}
@@ -348,7 +398,7 @@
         if(fc){ct.push(c);var res=await track((fc.functionCall.args||{}).query||"");ct.push({role:"user",parts:[{functionResponse:{name:"track_order",response:res}}]});continue}
         var tx=parts.map(function(p){return p.text||""}).join("").trim();if(tx)return tx;break}}catch(_){}}
       throw new Error("fail")}
-    async function go(text){text=(text||"").trim();var imgs=pend.slice();if((!text&&!imgs.length)||busy)return;if(!text)text=imgs.length>1?"حلل الصور دي وقولي إيه اللي فيها":"حلل الصورة دي وقولي إيه اللي فيها";pend=[];drawPrev();busy=true;snd.disabled=true;
+    async function go(text){text=(text||"").trim();var imgs=pend.slice();if((!text&&!imgs.length)||busy)return;if(!text)text=imgs.length>1?T("حلل الصور دي وقولي إيه اللي فيها","Analyze these images and tell me what they contain"):T("حلل الصورة دي وقولي إيه اللي فيها","Analyze this image and tell me what it contains");pend=[];drawPrev();busy=true;snd.disabled=true;
       if(!cur){cur={id:Date.now(),title:text.slice(0,32),msgs:[]};chats.push(cur)}
       cur.msgs.push({r:"user",t:text,im:imgs.map(function(g){return g.thumb})});mainEl.classList.remove("empty");save();inp.value="";inp.style.height="auto";
       if(cur.msgs.length===1)col.innerHTML="";bubble("user",text,imgs.map(function(g){return g.thumb}));renderList();
@@ -383,20 +433,42 @@
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
     if(!SR)$("#vc").style.display="none";else $("#vc").onclick=function(){var b=this;if(rec){rec.stop();return}rec=new SR();rec.lang="ar-EG";rec.interimResults=false;rec.onresult=function(e){var t="";for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;inp.value=(inp.value+" "+t).trim();inp.oninput()};rec.onend=function(){rec=null;b.classList.remove("on")};rec.onerror=function(){};b.classList.add("on");try{rec.start()}catch(_){rec=null;b.classList.remove("on")}};
     /* settings */
-    function fill(){$("#s-wa").value=S.wa;$("#s-fb").value=S.fb;$("#s-mail").value=S.mail;$("#s-ep").value=S.ep;$("#s-model").value=S.model;$("#s-cu").value=S.cu;$("#a-name").value=U.name;$("#a-ph").value="+"+ph;$("#mdl").textContent=S.model||"gemini-3.5-flash-lite";$("#me").textContent="+"+ph;$("#av").textContent=(U.name||"?").trim().charAt(0);var w=(S.wa||"").replace(/\D/g,"");$("#pro").style.display=w?"":"none";$("#pw").href="https://wa.me/"+w}
+    function fill(){$("#s-wa").value=S.wa;$("#s-fb").value=S.fb;$("#s-mail").value=S.mail;$("#s-ep").value=S.ep;$("#s-model").value=S.model;$("#s-cu").value=S.cu;$("#a-name").value=U.name;$("#a-ph").value="+"+ph;$("#mdl").textContent=S.model||"gemini-3.5-flash-lite";$("#me").textContent=U.name||("+"+ph);$("#av").textContent=(U.name||"?").trim().charAt(0);var w=(S.wa||"").replace(/\D/g,"");$("#pro").style.display=w?"":"none";$("#pw").href="https://wa.me/"+w}
     function open(p){fill();$("#ov").classList.add("open");tab(p||"p1")}
     function tab(p){document.querySelectorAll(".dialog-pane").forEach(function(e){e.classList.toggle("on",e.id===p)});document.querySelectorAll(".dialog-tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)})}
-    function ok(id){var e=$(id);e.textContent="تم الحفظ ✔";setTimeout(function(){e.textContent=""},1800)}
+    function ok(id){var e=$(id);e.textContent=T("تم الحفظ ✔","Saved ✔");setTimeout(function(){e.textContent=""},1800)}
     $("#gs").onclick=function(){open("p1")};$("#gh").onclick=function(){open("p3")};$("#dx").onclick=function(){$("#ov").classList.remove("open")};
     $("#ov").onclick=function(e){if(e.target===this)this.classList.remove("open")};document.onkeydown=function(e){if(e.key==="Escape")$("#ov").classList.remove("open")};
     document.querySelectorAll(".dialog-tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.p)}});
     $("#sv1").onclick=function(){S.wa=$("#s-wa").value.replace(/\D/g,"");S.fb=$("#s-fb").value.trim().replace(/^https?:\/\/(www\.|m\.)?(m\.me|facebook\.com)\//i,"").replace(/\/+$/,"");S.mail=$("#s-mail").value.trim();S.ep=$("#s-ep").value.trim();S.model=$("#s-model").value.trim();sv("wimo-set:"+ph,S);fill();ok("#ok1")};
     $("#sv2").onclick=function(){S.cu=$("#s-cu").value.slice(0,6000);sv("wimo-set:"+ph,S);ok("#ok2")};
     $("#sv4").onclick=function(){var n=$("#a-name").value.trim();if(!n)return;U.name=n;users[ph]=U;sv("wimo-users",users);ok("#ok4");show()};
-    $("#clr").onclick=function(){if(confirm("مسح كل المحادثات؟")){chats=[];cur=null;save();renderList();show();$("#ov").classList.remove("open")}};
-    $("#out").onclick=function(){try{localStorage.removeItem("wimo-session")}catch(_){}location.replace("index.html")};
-    fill();renderList();show();inp.focus();
+    $("#clr").onclick=function(){if(confirm(T("مسح كل المحادثات؟","Clear all chats?"))){chats=[];cur=null;save();renderList();show();$("#ov").classList.remove("open")}};
+    var doOut=function(){try{localStorage.removeItem("wimo-session")}catch(_){}location.replace("index.html")};
+    $("#out").onclick=doOut; var so=$("#side-out"); if(so) so.onclick=doOut;
+    var copyEmbed=$("#copy-embed");if(copyEmbed){copyEmbed.onclick=function(){var t=$("#embed-code").textContent;navigator.clipboard.writeText(t).then(function(){var b=copyEmbed,old=b.textContent;b.textContent=(document.documentElement.lang==="en"?"Copied!":"تم النسخ!");setTimeout(function(){b.textContent=old},1500)}).catch(function(){})};}
+    var langBtn=$("#lang-btn"); if(langBtn) langBtn.onclick=function(){LANG=LANG==="en"?"ar":"en";applyLang();renderList();show();};
+    applyLang(); fill();renderList();show();inp.focus();
   })();
+
+
+  
+    (function(){
+      var orbs=document.querySelectorAll('.ai-orb');
+      if(!orbs.length) return;
+      function look(x,y){orbs.forEach(function(o){o.style.setProperty('--mx',x);o.style.setProperty('--my',y);});}
+      window.addEventListener('mousemove',function(e){
+        var cx=window.innerWidth/2, cy=window.innerHeight/2;
+        var x=Math.max(-1,Math.min(1,(e.clientX-cx)/cx));
+        var y=Math.max(-1,Math.min(1,(e.clientY-cy)/cy));
+        look(x.toFixed(2),y.toFixed(2));
+      },{passive:true});
+      function blink(){orbs.forEach(function(o){o.classList.add('blink'); setTimeout(function(){o.classList.remove('blink');},150);}); setTimeout(blink, 2800+Math.random()*2500);}
+      setTimeout(blink, 1800);
+      function dot(){orbs.forEach(function(o){o.classList.add('dot'); setTimeout(function(){o.classList.remove('dot');},800);}); setTimeout(dot, 5000+Math.random()*5000);}
+      setTimeout(dot, 3000);
+    })();
+
   </script>
 </body>
 </html>
