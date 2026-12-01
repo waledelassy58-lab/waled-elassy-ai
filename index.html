@@ -35,9 +35,6 @@
     .preview-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;color:var(--muted);font-size:13px}
     .preview-top .dots{display:flex;gap:6px}.preview-top .dots span{width:10px;height:10px;border-radius:50%;background:#33465f}
     .orb-wrap{display:grid;place-items:center;margin:8px 0 22px}
-    .orb{position:relative;width:120px;height:120px;border-radius:50%;background:conic-gradient(#5cc8ff,#7b8cff,#34c759,#5cc8ff);padding:7px}
-    .orb-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 55%,#1b2433 0%,#0c121d 70%,#080d15 100%);display:grid;place-items:center}
-    .eyes{display:flex;gap:14px}.eyes span{width:6px;height:18px;border-radius:4px;background:#fff}
     .preview-card h3{margin:0 0 20px;text-align:center;font-size:28px;font-weight:700;line-height:1.4}
     .preview-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
     .mini-card{padding:14px 12px;border-radius:14px;background:#0f1622;border:1px solid var(--line-soft);font-size:13px;color:#d7e0eb;min-height:92px;display:flex;flex-direction:column;gap:10px}
@@ -86,7 +83,7 @@
     .code-block .k{color:#ffcb7a}.code-block .v{color:#8be9d0}
     .copy-btn{position:absolute;top:12px;right:12px}
     .contact-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
-    .contact-list a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:14px;background:#0f1622;border:1px solid var(--line-soft);transition:border-color .2s,background .2s}
+    .contact-list a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:14px;background:#0f1622;border:1px solid var(--line-soft);transition:border-color .2s,background .2s;text-decoration:none;color:inherit}
     .contact-list a:hover{border-color:#355074;background:#131c2a}
     .contact-list small{color:var(--muted);font-size:13px}.contact-list b{font-size:15px;direction:ltr}
     .contact-hint{margin:0 0 20px;color:var(--muted);font-size:15px}
@@ -94,13 +91,13 @@
     .modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:20px;background:rgba(4,8,14,.7);backdrop-filter:blur(8px)}
     .modal.open{display:grid}
     .modal-panel{position:relative;width:min(460px,100%);padding:30px;border-radius:20px;background:#151d2b;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-    .modal-close{position:absolute;top:12px;inset-inline-end:12px;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--muted);font-size:28px;line-height:1}
+    .modal-close{position:absolute;top:12px;inset-inline-end:12px;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--muted);font-size:28px;line-height:1;cursor:pointer}
     .modal-close:hover{color:#fff;background:rgba(255,255,255,.05)}
     .modal-head{text-align:center;margin-bottom:24px}
     .modal-head .brand-mark{width:44px;height:44px;margin:0 auto 14px}
     .modal-head h2{margin:0 0 6px;font-size:28px}.modal-head p{margin:0;color:var(--muted);font-size:15px}
     .auth-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#0f1622;border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
-    .auth-toggle button{padding:11px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:14px}
+    .auth-toggle button{padding:11px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
     .auth-toggle button.on{background:var(--primary);color:#07131d}
     .auth-form{display:flex;flex-direction:column;gap:14px}
     .otp-box{display:none;margin-top:20px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
@@ -109,8 +106,18 @@
     .otp-code{font:700 32px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;padding:14px 14px 14px calc(14px + .22em);border-radius:12px;background:#0f1622;border:1px dashed rgba(92,200,255,.4);color:#fff;margin-bottom:10px;direction:ltr}
     .otp-hint{display:block;color:var(--muted-2);font-size:13px;margin-bottom:16px}
     .otp-actions{display:flex;justify-content:center;gap:16px;margin-top:12px}
-    .link-btn{background:none;border:0;color:var(--muted);font-size:13px;padding:4px;text-decoration:underline;text-underline-offset:3px}
-    .link-btn:hover{color:#fff}20%{transform:translate(-5px,-2px) rotate(-8deg)}40%{transform:translate(5px,2px) rotate(8deg)}60%{transform:translate(-4px,3px) rotate(-6deg)}80%{transform:translate(4px,-2px) rotate(6deg)}}
+    .link-btn{background:none;border:0;color:var(--muted);font-size:13px;padding:4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .link-btn:hover{color:#fff}
+
+    /* FIX: dizzy keyframes كانت مكسورة — تعريفها مرة واحدة */
+    @keyframes dizzyShake{
+      0%,100%{transform:translate(0,0) rotate(0)}
+      20%{transform:translate(-5px,-2px) rotate(-8deg)}
+      40%{transform:translate(5px,2px) rotate(8deg)}
+      60%{transform:translate(-4px,3px) rotate(-6deg)}
+      80%{transform:translate(4px,-2px) rotate(6deg)}
+    }
+    .eyes.dizzy{animation:dizzyShake .35s linear infinite}
 
     @media (max-width: 980px){
       .hero-grid{grid-template-columns:1fr;gap:40px}
@@ -130,7 +137,7 @@
       .modal-panel{padding:24px 20px}
       .steps-wrap{grid-template-columns:1fr}
     }
-  
+
     .ai-orb{width:112px;height:112px;display:grid;place-items:center}
     .ai-orb-wrap{position:relative;display:block;width:112px;height:112px;border-radius:50%;font-size:112px}
     .ai-orb-wrap .r{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - .085em),#000 calc(100% - .07em));mask:radial-gradient(farthest-side,transparent calc(100% - .085em),#000 calc(100% - .07em))}
@@ -143,8 +150,6 @@
     .ai-eyes span{width:6px;height:20px;border-radius:6px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.85);transition:transform .09s,height .22s,width .22s}
     .ai-orb.blink .ai-eyes span{transform:scaleY(.08)}
     .ai-orb.dot .ai-eyes span{height:6px;width:6px;border-radius:50%}
-    @keyframes gwspin{to{transform:rotate(360deg)}}
-    @keyframes gwpulse{0%,100%{opacity:.14;transform:scale(1)}50%{opacity:.28;transform:scale(1.04)}}
   </style>
 </head>
 <body>
@@ -285,455 +290,4 @@
     <div class="trust">
       <div class="container">
         <div class="trust-inner">
-          <span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg><span data-en="Fast responses" data-ar="ردود سريعة">ردود سريعة</span></span>
-          <span><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0110 0v3"/></svg><span data-en="Data on your device" data-ar="بياناتك على جهازك">بياناتك على جهازك</span></span>
-          <span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-en="Google Sheets orders" data-ar="طلبات على Google Sheets">طلبات على Google Sheets</span></span>
-          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg><span data-en="Works on any site" data-ar="يعمل على أي موقع">يعمل على أي موقع</span></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- FEATURES -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-en="Features" data-ar="المميزات">المميزات</div>
-          <h2 data-en="Everything your business needs in one chat" data-ar="كل اللي عملك محتاجه في شات واحد">كل اللي عملك محتاجه في شات واحد</h2>
-          <p data-en="A complete experience for serving customers, receiving orders, and tracking them with ease." data-ar="تجربة كاملة لخدمة العملاء واستقبال الطلبات ومتابعتها بسهولة.">تجربة كاملة لخدمة العملاء واستقبال الطلبات ومتابعتها بسهولة.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card card-hover feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-            <h3 data-en="Smart replies" data-ar="ردود ذكية">ردود ذكية</h3>
-            <p data-en="Understands your products and policies, and responds to customers in their language with a natural tone." data-ar="يفهم منتجاتك وسياساتك، ويرد على العملاء بلغتهم بأسلوب طبيعي وواضح.">يفهم منتجاتك وسياساتك، ويرد على العملاء بلغتهم بأسلوب طبيعي وواضح.</p>
-          </article>
-          <article class="card card-hover feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 11H7L6 8z"/><path d="M9 8a3 3 0 016 0"/><path d="M9 13h6"/></svg></div>
-            <h3 data-en="Order taking" data-ar="استقبال الطلبات">استقبال الطلبات</h3>
-            <p data-en="Collects order details, confirms with the customer, and generates a unique order number saved to your Sheet and email." data-ar="يجمع بيانات الطلب، يأكدها مع العميل، ويصدر رقم طلب فريد يُحفظ في الشيت والإيميل.">يجمع بيانات الطلب، يأكدها مع العميل، ويصدر رقم طلب فريد يُحفظ في الشيت والإيميل.</p>
-          </article>
-          <article class="card card-hover feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-            <h3 data-en="Live tracking" data-ar="تتبع مباشر">تتبع مباشر</h3>
-            <p data-en="Customers can check their order status anytime by order number or phone number, with clear updates." data-ar="العميل يقدر يعرف حالة طلبه في أي وقت برقم الطلب أو الهاتف، مع تحديثات واضحة.">العميل يقدر يعرف حالة طلبه في أي وقت برقم الطلب أو الهاتف، مع تحديثات واضحة.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="section section-sm" id="how" style="padding-top:0">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-en="How it works" data-ar="طريقة العمل">طريقة العمل</div>
-          <h2 data-en="Up and running in 3 simple steps" data-ar="يشتغل في 3 خطوات بسيطة">يشتغل في 3 خطوات بسيطة</h2>
-          <p data-en="No complicated setup. Add it to your site and start serving customers." data-ar="بدون إعدادات معقدة. ضيفه لموقعك وابدأ خدمة عملائك.">بدون إعدادات معقدة. ضيفه لموقعك وابدأ خدمة عملائك.</p>
-        </div>
-        <div class="steps-wrap">
-          <div class="card step">
-            <div class="step-num">1</div>
-            <h3 data-en="Add the script" data-ar="أضف السكربت">أضف السكربت</h3>
-            <p data-en="Copy one line of code and paste it before the closing body tag on your website." data-ar="انسخ سطر كود واحد وضعه قبل نهاية وسم body في موقعك.">انسخ سطر كود واحد وضعه قبل نهاية وسم body في موقعك.</p>
-          </div>
-          <div class="card step">
-            <div class="step-num">2</div>
-            <h3 data-en="Customize instructions" data-ar="خصص التعليمات">خصص التعليمات</h3>
-            <p data-en="Add your products, prices, and policies so the assistant answers accurately." data-ar="أضف منتجاتك وأسعارك وسياساتك عشان المساعد يرد بدقة.">أضف منتجاتك وأسعارك وسياساتك عشان المساعد يرد بدقة.</p>
-          </div>
-          <div class="card step">
-            <div class="step-num">3</div>
-            <h3 data-en="Receive orders" data-ar="استقبل الطلبات">استقبل الطلبات</h3>
-            <p data-en="Orders arrive in Google Sheets and your inbox, and customers can track them instantly." data-ar="الطلبات توصلك في Google Sheets والإيميل، والعميل يقدر يتابعها فورًا.">الطلبات توصلك في Google Sheets والإيميل، والعميل يقدر يتابعها فورًا.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div>© <span id="year"></span> wimo ai · Waled Elassy</div>
-    </div>
-  </footer>
-
-  <script>
-  window.WAI_CONFIG = {
-    whatsapp: "201274672579",
-    phoneDisplay: "01274672579",
-    facebook: "waled.mahran.2025",
-    email: "waledelassy58@gmail.com",
-    orderEndpoint: "https://script.google.com/macros/s/AKfycbwerqqWA4EJlZ85NurM-npXaOq7jBqFef-aZu6OJ3a0zhqDeiD4e4PTFarPZ7k3y-K8/exec",
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1FbsNBI3X1AeLTqCmMmlURepeA23qRgNiEPS5ztsUdSM/edit?usp=sharing"
-  };
-
-  (function () {
-    "use strict";
-    var C = window.WAI_CONFIG;
-    var LANG = "ar";
-    var AUTH_MODE = "up";
-    var PEND = null;
-
-    var M = {
-      en: {
-        title: "wimo ai | AI Assistant for Sales & Support",
-        langBtn: "العربية",
-        navAccountLogin: "Log in",
-        navAccountChat: "Open chat",
-        copy: "Copy", copied: "Copied!",
-        trackEmpty: "Please enter an order number or phone.",
-        trackNone: "Tracking is not connected yet.",
-        trackChecking: "Checking...",
-        trackNotFound: "No order found with that number.",
-        trackErr: "Could not reach the tracking service. Try again shortly.",
-        st: { New: "New", Preparing: "Preparing", Shipped: "Shipped", Delivered: "Delivered", Cancelled: "Cancelled" },
-        auth: {
-          up: "Create account", in: "Log in",
-          tUp: "Create your account", tIn: "Welcome back",
-          dUp: "Create an account to start chatting with wimo ai.", dIn: "Log in to continue to your chat.",
-          badPhone: "Enter a valid phone number.", badPw: "Password must be at least 6 characters.", badName: "Please enter your name.",
-          exists: "This number already has an account. Log in instead.", wrong: "Incorrect phone number or password.",
-          secure: "Open the site over HTTPS to continue.",
-          otpTitle: "Verification code (temporary: shown here until SMS is connected)",
-          otpHint: "Enter this code to complete sign-up.",
-          otpVerify: "Verify and continue", otpResend: "New code", otpEdit: "Edit details",
-          otpPh: "6-digit code", otpBad: "Wrong code.", otpExp: "Code expired. Request a new one."
-        }
-      },
-      ar: {
-        title: "wimo ai | مساعد ذكي للمبيعات وخدمة العملاء",
-        langBtn: "English",
-        navAccountLogin: "تسجيل الدخول",
-        navAccountChat: "افتح الشات",
-        copy: "نسخ", copied: "تم النسخ!",
-        trackEmpty: "اكتب رقم الطلب أو رقم الهاتف.",
-        trackNone: "خدمة التتبع غير متصلة حاليًا.",
-        trackChecking: "جارٍ التحقق...",
-        trackNotFound: "لم يتم العثور على طلب بهذا الرقم.",
-        trackErr: "تعذر الوصول لخدمة التتبع. حاول مرة أخرى بعد قليل.",
-        st: { New: "جديد", Preparing: "قيد التجهيز", Shipped: "تم الشحن", Delivered: "تم التسليم", Cancelled: "ملغي" },
-        auth: {
-          up: "إنشاء حساب", in: "تسجيل الدخول",
-          tUp: "أنشئ حسابك", tIn: "أهلاً بعودتك",
-          dUp: "أنشئ حسابًا للبدء في المحادثة مع wimo ai.", dIn: "سجّل دخولك للمتابعة إلى الشات.",
-          badPhone: "اكتب رقم هاتف صحيح.", badPw: "كلمة السر يجب أن تكون 6 أحرف على الأقل.", badName: "من فضلك اكتب اسمك.",
-          exists: "هذا الرقم لديه حساب بالفعل. سجّل دخولك بدلًا من ذلك.", wrong: "رقم الهاتف أو كلمة السر غير صحيحة.",
-          secure: "افتح الموقع عبر HTTPS للمتابعة.",
-          otpTitle: "كود التحقق (مؤقت: يظهر هنا حتى يتم ربط الرسائل)",
-          otpHint: "أدخل هذا الكود لإكمال إنشاء الحساب.",
-          otpVerify: "تأكيد ومتابعة", otpResend: "كود جديد", otpEdit: "تعديل البيانات",
-          otpPh: "الكود من 6 أرقام", otpBad: "الكود غير صحيح.", otpExp: "انتهت صلاحية الكود. اطلب كودًا جديدًا."
-        }
-      }
-    };
-
-    var $ = function (s) { return document.querySelector(s); };
-    var $$ = function (s) { return document.querySelectorAll(s); };
-
-    function t(key) { return M[LANG][key]; }
-    function users() { try { return JSON.parse(localStorage.getItem("wimo-users") || "{}"); } catch (_) { return {}; } }
-    function sessionPhone() { try { var p = localStorage.getItem("wimo-session"); return users()[p] ? p : ""; } catch (_) { return ""; } }
-    function normPhone(v) { var d = String(v).replace(/\D/g, "").replace(/^00/, ""); if (/^01\d{9}$/.test(d)) d = "2" + d; return d.length >= 10 && d.length <= 15 ? d : ""; }
-    function hex(buf) { return Array.from(new Uint8Array(buf)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
-    function sha(s) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(hex); }
-
-    /* Language */
-    function setLang(l) {
-      LANG = l;
-      var ar = l === "ar";
-      document.documentElement.lang = l;
-      document.documentElement.dir = ar ? "rtl" : "ltr";
-      document.title = M[l].title;
-      $$("[data-en]").forEach(function (el) { el.textContent = el.dataset[ar ? "ar" : "en"]; });
-      $$("[data-ph-en]").forEach(function (el) { el.placeholder = el.dataset[ar ? "phAr" : "phEn"]; });
-      $("#lang-btn").textContent = M[l].langBtn;
-      var cb=$("#copy-btn"); if(cb) cb.textContent = M[l].copy;
-      updateAccountBtn();
-      renderAuth();
-      renderOtpText();
-      try { localStorage.setItem("wimo-lang", l); } catch (_) {}
-    }
-
-    function loadWidget() {
-      document.querySelectorAll(".gw").forEach(function (el) { el.remove(); });
-      var old = document.querySelector("script[data-wimo-widget]");
-      if (old) old.remove();
-      var s = document.createElement("script");
-      s.src = "widget/gemini-widget" + (LANG === "ar" ? "-ar" : "") + ".js";
-      s.dataset.title = "wimo ai";
-      s.dataset.wimoWidget = "1";
-      document.body.appendChild(s);
-    }
-    function openChat() {
-      var btn = document.querySelector(".gw-btn");
-      if (btn) btn.click();
-      else loadWidget();
-    }
-
-    /* Account / Auth */
-    function updateAccountBtn() { $("#nav-account").textContent = sessionPhone() ? t("navAccountChat") : t("navAccountLogin"); }
-    function renderAuth() {
-      var a = M[LANG].auth, up = AUTH_MODE === "up";
-      $("#auth-title").textContent = up ? a.tUp : a.tIn;
-      $("#auth-desc").textContent = up ? a.dUp : a.dIn;
-      $("#tab-up").textContent = a.up; $("#tab-in").textContent = a.in;
-      $("#tab-up").className = up ? "on" : ""; $("#tab-in").className = up ? "" : "on";
-      $("#auth-submit").textContent = up ? a.up : a.in;
-      $("#name-field").style.display = up ? "" : "none";
-      $("#auth-pass").autocomplete = up ? "new-password" : "current-password";
-    }
-    function renderOtpText() {
-      if (!PEND) return;
-      var a = M[LANG].auth;
-      $("#otp-title").textContent = a.otpTitle;
-      $("#otp-hint").textContent = a.otpHint;
-      $("#otp-submit").textContent = a.otpVerify;
-      $("#otp-resend").textContent = a.otpResend;
-      $("#otp-edit").textContent = a.otpEdit;
-      $("#otp-input").placeholder = a.otpPh;
-    }
-    function openAuth(mode) {
-      AUTH_MODE = mode || "up"; PEND = null;
-      $("#auth-error").textContent = ""; $("#otp-error").textContent = "";
-      $("#otp-box").classList.remove("open");
-      ["auth-name", "auth-phone", "auth-pass"].forEach(function (id) { $("#" + id).disabled = false; });
-      $("#auth-submit").style.display = "";
-      renderAuth();
-      $("#auth").classList.add("open"); $("#auth").setAttribute("aria-hidden", "false");
-      setTimeout(function () { var f = $(AUTH_MODE === "up" ? "#auth-name" : "#auth-phone"); if (f) f.focus(); }, 60);
-    }
-    function closeAuth() {
-      PEND = null; $("#otp-box").classList.remove("open");
-      $("#auth").classList.remove("open"); $("#auth").setAttribute("aria-hidden", "true");
-    }
-    function enterFlow() { if (sessionPhone()) location.href = "app.html"; else openAuth("up"); }
-
-    function newCode() { var b = new Uint32Array(1); crypto.getRandomValues(b); return String(100000 + (b[0] % 900000)); }
-    function showCode() { PEND.code = newCode(); PEND.exp = Date.now() + 600000; PEND.tries = 0; $("#otp-code").textContent = PEND.code; $("#otp-input").value = ""; $("#otp-error").textContent = ""; }
-    function startOtp(ph, nm, h) {
-      PEND = { ph: ph, nm: nm, h: h };
-      showCode();
-      ["auth-name", "auth-phone", "auth-pass"].forEach(function (id) { $("#" + id).disabled = true; });
-      $("#auth-submit").style.display = "none"; $("#auth-error").textContent = "";
-      $("#otp-box").classList.add("open");
-      renderOtpText();
-      $("#otp-input").focus();
-    }
-
-    /* Tracking */
-    var STAGES = ["New", "Preparing", "Shipped", "Delivered"];
-    function renderTrack(d, id) {
-      var res = $("#track-result"); res.innerHTML = "";
-      var order = (d.orders && d.orders[0]) ? d.orders[0] : d;
-      var st = order.status || d.status || "New";
-      var label = (M[LANG].st[st] || st);
-      var oid = order.id || id;
-      var head = document.createElement("div"); head.className = "status";
-      head.textContent = oid + " · " + label;
-      res.appendChild(head);
-
-      var noteText = (order.note || d.note || "").trim();
-      if (noteText) { var note = document.createElement("p"); note.className = "note"; note.textContent = noteText; res.appendChild(note); }
-
-      var idx = STAGES.indexOf(st);
-      if (idx > -1) {
-        var bar = document.createElement("div"); bar.className = "track-steps";
-        STAGES.forEach(function (_, i) { var s = document.createElement("span"); if (i <= idx) s.className = "on"; bar.appendChild(s); });
-        res.appendChild(bar);
-      }
-
-      var details = [];
-      if (order.date) details.push([LANG === "ar" ? "التاريخ" : "Date", order.date]);
-      if (order.items) details.push([LANG === "ar" ? "الطلب" : "Items", order.items]);
-      if (order.total) details.push([LANG === "ar" ? "الإجمالي" : "Total", order.total]);
-      if (order.name) details.push([LANG === "ar" ? "الاسم" : "Name", order.name]);
-      if (order.phone) details.push([LANG === "ar" ? "الهاتف" : "Phone", order.phone]);
-      if (order.address) details.push([LANG === "ar" ? "العنوان" : "Address", order.address]);
-      if (details.length) {
-        var grid = document.createElement("div"); grid.className = "track-details";
-        details.forEach(function (pair) {
-          var row = document.createElement("div"); row.className = "track-detail";
-          var k = document.createElement("span"); k.className = "k"; k.textContent = pair[0];
-          var v = document.createElement("span"); v.className = "v"; v.textContent = pair[1];
-          row.append(k, v); grid.appendChild(row);
-        });
-        res.appendChild(grid);
-      }
-
-      if (d.orders && d.orders.length > 1) {
-        var list = document.createElement("div"); list.className = "track-orders";
-        d.orders.slice(1).forEach(function (o) {
-          var item = document.createElement("div"); item.className = "track-order";
-          var h = document.createElement("div"); h.className = "head";
-          var idEl = document.createElement("span"); idEl.textContent = o.id || "";
-          var stEl = document.createElement("span"); stEl.textContent = M[LANG].st[o.status] || o.status || "";
-          h.append(idEl, stEl);
-          var meta = document.createElement("div"); meta.className = "meta";
-          meta.textContent = [o.date, o.items, o.note].filter(Boolean).join(" — ");
-          item.append(h, meta); list.appendChild(item);
-        });
-        res.appendChild(list);
-      }
-    }
-
-    /* Contacts */
-    function renderContacts() {
-      var ul = $("#contact-list");
-      if (!ul) return;
-      var wa = (C.whatsapp || "").replace(/\D/g, "");
-      var phoneText = C.phoneDisplay || (wa ? "+" + wa : "");
-      var items = [];
-      if (wa) items.push([LANG === "ar" ? "واتساب" : "WhatsApp", phoneText, "https://wa.me/" + wa]);
-      if (C.facebook) items.push(["Facebook", C.facebook, "https://facebook.com/" + encodeURIComponent(C.facebook)]);
-      if (C.email) items.push([LANG === "ar" ? "البريد الإلكتروني" : "Email", C.email, "mailto:" + C.email]);
-      if (C.sheetUrl) items.push([LANG === "ar" ? "جوجل شيت" : "Google Sheet", LANG === "ar" ? "فتح الشيت" : "Open sheet", C.sheetUrl]);
-      ul.innerHTML = "";
-      items.forEach(function (it) {
-        var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("small"), b = document.createElement("b");
-        s.textContent = it[0]; b.textContent = it[1];
-        a.href = it[2]; a.target = "_blank"; a.rel = "noopener noreferrer";
-        a.append(s, b); li.appendChild(a); ul.appendChild(li);
-      });
-    }
-
-    /* Events */
-    $("#lang-btn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); renderContacts(); });
-    $("#menu-toggle").addEventListener("click", function () { var open = $("#nav-links").classList.toggle("open"); this.setAttribute("aria-expanded", open ? "true" : "false"); });
-    $$("#nav-links a").forEach(function (a) { a.addEventListener("click", function () { $("#nav-links").classList.remove("open"); $("#menu-toggle").setAttribute("aria-expanded", "false"); }); });
-    $$("[data-open-support]").forEach(function (a) { a.addEventListener("click", function (e) {
-      e.preventDefault();
-      var btn = document.querySelector(".gw-btn");
-      if (btn) btn.click();
-      setTimeout(function(){ var b = document.querySelector('.gw [data-action="support"]'); if (b) b.click(); }, 350);
-    }); });
-    $("#try-btn").addEventListener("click", openChat);
-    $("#nav-account").addEventListener("click", openChat);
-    $("#auth-close").addEventListener("click", closeAuth);
-    $("#auth").addEventListener("click", function (e) { if (e.target === this) closeAuth(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAuth(); });
-    $("#tab-up").addEventListener("click", function () { AUTH_MODE = "up"; $("#auth-error").textContent = ""; renderAuth(); });
-    $("#tab-in").addEventListener("click", function () { AUTH_MODE = "in"; $("#auth-error").textContent = ""; renderAuth(); });
-
-    /* The floating widget handles its own open/close through its button. */
-
-    $("#auth-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var a = M[LANG].auth, err = $("#auth-error");
-      err.textContent = "";
-      if (!window.crypto || !crypto.subtle) { err.textContent = a.secure; return; }
-      var ph = normPhone($("#auth-phone").value), pw = $("#auth-pass").value, nm = $("#auth-name").value.trim();
-      if (!ph) { err.textContent = a.badPhone; return; }
-      if (pw.length < 6) { err.textContent = a.badPw; return; }
-      if (AUTH_MODE === "up" && !nm) { err.textContent = a.badName; return; }
-      sha("wimo-u:" + ph + ":" + pw).then(function (h) {
-        var u = users();
-        if (AUTH_MODE === "up") { if (u[ph]) { err.textContent = a.exists; return; } startOtp(ph, nm, h); return; }
-        if (!u[ph] || u[ph].h !== h) { err.textContent = a.wrong; return; }
-        try { localStorage.setItem("wimo-session", ph); } catch (_) {}
-        location.href = "app.html";
-      });
-    });
-
-    $("#otp-resend").addEventListener("click", function () { if (PEND) { showCode(); $("#otp-input").focus(); } });
-    $("#otp-edit").addEventListener("click", function () { PEND = null; $("#otp-box").classList.remove("open"); ["auth-name", "auth-phone", "auth-pass"].forEach(function (id) { $("#" + id).disabled = false; }); $("#auth-submit").style.display = ""; $("#auth-error").textContent = ""; });
-    $("#otp-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!PEND) return;
-      var a = M[LANG].auth, err = $("#otp-error"); err.textContent = "";
-      if (Date.now() > PEND.exp) { err.textContent = a.otpExp; return; }
-      if ($("#otp-input").value.replace(/\D/g, "") !== PEND.code) { PEND.tries++; err.textContent = a.otpBad; if (PEND.tries >= 5) showCode(); return; }
-      var u = users(); u[PEND.ph] = { name: PEND.nm, h: PEND.h, at: Date.now() };
-      try { localStorage.setItem("wimo-users", JSON.stringify(u)); localStorage.setItem("wimo-session", PEND.ph); } catch (_) {}
-      location.href = "app.html";
-    });
-
-    $("#track-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var id = $("#track-id").value.trim();
-      var res = $("#track-result");
-      if (!id) { res.innerHTML = '<span class="err">' + t("trackEmpty") + '</span>'; return; }
-      var ep = (C.orderEndpoint || "").trim();
-      if (!ep) { res.innerHTML = '<span class="err">' + t("trackNone") + '</span>'; return; }
-      res.textContent = t("trackChecking");
-      fetch(ep + (ep.indexOf("?") > -1 ? "&" : "?") + "id=" + encodeURIComponent(id.toUpperCase()))
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (!d || !d.found) { res.innerHTML = '<span class="err">' + t("trackNotFound") + '</span>'; return; } renderTrack(d, id.toUpperCase()); })
-        .catch(function () { res.innerHTML = '<span class="err">' + t("trackErr") + '</span>'; });
-    });
-
-    var copyBtn = $("#copy-btn");
-    if (copyBtn) copyBtn.addEventListener("click", function () {
-      var btn = this, sc = $("#snippet-code");
-      if (!sc) return;
-      navigator.clipboard.writeText(sc.innerText).then(function () {
-        btn.textContent = t("copied"); setTimeout(function () { btn.textContent = t("copy"); }, 1800);
-      });
-    });
-
-    /* Init */
-    $("#year").textContent = new Date().getFullYear();
-    renderContacts();
-    loadWidget();
-    var saved = ""; try { saved = localStorage.getItem("wimo-lang") || ""; } catch (_) {}
-    if (location.hash === "#login") { setLang(saved || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar")); openAuth("in"); }
-    else { setLang(saved || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar")); }
-  })();
-
-    // Scroll reveal
-    (function(){
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var els = document.querySelectorAll('.section-head,.feature-card,.step,.track-panel,.preview-card,.trust-inner');
-      els.forEach(function(el){ el.classList.add('reveal'); });
-      document.querySelectorAll('.feature-card,.step,.track-panel').forEach(function(el){ el.classList.add('glow-card'); });
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
-      }, {threshold: 0.12});
-      els.forEach(function(el){ io.observe(el); });
-    })();
-
-    // Dizzy eyes: show after 3s of continuous fast mouse movement
-    (function(){
-      var lastX=0,lastY=0,lastT=0,fastSince=0,dizzy=false,slowTimer=null;
-      function setDizzy(on){ dizzy=!!on; document.querySelectorAll('.eyes').forEach(function(el){el.classList.toggle('dizzy',dizzy)}); }
-      window.addEventListener('mousemove',function(e){
-        var now=Date.now(), dt=now-lastT;
-        if(dt<=0){ lastT=now; return; }
-        var dx=e.clientX-lastX, dy=e.clientY-lastY;
-        var speed=Math.sqrt(dx*dx+dy*dy)/dt;
-        var fast = speed>1.8;
-        if(fast){
-          if(!fastSince) fastSince=now;
-          clearTimeout(slowTimer); slowTimer=null;
-          if(!dizzy && (now-fastSince)>=3000){ setDizzy(true); }
-        } else {
-          clearTimeout(slowTimer);
-          slowTimer=setTimeout(function(){ fastSince=0; if(dizzy) setDizzy(false); },180);
-        }
-        lastX=e.clientX; lastY=e.clientY; lastT=now;
-      },{passive:true});
-      window.addEventListener('mouseleave',function(){ fastSince=0; clearTimeout(slowTimer); if(dizzy) setDizzy(false); });
-    })();
-
-
-  
-    (function(){
-      var orbs=document.querySelectorAll('.ai-orb');
-      if(!orbs.length) return;
-      function look(x,y){orbs.forEach(function(o){o.style.setProperty('--mx',x);o.style.setProperty('--my',y);});}
-      window.addEventListener('mousemove',function(e){
-        var cx=window.innerWidth/2, cy=window.innerHeight/2;
-        var x=Math.max(-1,Math.min(1,(e.clientX-cx)/cx));
-        var y=Math.max(-1,Math.min(1,(e.clientY-cy)/cy));
-        look(x.toFixed(2),y.toFixed(2));
-      },{passive:true});
-      function blink(){orbs.forEach(function(o){o.classList.add('blink'); setTimeout(function(){o.classList.remove('blink');},150);}); setTimeout(blink, 2800+Math.random()*2500);}
-      setTimeout(blink, 1800);
-      function dot(){orbs.forEach(function(o){o.classList.add('dot'); setTimeout(function(){o.classList.remove('dot');},800);}); setTimeout(dot, 5000+Math.random()*5000);}
-      setTimeout(dot, 3000);
-    })();
-
-  </script>
-</body>
-</html>
+          <span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg><span data
