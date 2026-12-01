@@ -20,7 +20,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           mkdir site
-          cp -r assets widget wai index.html app.html site/
+          cp -r assets widget wai index.html app.html features.html how-it-works.html track.html contact.html site/
           touch site/.nojekyll
           sed -i "s|__GEMINI_API_KEY__|${GEMINI_API_KEY}|g" site/widget/*.js site/app.html
       - uses: actions/configure-pages@v5
