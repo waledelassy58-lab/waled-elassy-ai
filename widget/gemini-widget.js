@@ -43,7 +43,7 @@
   const HOOK = (s.dataset.orderEndpoint || C.orderEndpoint || WS.ep || "").trim();
   const MODEL = s.dataset.model || WS.model || "gemini-3.5-flash-lite";
   // الاسم الظاهر للعميل تحت العنوان (اختياري) — مش بيأثر على النموذج الفعلي
-  const MODEL_LABEL = (s.dataset.modelLabel || WS.modelLabel || "").trim() || MODEL;
+  const MODEL_LABEL = (s.dataset.modelLabel || WS.modelLabel || "").trim() || "wimo 1.2";   // الاسم الافتراضي في كل المواقع المستضيفة (غيّره بـ data-model-label)
   const PREFIX = (s.dataset.orderPrefix || "WIMO").toUpperCase();
   const ORDER_ON = !!(WA || FB || MAIL || HOOK) && s.dataset.orders !== "off";
   const ORDER_MSG = (s.dataset.orderMsg ||

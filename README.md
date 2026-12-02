@@ -33,3 +33,6 @@ Visitors sign up with a phone number + password (stored on their own device) and
 
 ## Image upload and analysis
 Customers can attach up to 4 images per message (📎 button in `app.html`, image button in the widget; paste with Ctrl+V or drag and drop also work). Images are resized in the browser (max 1600px, JPEG) and sent to Gemini as `inlineData`, so the assistant can describe them, read text in them (receipts, labels) and help with products or problems. After each reply only a small thumbnail is kept in the history/localStorage to keep requests light. The image rules for the assistant live in `IMG_RULES` (`app.html`) and `IMG_RULE` (widgets). Use a Gemini model that supports image input (the default flash models do).
+
+## Model display name
+The name shown under the chat title defaults to `wimo 1.2` on every site that installs the widget. Override it with `data-model-label="your name"` on the script tag. It only changes the label, not the real Gemini model (`data-model`).
